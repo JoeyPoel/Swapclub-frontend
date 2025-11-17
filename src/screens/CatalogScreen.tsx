@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import CatalogCard from '../components/CatalogCard';
 
 export default function CatalogScreen() {
     return (
         <View style={styles.container}>
-            <Text>Catalog Screen</Text>
+            <CatalogCard></CatalogCard>
         </View>
     );
 }
