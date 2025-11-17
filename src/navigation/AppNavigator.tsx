@@ -1,7 +1,6 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DefaultStack from './DefaultStack';
-//import ProfileScreen from '../screens/ProfileScreen';
 import { Ionicons } from '@expo/vector-icons';
 import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
@@ -10,6 +9,10 @@ import CatalogScreen from "@/src/screens/CatalogScreen";
 
 const Tab = createBottomTabNavigator();
 
+/**
+ * Responsible for the bottom navigation bar.
+ * Can easily be expanded for future pages.
+ */
 export default function AppNavigator() {
     return (
         <Tab.Navigator
