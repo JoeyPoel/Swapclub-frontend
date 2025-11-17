@@ -41,22 +41,26 @@ export default function AppNavigator() {
         >
             <Tab.Screen
                 name="catalog"
-                children={() => <DefaultStack name="CatalogHome" screen={CatalogScreen} />}
+                children={() => <DefaultStack name="Catalog" screen={CatalogScreen} />}
+                options={{ tabBarLabel: 'Catalog' }}
             />
 
             <Tab.Screen
                 name="events"
-                children={() => <DefaultStack name="EventsHome" screen={EventsScreen} />}
+                children={() => <DefaultStack name="Events" screen={EventsScreen} />}
+                options={{ tabBarLabel: 'Events' }}
             />
 
             <Tab.Screen
                 name="info"
-                children={() => <DefaultStack name="InfoHome" screen={InfoScreen} />}
+                children={() => <DefaultStack name="Info" screen={InfoScreen} />}
+                options={{ tabBarLabel: 'Info' }}
             />
 
             <Tab.Screen
                 name="profile"
-                children={() => <DefaultStack name="ProfileHome" screen={ProfileScreen} />}
+                children={() => <DefaultStack name="Profile" screen={ProfileScreen} />}
+                options={{ tabBarLabel: 'Profile' }}
             />
         </Tab.Navigator>
     );

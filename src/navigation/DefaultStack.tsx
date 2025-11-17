@@ -17,7 +17,10 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
                 headerShown: true
             }}
         >
-            <Stack.Screen name={name} component={ScreenComponent} />
+            <Stack.Screen
+                name={name}
+                component={ScreenComponent}
+            />
         </Stack.Navigator>
     );
 }
