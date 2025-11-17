@@ -1,11 +1,12 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeStack from './HomeStack';
+import DefaultStack from './DefaultStack';
 //import ProfileScreen from '../screens/ProfileScreen';
 import { Ionicons } from '@expo/vector-icons';
 import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
+import CatalogScreen from "@/src/screens/CatalogScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -38,10 +39,25 @@ export default function AppNavigator() {
                 },
             })}
         >
-            <Tab.Screen name="catalog" component={HomeStack} />
-            <Tab.Screen name="events" component={EventsScreen} />
-            <Tab.Screen name="info" component={InfoScreen} />
-            <Tab.Screen name="profile" component={ProfileScreen} />
+            <Tab.Screen
+                name="catalog"
+                children={() => <DefaultStack name="CatalogHome" screen={CatalogScreen} />}
+            />
+
+            <Tab.Screen
+                name="events"
+                children={() => <DefaultStack name="EventsHome" screen={EventsScreen} />}
+            />
+
+            <Tab.Screen
+                name="info"
+                children={() => <DefaultStack name="InfoHome" screen={InfoScreen} />}
+            />
+
+            <Tab.Screen
+                name="profile"
+                children={() => <DefaultStack name="ProfileHome" screen={ProfileScreen} />}
+            />
         </Tab.Navigator>
     );
 }
