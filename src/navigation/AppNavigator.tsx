@@ -19,16 +19,16 @@ export default function AppNavigator() {
                 tabBarIcon: ({ color, size }) => {
                     let iconName: string;
                     switch (route.name) {
-                        case 'Catalog':
+                        case 'catalog':
                             iconName = 'bag-outline';
                             break;
-                        case 'Events':
+                        case 'events':
                             iconName = 'calendar-outline';
                             break;
-                        case 'Info':
+                        case 'info':
                             iconName = 'information-circle-outline';
                             break;
-                        case 'Profile':
+                        case 'profile':
                             iconName = 'person-outline';
                             break;
                         default:
@@ -38,10 +38,10 @@ export default function AppNavigator() {
                 },
             })}
         >
-            <Tab.Screen name="Catalog" component={HomeStack} />
-            <Tab.Screen name="Events" component={EventsScreen} />
-            <Tab.Screen name="Info" component={InfoScreen} />
-            <Tab.Screen name="Profile" component={ProfileScreen} />
+            <Tab.Screen name="catalog" component={HomeStack} />
+            <Tab.Screen name="events" component={EventsScreen} />
+            <Tab.Screen name="info" component={InfoScreen} />
+            <Tab.Screen name="profile" component={ProfileScreen} />
         </Tab.Navigator>
     );
 }

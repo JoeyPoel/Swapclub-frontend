@@ -7,7 +7,7 @@ const Stack = createNativeStackNavigator();
 export default function HomeStack() {
     return (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="Home" component={CatalogScreen} />
+            <Stack.Screen name="home" component={CatalogScreen} />
         </Stack.Navigator>
     );
 }
