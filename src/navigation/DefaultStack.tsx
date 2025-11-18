@@ -15,12 +15,7 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
     return (
         <Stack.Navigator
             screenOptions={{
-                header: () => (
-                    <SafeAreaView edges={['top']}>
-                        <Header />
-                    </SafeAreaView>
-                ),
-                headerShown: true
+                headerShown: false
             }}
         >
             <Stack.Screen

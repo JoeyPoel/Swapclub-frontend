@@ -1,6 +1,7 @@
 import React from 'react';
 import AppNavigator from '../src/navigation/AppNavigator';
 import {SafeAreaProvider} from "react-native-safe-area-context";
+import RootLayout from "@/app/RootLayout";
 
 /**
  * Entry point of the app.
@@ -9,7 +10,7 @@ import {SafeAreaProvider} from "react-native-safe-area-context";
 export default function Index() {
     return(
         <SafeAreaProvider>
-            <AppNavigator />;
+            <RootLayout />
         </SafeAreaProvider>
     );
 }
