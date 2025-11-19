@@ -20,13 +20,12 @@ export default function ItemInformation({ entries, containerStyle }: Props) {
 
         return (
           <View key={idx} style={styles.row}>
-            {/* LABEL + ICON */}
+
             <View style={styles.labelRow}>
               {Icon ? <Icon size={18} color="#1A5D7A" style={styles.icon} /> : null}
               <Text style={styles.label}>{entry.label}</Text>
             </View>
 
-            {/* VALUE UNDERNEATH */}
             <Text style={styles.value}>{String(entry.value)}</Text>
           </View>
         );
@@ -66,6 +65,6 @@ const styles = StyleSheet.create({
   value: {
     color: '#333',
     fontSize: 14,
-    marginLeft: 26, // aligns value under label (because icon takes space)
+    marginLeft: 26, 
   },
 });

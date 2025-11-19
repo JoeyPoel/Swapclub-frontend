@@ -1,12 +1,11 @@
 import { useNavigation } from 'expo-router';
-import { Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
+import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
 import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import AttributeBox from '../components/AttributeBox';
 import DescriptionBox from '../components/Description';
 import GradingInformation from '../components/GradingInformation';
 import ItemInformation from '../components/ItemInformation';
-import { Button } from '@react-navigation/elements';
 
 export default function DetailScreen() {
 const navigation = useNavigation();
@@ -16,24 +15,22 @@ navigation.goBack();
 return (
     <View style={styles.container}>
         <ScrollView>
-            {/* BACK BUTTON */}
-            <Pressable onPress={handleBack} style={styles.backButton}>
+            <Pressable
+                onPress={handleBack}
+                style={styles.backButton}
+                accessibilityRole="button"
+                accessibilityLabel="Back to catalog"
+            >
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={styles.backButtonText}>Back to catalog</Text>
-                    <Image
-                        source={require('../../assets/images/right-arrow.png')}
-                        style={{ width: 16, height: 16, marginLeft: 8, tintColor: '#fff' }}
-                    />
+                    <ArrowLeft size={16} color="#fff" />
+                    <Text style={[styles.backButtonText, { marginLeft: 8 }]}>Back to catalog</Text>
                 </View>
             </Pressable>
-
-            {/* TOP IMAGE */}
             <Image
                 source={require('../../assets/images/productExample.png')}
                 style={styles.mainImage}
             />
 
-            {/* TITLE + CONDITION IN ONE ROW */}
             <View style={styles.titleRow}>
                 <Text style={styles.title}>Vintage Leather Jacket</Text>
                 <Text style={styles.condition}>Lightly worn</Text>
@@ -46,7 +43,6 @@ return (
                 <Text style={styles.pointsText}>150 points</Text>
             </View>
 
-            {/* SIZE & COLOR (component) */}
             <AttributeBox
                 entries={[
                     { icon: Ruler, label: 'Size', value: 'M' },
@@ -87,7 +83,7 @@ return (
     { icon: CheckCircle, label: 'Status', value: 'In Stock' },
   ]}
 />
-{/* ACTION BUTTON */}
+
    <Pressable style={styles.primaryButton} onPress={() => {}}>
   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
     <View>
@@ -98,8 +94,6 @@ return (
     </Text>
   </View>
 </Pressable>
-
-
         </ScrollView>
     </View>
 );
@@ -199,7 +193,7 @@ itemInfoLabel: {
   fontSize: 15,
   fontWeight: '600',
   color: '#1A5D7A',
-  width: 120, // zorgt dat labels mooi uitlijnen
+  width: 120, 
 },
 
 itemInfoValue: {

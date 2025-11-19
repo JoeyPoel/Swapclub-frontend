@@ -12,7 +12,6 @@ type Props = {
 };
 
 export default function GradingInformation({ entries = [], containerStyle }: Props) {
-  // entries is een array van rijen, elke rij is een array van 2 items (left & right column)
   return (
     <View style={[styles.container, containerStyle]}>
       {entries.map((row, rowIndex) => (
