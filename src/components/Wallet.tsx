@@ -1,11 +1,15 @@
 import * as React from 'react';
 import {StyleSheet, View} from "react-native";
 import {Button, Card, Text, Icon } from 'react-native-paper';
-import {CoinsIcon} from "lucide-react-native";
+import {CoinsIcon, WalletIcon} from "lucide-react-native";
 
 const MyComponent = () => (
-    <Card>
-        <Card.Title title="My Wallet" />
+    <Card style={styles.card}>
+        <View style={styles.row}>
+            <WalletIcon size={20}/>
+            <Text style={styles.myWalletTitle}>My Wallet</Text>
+        </View>
+
         <View style={styles.background}>
             <CoinsIcon color="#fe9a00" size={30}/>
             <Card.Title
@@ -23,6 +27,11 @@ const MyComponent = () => (
 );
 
 const styles = StyleSheet.create({
+    card: {
+        justifyContent: "center",
+        alignItems: "center"
+    },
+
     background: {
         width: "80%",
         height: 130,
@@ -39,6 +48,17 @@ const styles = StyleSheet.create({
     },
     subTitle: {
         alignSelf: "center"
+    },
+    row: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        margin: 10,
+        width: "80%"
+    },
+    myWalletTitle: {
+        fontSize: 18,
+
     }
 })
 
