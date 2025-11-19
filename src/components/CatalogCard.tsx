@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { lightTheme } from '@/src/theme/theme';
 
-const theme = lightTheme; // switch to darkTheme when needed
+const theme = lightTheme;
 
 export default function CatalogCard() {
+  const [liked, setLiked] = useState(false);
+
   return (
     <View style={[styles.card, { backgroundColor: theme.colors.cardBackground }]}>
       <View style={styles.imageContainer}>
@@ -13,22 +15,40 @@ export default function CatalogCard() {
           style={styles.thumbnail}
           source={require('@/assets/images/productExample.png')}
         />
-
         <View style={[styles.pointsBadge, { backgroundColor: theme.colors.pointsBackground }]}>
-          <Text style={[styles.pointsText, { color: theme.colors.pointsText}]}>120 pts</Text>
+          <Text style={[styles.pointsText, { color: theme.colors.pointsText }]}>120 pts</Text>
         </View>
-
-        <TouchableOpacity style={[styles.heartButton, { backgroundColor: theme.colors.background}]}>
-          <FontAwesome name="heart-o" size={20} color={theme.colors.text} />
+        <TouchableOpacity
+          style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
+          activeOpacity={1}
+          onPress={() => setLiked(!liked)}
+        >
+          <FontAwesome
+            name={liked ? 'heart' : 'heart-o'}
+            size={20}
+            color={liked ? 'red' : theme.colors.text}
+          />
         </TouchableOpacity>
+        <View style={[styles.banner, { backgroundColor: theme.colors.primary }]}>
+          <Text style={[styles.bannerText, { color: theme.colors.background }]}>Grade A</Text>
+        </View>
       </View>
 
       <View style={styles.info}>
         <Text style={[styles.text, { color: theme.colors.text }]}>Name</Text>
         <Text style={[styles.text, { color: theme.colors.secondary }]}>Condition</Text>
-        <Text style={[styles.text, { color: theme.colors.text }]}>Size</Text>
-        <Text style={[styles.text, { color: theme.colors.text }]}>Gender</Text>
+        <View style={{ height: 30 }} />
+        <View style={styles.sizeGenderContainer}>
+          <Text style={styles.size}>Size</Text>
+          <Text style={styles.gender}>Gender</Text>
+        </View>
+        <View style={{ height: 10 }} />
       </View>
+
+
+      <TouchableOpacity style={styles.button}>
+        <Text style={[styles.buttonText, { color: theme.colors.primary }]}>Action</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -40,14 +60,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   imageContainer: {
-    width: 300,
+    width: '100%',
     height: 225,
-    alignSelf: 'center',
     position: 'relative',
   },
   thumbnail: {
-    width: 300,
-    height: 225,
+    width: '100%',
+    height: '100%',
     borderRadius: 8,
   },
   pointsBadge: {
@@ -68,12 +87,55 @@ const styles = StyleSheet.create({
     right: 8,
     padding: 4,
     borderRadius: 20,
+    opacity: 0.7,
+  },
+  sizeGenderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  size: {
+    fontSize: 16,
+    color: theme.colors.secondary,
+    fontWeight: '600',
+  },
+  gender: {
+    fontSize: 16,
+    color: theme.colors.secondary,
+    fontWeight: '600',
+  },
+ banner: {
+  position: 'absolute',
+  bottom: 0,
+  width: '100%',
+  paddingVertical: 6,
+  alignItems: 'center',
+  borderTopLeftRadius: 12,
+  borderTopRightRadius: 12,
+  },
+  bannerText: {
+    fontSize: 15,
+    fontWeight: '700',
   },
   info: {
-    padding: 12,
+    paddingHorizontal: 12,
+    paddingTop: 12,
   },
   text: {
     marginBottom: 6,
     fontSize: 16,
+  },
+  button: {
+    marginHorizontal: 12,
+    marginBottom: 12,
+    marginTop: 4,
+    paddingVertical: 12,
+    borderRadius: 8,
+    backgroundColor: theme.colors.buttonSeeThrough,
+  },
+  buttonText: {
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });
