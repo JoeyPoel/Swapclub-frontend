@@ -7,6 +7,7 @@ import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
 import CatalogScreen from "@/src/screens/CatalogScreen";
+import DetailScreen from '../screens/DetailScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -21,6 +22,9 @@ export default function AppNavigator() {
                     let iconName: string;
                     switch (route.name) {
                         case 'catalog':
+                            iconName = 'bag-outline';
+                            break;
+                        case 'detail':
                             iconName = 'bag-outline';
                             break;
                         case 'events':
@@ -43,6 +47,11 @@ export default function AppNavigator() {
                 name="catalog"
                 children={() => <DefaultStack name="Catalog" screen={CatalogScreen} />}
                 options={{ tabBarLabel: 'Catalog' }}
+            />
+            <Tab.Screen
+                name="detail"
+                children={() => <DefaultStack name="Detail" screen={DetailScreen} />}
+                options={{ tabBarLabel: 'Detail' }}
             />
 
             <Tab.Screen
