@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import ActivityItem from "@/src/components/activity/ActivityItem";
@@ -17,15 +17,18 @@ export default function ActivityHistory(): JSX.Element {
             <Text style={styles.heading}>Activity History</Text>
             <Text style={styles.paragraph}>View your points and event history</Text>
 
-            {items.map((item: IActivityItem) => (
-                <ActivityItem key={item.id} item={item} />
-            ))}
+            <ScrollView style={styles.scrollview}>
+                {items.map((item: IActivityItem) => (
+                    <ActivityItem key={item.id} item={item} />
+                ))}
+            </ScrollView>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
+        flex: 1,
         backgroundColor: "#fff",
         borderRadius: 15,
         padding: 18,
@@ -40,6 +43,10 @@ const styles = StyleSheet.create({
     },
     paragraph: {
         fontSize: 14,
-        color: "#717182"
+        color: "#717182",
+        marginBottom: 10,
+    },
+    scrollview: {
+        flex: 1,
     }
 });

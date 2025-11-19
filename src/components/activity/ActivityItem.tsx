@@ -8,17 +8,72 @@ interface Props {
 }
 
 export default function ActivityItem({ item }: Props): JSX.Element {
-    const color: string = item.points > 0 ? "green" : "red";
+    const isPositive: boolean = item.points >= 0;
+    const symbol: string = isPositive ? "+" : "-";
+    const formattedPoints: string = isPositive ? `+${item.points}` : `${item.points}`
 
     return (
-        <View>
-            <Text>{item.title}</Text>
-            <Text>{item.timestamp}</Text>
-            <Text style={{ color }}>{item.points}</Text>
+        <View style={styles.container}>
+            <View style={[styles.symbolContainer, isPositive ? styles.positiveBackground : styles.negativeBackground]}>
+                <Text style={[styles.symbol, isPositive ? styles.positiveColor : styles.negativeColor]}>{symbol}</Text>
+            </View>
+            <View style={styles.textSection}>
+                <Text style={styles.title}>{item.title}</Text>
+                <Text style={styles.timestamp}>{item.timestamp}</Text>
+            </View>
+
+            <Text style={[styles.points, isPositive ? styles.positiveColor : styles.negativeColor]}>{formattedPoints}</Text>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-
+    container: {
+        flexDirection: "row",
+        alignItems: "center",
+        borderWidth: StyleSheet.hairlineWidth,
+        borderColor: "#ccc",
+        marginVertical: 10,
+        borderRadius: 10,
+        padding: 10,
+        minHeight: 100,
+    },
+    symbolContainer: {
+        width: 30,
+        height: 30,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: 15,
+    },
+    symbol: {
+        fontWeight: 'bold',
+        fontSize: 16,
+        padding: 15,
+    },
+    positiveColor: {
+        color: "green",
+    },
+    negativeColor: {
+        color: "red",
+    },
+    positiveBackground: {
+        backgroundColor: "rgba(0,128,0,0.1)",
+    },
+    negativeBackground: {
+        backgroundColor: "rgba(255,0,0,0.1)",
+    },
+    textSection: {
+        flex: 1,
+        marginHorizontal: 10,
+    },
+    title: {
+        fontSize: 14,
+    },
+    timestamp: {
+        fontSize: 12,
+        color: '#717182',
+    },
+    points: {
+        fontSize: 18,
+    },
 });

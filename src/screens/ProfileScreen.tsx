@@ -14,6 +14,7 @@ export default function ProfileScreen(): JSX.Element {
 
 const styles = StyleSheet.create({
     container: {
+        flex: 1,
         margin: 16
     }
 });
