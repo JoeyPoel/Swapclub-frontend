@@ -1,10 +1,15 @@
-import {StyleSheet, Text, View, FlatList, TouchableOpacity} from 'react-native';
+import {StyleSheet, Text, View, FlatList, TouchableOpacity, ActivityIndicator} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
 import {JSX} from "react/jsx-runtime";
 
+/**
+ * Displays a paginated list of the activity items for the user, currently defaulting to "Points".
+ * Users can toggle between "Points" and "Events" tabs.
+ * @author Rowen Zaal.
+ */
 export default function ActivityHistory(): JSX.Element {
     const [items, setItems] = useState<IActivityItem[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
@@ -18,9 +23,16 @@ export default function ActivityHistory(): JSX.Element {
         })();
     }, [page]);
 
-    //TODO: Make events tab.
+    /**
+     * Fetches a page of activity items based on the selected type (points or events).
+     * TODO: Make events tab.
+     * @param pageNumber is the page to be retrieved.
+     * @param type "points" or "events".
+     */
     const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
         setLoading(true);
+
+        await new Promise(resolve => setTimeout(resolve, 1500));
 
         if (type === "points") {
             const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
@@ -32,6 +44,9 @@ export default function ActivityHistory(): JSX.Element {
         setLoading(false);
     };
 
+    /**
+     * Renders a single activity item in the FlatList.
+     */
     const renderItem = ({ item }: {item: IActivityItem}) => (
         <ActivityItem item={item} />
     );
@@ -63,6 +78,12 @@ export default function ActivityHistory(): JSX.Element {
                 ))}
             </View>
 
+            {loading && (
+                <View style={{ padding: 18, alignItems: 'center' }}>
+                    <ActivityIndicator size="small" color="#1A5D7A" />
+                </View>
+            )}
+
             <FlatList
                 data={items}
                 renderItem={renderItem}
@@ -70,13 +91,15 @@ export default function ActivityHistory(): JSX.Element {
                 onEndReached={(): void => setPage(prev => prev + 1)}
                 onEndReachedThreshold={0.5}
                 showsVerticalScrollIndicator={false}
-                ListEmptyComponent={() => (
-                    <View style={styles.emptyActivityContainer}>
-                        <Text style={styles.emptyActivityText}>
-                            No activity yet
-                        </Text>
-                    </View>
-                )}
+                ListEmptyComponent={
+                    !loading ? (
+                        <View style={styles.emptyActivityContainer}>
+                            <Text style={styles.emptyActivityText}>
+                                No activity yet
+                            </Text>
+                        </View>
+                    ) : null
+                }
             />
         </View>
     );

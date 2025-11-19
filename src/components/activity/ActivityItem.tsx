@@ -8,6 +8,11 @@ interface Props {
     item: IActivityItem;
 }
 
+/**
+ * Renders a single activity entry in the activity history list.
+ * @param item contains the activity data, including title, timestamp and points.
+ * @author Rowen Zaal.
+ */
 export default function ActivityItem({ item }: Props): JSX.Element {
     const isPositive: boolean = item.points >= 0;
     const symbol: string = isPositive ? "+" : "-";
