@@ -1,14 +1,15 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import ActivityHistory from "@/src/components/ActivityHistory";
 
 export default function ProfileScreen() {
     return (
-        <View style={styles.container}>
+        <View>
             <Text>Profile Screen</Text>
+            <ActivityHistory />
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 });
