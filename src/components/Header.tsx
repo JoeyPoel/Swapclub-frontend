@@ -1,12 +1,18 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
+import { useNavigation } from '@react-navigation/native';
+import {Button} from "react-native-paper";
+import {BottomTabNavigationProp} from "@react-navigation/bottom-tabs";
+
 
 /**
  * Header component which displays the logo of app and the current points of the app.
  * TODO: Make points dynamic and load them from current user.
  */
+
 export default function Header() {
+    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <Image
@@ -14,12 +20,13 @@ export default function Header() {
                 style={styles.logo}
                 resizeMode="contain"
             />
+            <Button mode="contained" onPress={() => navigation.navigate('Profile')}>
+                <View style={styles.points}>
+                    <CoinsIcon color="orange" width={16} height={16} />
 
-            <View style={styles.points}>
-                <CoinsIcon color="orange" width={16} height={16} />
-
-                <Text style={styles.pointsText}>200</Text>
-            </View>
+                    <Text style={styles.pointsText}>200</Text>
+                </View>
+            </Button>
         </View>
     );
 }

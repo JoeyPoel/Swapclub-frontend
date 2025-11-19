@@ -8,12 +8,17 @@ import ProfileScreen from "@/src/screens/ProfileScreen";
 import CatalogScreen from "@/src/screens/CatalogScreen";
 import {getIconName, TabName} from "@/src/theme/icons";
 
+
+
 const Tab = createBottomTabNavigator();
 
 /**
  * Responsible for the bottom navigation bar.
  * Can easily be expanded for future pages.
  */
+
+
+
 export default function AppNavigator() {
     return (
         <Tab.Navigator
@@ -54,3 +59,5 @@ export default function AppNavigator() {
         </Tab.Navigator>
     );
 }
+
+
