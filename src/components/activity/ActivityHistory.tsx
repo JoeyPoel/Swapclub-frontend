@@ -41,6 +41,13 @@ export default function ActivityHistory(): JSX.Element {
                 onEndReached={(): void => setPage(prev => prev + 1)}
                 onEndReachedThreshold={0.5}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={() => (
+                    <View style={styles.emptyActivityContainer}>
+                        <Text style={styles.emptyActivityText}>
+                            No activity yet
+                        </Text>
+                    </View>
+                )}
             />
         </View>
     );
@@ -48,13 +55,13 @@ export default function ActivityHistory(): JSX.Element {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         backgroundColor: "#fff",
         borderRadius: 15,
         padding: 18,
         borderColor: "#ccc",
         borderWidth: StyleSheet.hairlineWidth,
         borderStyle: "solid",
+        maxHeight: 500,
     },
     heading: {
         fontSize: 16,
@@ -66,7 +73,12 @@ const styles = StyleSheet.create({
         color: "#717182",
         marginBottom: 10,
     },
-    scrollview: {
-        flex: 1,
+    emptyActivityContainer: {
+        padding: 18,
+        alignItems: "center",
+    },
+    emptyActivityText: {
+        color: "#717182",
+        fontSize: 14,
     }
 });
