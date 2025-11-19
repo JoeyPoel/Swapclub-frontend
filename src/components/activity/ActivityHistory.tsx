@@ -1,27 +1,47 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View, FlatList} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
-import ActivityItem from "@/src/components/activity/ActivityItem";
 import {IActivityItem} from "@/src/types/activityItem";
+import ActivityItem from "@/src/components/activity/ActivityItem";
 import {JSX} from "react/jsx-runtime";
 
 export default function ActivityHistory(): JSX.Element {
     const [items, setItems] = useState<IActivityItem[]>([]);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [page, setPage] = useState<number>(1);
+    const PAGE_SIZE: number = 50;
 
     useEffect((): void => {
-        getActivityHistory().then(setItems);
-    }, [])
+        (async (): Promise<void> => {
+            await loadItems(page);
+        })();
+    }, [page]);
+
+    const loadItems = async (pageNumber: number): Promise<void> => {
+        setLoading(true);
+        // Dit kan later de echte API call zijn met pagina + limit
+        const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
+        setItems((prev: IActivityItem[]) => [...prev, ...data]);
+        setLoading(false);
+    };
+
+    const renderItem = ({ item }: {item: IActivityItem}) => (
+        <ActivityItem item={item} />
+    );
 
     return (
         <View style={styles.container}>
             <Text style={styles.heading}>Activity History</Text>
             <Text style={styles.paragraph}>View your points and event history</Text>
 
-            <ScrollView style={styles.scrollview}>
-                {items.map((item: IActivityItem) => (
-                    <ActivityItem key={item.id} item={item} />
-                ))}
-            </ScrollView>
+            <FlatList
+                data={items}
+                renderItem={renderItem}
+                keyExtractor={(item, index) => `${item.id}-${index}`}
+                onEndReached={(): void => setPage(prev => prev + 1)}
+                onEndReachedThreshold={0.5}
+                showsVerticalScrollIndicator={false}
+            />
         </View>
     );
 };
