@@ -1,11 +1,24 @@
 import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, {useEffect, useState} from 'react';
+import {getActivityHistory} from "@/src/services/activity";
+import ActivityItem from "@/src/components/activity/ActivityItem";
+import {IActivityItem} from "@/src/types/activityItem";
 
 export default function ActivityHistory() {
+    const [items, setItems] = useState<IActivityItem[]>([]);
+
+    useEffect((): void => {
+        getActivityHistory().then(setItems);
+    }, [])
+
     return (
         <View style={styles.container}>
             <Text style={styles.heading}>Activity History</Text>
             <Text style={styles.paragraph}>View your points and event history</Text>
+
+            {items.map((item: IActivityItem) => (
+                <ActivityItem key={item.id} item={item} />
+            ))}
         </View>
     );
 };
