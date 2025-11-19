@@ -32,7 +32,8 @@ export default function ActivityHistory(): JSX.Element {
     const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
         setLoading(true);
 
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        //TODO: Remove this timeout later, used for demonstrating purposes.
+        await new Promise(resolve => setTimeout(resolve, 1000));
 
         if (type === "points") {
             const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
@@ -78,12 +79,6 @@ export default function ActivityHistory(): JSX.Element {
                 ))}
             </View>
 
-            {loading && (
-                <View style={{ padding: 18, alignItems: 'center' }}>
-                    <ActivityIndicator size="small" color="#1A5D7A" />
-                </View>
-            )}
-
             <FlatList
                 data={items}
                 renderItem={renderItem}
@@ -101,6 +96,12 @@ export default function ActivityHistory(): JSX.Element {
                     ) : null
                 }
             />
+
+            {loading && (
+                <View style={{ padding: 18, alignItems: 'center' }}>
+                    <ActivityIndicator size="small" color="#1A5D7A" />
+                </View>
+            )}
         </View>
     );
 };
