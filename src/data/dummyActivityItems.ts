@@ -1,6 +1,6 @@
-import {ActivityItem} from "@/src/types/activityItem";
+import {IActivityItem} from "@/src/types/activityItem";
 
-export const dummyActivityItems: ActivityItem[] = [
+export const dummyActivityItems: IActivityItem[] = [
     {
         id: "1",
         title: "Items contributed at Downtown Swap",

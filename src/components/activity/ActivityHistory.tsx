@@ -3,8 +3,9 @@ import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import ActivityItem from "@/src/components/activity/ActivityItem";
 import {IActivityItem} from "@/src/types/activityItem";
+import {JSX} from "react/jsx-runtime";
 
-export default function ActivityHistory() {
+export default function ActivityHistory(): JSX.Element {
     const [items, setItems] = useState<IActivityItem[]>([]);
 
     useEffect((): void => {

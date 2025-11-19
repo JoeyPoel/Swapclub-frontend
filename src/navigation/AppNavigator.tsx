@@ -7,6 +7,7 @@ import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
 import CatalogScreen from "@/src/screens/CatalogScreen";
 import {getIconName, TabName} from "@/src/theme/icons";
+import {JSX} from "react/jsx-runtime";
 
 const Tab = createBottomTabNavigator();
 
@@ -14,7 +15,7 @@ const Tab = createBottomTabNavigator();
  * Responsible for the bottom navigation bar.
  * Can easily be expanded for future pages.
  */
-export default function AppNavigator() {
+export default function AppNavigator(): JSX.Element {
     return (
         <Tab.Navigator
             screenOptions={({ route }) => ({

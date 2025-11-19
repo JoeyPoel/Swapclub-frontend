@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
+import {JSX} from "react/jsx-runtime";
 
-export default function ProfileScreen() {
+export default function ProfileScreen(): JSX.Element {
     return (
         <View style={styles.container}>
             <Text>Profile Screen</Text>

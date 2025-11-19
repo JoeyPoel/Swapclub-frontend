@@ -1,14 +1,20 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {JSX} from "react/jsx-runtime";
 
 const Stack = createNativeStackNavigator();
+
+interface Props {
+    screen: React.ComponentType;
+    name: string;
+}
 
 /**
  * DefaultStack is a reusable stack navigator wrapper for any screen.
  * @param ScreenComponent the screen component to render inside the stack.
  * @param name the name of the screen (used by React Navigation).
  */
-export default function DefaultStack({ screen: ScreenComponent, name }: any) {
+export default function DefaultStack({ screen, name }: Props): JSX.Element {
     return (
         <Stack.Navigator
             screenOptions={{
@@ -17,7 +23,7 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
         >
             <Stack.Screen
                 name={name}
-                component={ScreenComponent}
+                component={screen}
             />
         </Stack.Navigator>
     );
