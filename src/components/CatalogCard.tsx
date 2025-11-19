@@ -5,11 +5,11 @@ import { lightTheme } from '@/src/theme/theme';
 
 const theme = lightTheme;
 
-export default function CatalogCard() {
+export default function CatalogCard({ cardWidth = 300 }) {
   const [liked, setLiked] = useState(false);
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.cardBackground }]}>
+    <View style={[styles.card, { backgroundColor: theme.colors.cardBackground, width: cardWidth }]}>
       <View style={styles.imageContainer}>
         <Image
           style={styles.thumbnail}
@@ -36,8 +36,7 @@ export default function CatalogCard() {
 
       <View style={styles.info}>
         <Text style={[styles.text, { color: theme.colors.text }]}>Name</Text>
-        <Text style={[styles.text, { color: theme.colors.secondary }]}>Condition</Text>
-        <View style={{ height: 30 }} />
+        <Text style={[styles.text, { color: theme.colors.secondary, marginBottom: 30 }]}>Condition</Text>
         <View style={styles.sizeGenderContainer}>
           <Text style={styles.size}>Size</Text>
           <Text style={styles.gender}>Gender</Text>
@@ -45,8 +44,7 @@ export default function CatalogCard() {
         <View style={{ height: 10 }} />
       </View>
 
-
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={[styles.button, { backgroundColor: 'rgba(26, 93, 122, 0.15)' }]}>
         <Text style={[styles.buttonText, { color: theme.colors.primary }]}>Action</Text>
       </TouchableOpacity>
     </View>
@@ -55,7 +53,6 @@ export default function CatalogCard() {
 
 const styles = StyleSheet.create({
   card: {
-    width: 300,
     borderRadius: 12,
     overflow: 'hidden',
   },
@@ -104,14 +101,14 @@ const styles = StyleSheet.create({
     color: theme.colors.secondary,
     fontWeight: '600',
   },
- banner: {
-  position: 'absolute',
-  bottom: 0,
-  width: '100%',
-  paddingVertical: 6,
-  alignItems: 'center',
-  borderTopLeftRadius: 12,
-  borderTopRightRadius: 12,
+  banner: {
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    paddingVertical: 6,
+    alignItems: 'center',
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
   },
   bannerText: {
     fontSize: 15,
@@ -131,7 +128,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
     paddingVertical: 12,
     borderRadius: 8,
-    backgroundColor: theme.colors.buttonSeeThrough,
   },
   buttonText: {
     textAlign: 'center',
