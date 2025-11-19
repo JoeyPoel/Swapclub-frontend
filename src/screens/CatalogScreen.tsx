@@ -90,8 +90,6 @@ export default function CatalogScreen() {
         onChange={setSpecFilters}
       />
 
-      <View style={styles.spacing} />
-
       <SearchBar
         data={byCategory}
         keys={['name', 'brand']}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { lightTheme } from '@/src/theme/theme';
 
@@ -38,11 +38,12 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
         <View key={filter.key} style={styles.dropdownContainer}>
           <View style={styles.pickerWrapper}>
             <Picker
+              mode="dropdown"
               selectedValue={selected[filter.key]}
               onValueChange={(value) => handleChange(filter.key, value)}
               style={styles.picker}
+              dropdownIconColor="red" 
             >
-              {/* Placeholder → All */}
               <Picker.Item label={filter.title} value="All" />
 
               {filter.options.map((opt) => (
@@ -56,7 +57,6 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
   );
 };
 
-
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -64,21 +64,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     backgroundColor: theme.colors.cardBackground,
     borderRadius: 10,
-    marginVertical: 10,
+    marginVertical: 10,    
+    marginTop: -10,
     gap: 10,
   },
   dropdownContainer: {
     flex: 1,
   },
   pickerWrapper: {
-    backgroundColor: theme.colors.dropdownBackground,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: theme.colors.dropdownBorder,
     overflow: 'hidden',
   },
   picker: {
-    height: 42,
-    color: theme.colors.primary,
+    backgroundColor: theme.colors.dropdownBackground,
+    borderWidth: 0,
+    borderRadius: 7,
   },
 });
