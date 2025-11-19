@@ -1,8 +1,7 @@
 import React from 'react';
 import { View, FlatList, useWindowDimensions } from 'react-native';
 import CatalogCard from '../components/CatalogCard';
-
-const dummyData = Array.from({ length: 12 }, (_, i) => ({ id: i.toString() }));
+import { dummyCatalogData } from '../data/dummyCatalogData';
 
 export default function CatalogScreen() {
   const { width } = useWindowDimensions();
@@ -10,13 +9,21 @@ export default function CatalogScreen() {
   const numColumns = 2;
   const cardWidth = (width - spacing * (numColumns + 1)) / numColumns;
 
+  const handleLikePress = (item: any, liked: boolean) => {
+    console.log(`${item.name} liked status:`, liked);
+  };
+
+  const handleActionPress = (item: any) => {
+    console.log('Action pressed for:', item.name);
+  };
+
   return (
     <FlatList
-      data={dummyData}
+      data={dummyCatalogData}
       keyExtractor={(item) => item.id}
       numColumns={numColumns}
       contentContainerStyle={{ padding: spacing }}
-      renderItem={({ index }) => (
+      renderItem={({ item, index }) => (
         <View
           style={{
             marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
@@ -24,7 +31,18 @@ export default function CatalogScreen() {
             marginBottom: spacing,
           }}
         >
-          <CatalogCard cardWidth={cardWidth} />
+          <CatalogCard
+            cardWidth={cardWidth}
+            name={item.name}
+            brand={item.brand}
+            size={item.size}
+            gender={item.gender}
+            points={item.points}
+            grade={item.grade}
+            thumbnail={item.thumbnail}
+            onLikePress={(liked) => handleLikePress(item, liked)}
+            onActionPress={() => handleActionPress(item)}
+          />
         </View>
       )}
     />
