@@ -3,6 +3,7 @@ import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { lightTheme } from '@/src/theme/theme';
 import { JSX } from 'react/jsx-runtime';
+import { CoinsIcon } from "lucide-react-native";
 
 interface CatalogCardProps {
   cardWidth?: number;
@@ -45,8 +46,9 @@ export default function CatalogCard({
       <View style={[styles.card, { backgroundColor: theme.colors.cardBackground, width: cardWidth }]}>
         <View style={styles.imageContainer}>
           <Image style={styles.thumbnail} source={thumbnail} />
-          <View style={[styles.pointsBadge, { backgroundColor: theme.colors.pointsBackground }]}>
-            <Text style={[styles.pointsText, { color: theme.colors.pointsText }]}>{points} pts</Text>
+          <View style={[styles.pointsBadge, { backgroundColor: theme.colors.pointsBackground, flexDirection: 'row', alignItems: 'center' }]}>
+            <CoinsIcon color={theme.colors.background} width={16} height={16} />
+            <Text style={[styles.pointsText, { color: theme.colors.pointsText, marginLeft: 4 }]}>{points}</Text>
           </View>
           <TouchableOpacity
             style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
