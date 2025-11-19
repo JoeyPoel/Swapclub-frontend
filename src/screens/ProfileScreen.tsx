@@ -1,14 +1,15 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import Wallet from "@/src/components/Wallet";
 
 export default function ProfileScreen() {
     return (
         <View style={styles.container}>
-            <Text>Profile Screen</Text>
+            <Wallet/>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    container: { flex: 1, padding: 10 },
 });
