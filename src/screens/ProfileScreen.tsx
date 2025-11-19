@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import ActivityHistory from "@/src/components/ActivityHistory";
+import ActivityHistory from "@/src/components/activity/ActivityHistory";
 
 export default function ProfileScreen() {
     return (
-        <View>
+        <View style={styles.container}>
             <Text>Profile Screen</Text>
             <ActivityHistory />
         </View>
@@ -12,4 +12,7 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+    container: {
+        margin: 16
+    }
 });
