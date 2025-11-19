@@ -4,8 +4,6 @@ import { FontAwesome } from '@expo/vector-icons';
 import { lightTheme } from '@/src/theme/theme';
 import { JSX } from 'react/jsx-runtime';
 
-const theme = lightTheme;
-
 interface CatalogCardProps {
   cardWidth?: number;
   name?: string;
@@ -18,6 +16,7 @@ interface CatalogCardProps {
   onCardPress?: () => void;
   onActionPress?: () => void;
   onLikePress?: (liked: boolean) => void;
+  theme?: typeof lightTheme;
 }
 
 export default function CatalogCard({
@@ -31,6 +30,7 @@ export default function CatalogCard({
   grade,
   onActionPress,
   onLikePress,
+  theme = lightTheme,
 }: CatalogCardProps): JSX.Element {
   const [liked, setLiked] = useState(false);
 
@@ -62,10 +62,10 @@ export default function CatalogCard({
 
         <View style={styles.info}>
           <Text style={[styles.text, { color: theme.colors.text }]}>{name}</Text>
-          <Text style={[styles.text, { color: theme.colors.secondary, marginBottom: 30 }]}>{brand}</Text>
+          <Text style={[styles.text, { color: theme.colors.lightText, marginBottom: 30 }]}>{brand}</Text>
           <View style={styles.sizeGenderContainer}>
-            <Text style={styles.size}>Size: {size}</Text>
-            <Text style={styles.gender}>{gender}</Text>
+            <Text style={[styles.size, { color: theme.colors.lightText }]}>Size: {size}</Text>
+            <Text style={[styles.gender, { color: theme.colors.lightText }]}>{gender}</Text>
           </View>
         </View>
 
@@ -88,8 +88,8 @@ const styles = StyleSheet.create({
   pointsText: { fontSize: 14, fontWeight: 'bold' },
   heartButton: { position: 'absolute', top: 8, right: 8, padding: 4, borderRadius: 20, opacity: 0.7 },
   sizeGenderContainer: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
-  size: { fontSize: 16, color: theme.colors.secondary, fontWeight: '600' },
-  gender: { fontSize: 16, color: theme.colors.secondary, fontWeight: '600' },
+  size: { fontSize: 16, fontWeight: '600' },
+  gender: { fontSize: 16, fontWeight: '600' },
   banner: { position: 'absolute', bottom: 0, width: '100%', paddingVertical: 6, alignItems: 'center', borderTopLeftRadius: 12, borderTopRightRadius: 12 },
   bannerText: { fontSize: 15, fontWeight: '600' },
   info: { paddingHorizontal: 12, paddingTop: 12 },

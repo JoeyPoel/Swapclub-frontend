@@ -7,7 +7,8 @@ export const lightTheme = {
     background: '#FFFFFF',
     text: '#000000',
     cardBackground: '#FFFFFF',
-    buttonSeeThrough: 'rgba(26, 93, 122, 0.15)'
+    buttonSeeThrough: 'rgba(26, 93, 122, 0.15)',
+    lightText: '#888888',
   },
 };
 
@@ -20,6 +21,7 @@ export const darkTheme = {
     background: '#121212',
     text: '#FFFFFF',
     cardBackground: '#1F1F1F',
-    buttonSeeThrough: 'rgba(26, 93, 122, 0.15)'
+    buttonSeeThrough: 'rgba(26, 93, 122, 0.15)',
+    lightText: '#AAAAAA',
   },
 };
