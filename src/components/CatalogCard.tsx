@@ -75,7 +75,7 @@ export default function CatalogCard({
           style={[styles.button, { backgroundColor: theme.colors.buttonSeeThrough }]}
           onPress={onActionPress}
         >
-          <Text style={[styles.buttonText, { color: theme.colors.primary }]}>Action</Text>
+          <Text style={[styles.buttonText, { color: theme.colors.primary }]}>View</Text>
         </TouchableOpacity>
       </View>
     </TouchableOpacity>

@@ -1,9 +1,11 @@
+// CatalogScreen.tsx
 import { lightTheme } from '@/src/theme/theme';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import CatalogCard from '../components/CatalogCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/Searchbar';
+import { SpecificationFilter } from '../components/specificationFilter';
 import { dummyCatalogData } from '../data/dummyCatalogData';
 import { dummyCategories } from '../data/dummyCategories';
 
@@ -15,44 +17,89 @@ export default function CatalogScreen() {
   const numColumns = 2;
   const cardWidth = (width - spacing * (numColumns + 1)) / numColumns;
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchResults, setSearchResults] = useState(dummyCatalogData);
+  const [specFilters, setSpecFilters] = useState<Record<string, any>>({});
 
-  const handleLikePress = (item: any, liked: boolean) => {
-    console.log(`${item.name} liked status:`, liked);
-  };
-
-  const handleActionPress = (item: any) => {
-    console.log('Action pressed for:', item.name);
-  };
-
-  // Filter first by category, then by search
-  const filteredByCategory =
+  const byCategory =
     selectedCategory === 'all'
       ? dummyCatalogData
-      : dummyCatalogData.filter((item) => item.categoryId === selectedCategory);
+      : dummyCatalogData.filter((i) => i.categoryId === selectedCategory);
 
-  // Apply search results on top of category filter
-  const displayedData = searchResults.filter((item) =>
-    filteredByCategory.some((catItem) => catItem.id === item.id)
+  const bySearch = searchResults.filter((i) =>
+    byCategory.some((c) => c.id === i.id)
   );
 
+  const bySpecs = bySearch.filter((item) => {
+  return Object.entries(specFilters).every(([key, value]) => {
+    if (value === 'All') {
+      return true;
+    }
+
+    const itemValue = (item as any)[key];
+
+    if (Array.isArray(itemValue)) {
+      return itemValue.includes(value);
+    }
+
+    return itemValue === value;
+  });
+});
+
+
+  const displayed = bySpecs;
+
   return (
-    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+    <View style={styles.container}>
       <CategoryFilter
         categories={dummyCategories}
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
 
+      <SpecificationFilter
+        filters={[
+          {
+            key: 'gender',
+            title: 'Gender',
+            options: [
+              { label: 'Male', value: 'Male' },
+              { label: 'Female', value: 'Female' },
+              { label: 'Unisex', value: 'Unisex' },
+            ],
+          },
+          {
+            key: 'size',
+            title: 'Size',
+            options: [
+              { label: 'S', value: 'S' },
+              { label: 'M', value: 'M' },
+              { label: 'L', value: 'L' },
+            ],
+          },
+          {
+            key: 'condition',
+            title: 'Condition',
+            options: [
+              { label: 'Like New', value: 'Like new' },
+              { label: 'Lightly worn', value: 'Lightly worn' },
+              { label: 'Well worn', value: 'Well worn' },
+            ],
+          },
+        ]}
+        onChange={setSpecFilters}
+      />
+
+      <View style={styles.spacing} />
+
       <SearchBar
-        data={filteredByCategory} // always filter from category-filtered full list
+        data={byCategory}
         keys={['name', 'brand']}
         placeholder="Search by name or brand"
         onSearchResults={setSearchResults}
       />
 
-      {displayedData.length === 0 ? (
+      {displayed.length === 0 ? (
         <View style={styles.noDataContainer}>
           <Text style={[styles.noDataText, { color: theme.colors.lightText }]}>
             No items found
@@ -60,7 +107,7 @@ export default function CatalogScreen() {
         </View>
       ) : (
         <FlatList
-          data={displayedData}
+          data={displayed}
           keyExtractor={(item) => item.id}
           numColumns={numColumns}
           contentContainerStyle={{ padding: spacing }}
@@ -81,8 +128,6 @@ export default function CatalogScreen() {
                 points={item.points}
                 grade={item.grade}
                 thumbnail={item.thumbnail}
-                onLikePress={(liked) => handleLikePress(item, liked)}
-                onActionPress={() => handleActionPress(item)}
               />
             </View>
           )}
@@ -93,12 +138,8 @@ export default function CatalogScreen() {
 }
 
 const styles = StyleSheet.create({
-  noDataContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  noDataText: {
-    fontSize: 18,
-  },
+  container: { flex: 1, backgroundColor: theme.colors.background },
+  spacing: { height: 10 },
+  noDataContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  noDataText: { fontSize: 18 },
 });
