@@ -4,3 +4,5 @@ export interface IActivityItem {
     points: number;
     timestamp: Date;
 }
+
+export type ActivityType = "points" | "events";
