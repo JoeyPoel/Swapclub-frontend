@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import {IActivityItem} from "@/src/types/activityItem";
 import {JSX} from "react/jsx-runtime";
+import { formatTimeAgo } from "@/src/utils/date";
 
 interface Props {
     item: IActivityItem;
@@ -19,7 +20,7 @@ export default function ActivityItem({ item }: Props): JSX.Element {
             </View>
             <View style={styles.textSection}>
                 <Text style={styles.title}>{item.title}</Text>
-                <Text style={styles.timestamp}>{item.timestamp}</Text>
+                <Text style={styles.timestamp}>{formatTimeAgo(item.timestamp)}</Text>
             </View>
 
             <Text style={[styles.points, isPositive ? styles.positiveColor : styles.negativeColor]}>{formattedPoints}</Text>
@@ -33,10 +34,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: "#ccc",
-        marginVertical: 10,
+        marginVertical: 8,
         borderRadius: 10,
         padding: 10,
-        minHeight: 100,
+        minHeight: 70,
     },
     symbolContainer: {
         width: 30,
@@ -46,9 +47,9 @@ const styles = StyleSheet.create({
         borderRadius: 15,
     },
     symbol: {
-        fontWeight: 'bold',
-        fontSize: 16,
-        padding: 15,
+        fontSize: 18,
+        lineHeight: 30,
+        paddingBottom: 3
     },
     positiveColor: {
         color: "green",
@@ -68,6 +69,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 14,
+        marginBottom: 5,
     },
     timestamp: {
         fontSize: 12,
