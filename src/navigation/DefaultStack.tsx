@@ -15,7 +15,7 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
                         <Header />
                     </SafeAreaView>
                 ),
-                headerShown: true
+                headerShown: false
             }}
         >
             <Stack.Screen
