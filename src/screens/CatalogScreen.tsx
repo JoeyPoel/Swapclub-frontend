@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 import CatalogCard from '../components/CatalogCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/Searchbar';
-import { SpecificationFilter } from '../components/specificationFilter';
+import { SpecificationFilter } from '../components/SpecificationFilter';
 import { dummyCatalogData } from '../data/dummyCatalogData';
 import { dummyCategories } from '../data/dummyCategories';
 import { useNavigation } from '@react-navigation/native';
@@ -34,7 +34,6 @@ export default function CatalogScreen() {
   const bySpecs = bySearch.filter((item) => {
     return Object.entries(specFilters).every(([key, value]) => {
       if (value === 'All') return true;
-
       const itemValue = (item as any)[key];
       if (Array.isArray(itemValue)) return itemValue.includes(value);
       return itemValue === value;
@@ -43,14 +42,13 @@ export default function CatalogScreen() {
 
   const displayed = bySpecs;
 
-  return (
-    <View style={styles.container}>
+  const renderHeader = () => (
+    <View style={{ backgroundColor: 'transparent', paddingTop: 60 }}>
       <CategoryFilter
         categories={dummyCategories}
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
-
       <SpecificationFilter
         filters={[
           {
@@ -83,58 +81,62 @@ export default function CatalogScreen() {
         ]}
         onChange={setSpecFilters}
       />
+    </View>
+  );
 
-      <SearchBar
-        data={byCategory}
-        keys={['name', 'brand']}
-        placeholder="Search by name or brand"
-        onSearchResults={setSearchResults}
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={displayed}
+        keyExtractor={(item) => item.id}
+        numColumns={numColumns}
+        contentContainerStyle={{ padding: spacing }}
+        ListHeaderComponent={renderHeader}
+        renderItem={({ item, index }) => (
+          <View
+            style={{
+              marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
+              marginRight: index % numColumns === 0 ? spacing / 2 : 0,
+              marginBottom: spacing,
+            }}
+          >
+            <CatalogCard
+              cardWidth={cardWidth}
+              name={item.name}
+              brand={item.brand}
+              size={item.size}
+              gender={item.gender}
+              points={item.points}
+              grade={item.grade}
+              thumbnail={item.thumbnail}
+              onActionPress={() =>
+                navigation.navigate('Detail', { itemId: item.id })
+              }
+            />
+          </View>
+        )}
       />
-
-      {displayed.length === 0 ? (
-        <View style={styles.noDataContainer}>
-          <Text style={[styles.noDataText, { color: theme.colors.lightText }]}>
-            No items found
-          </Text>
-        </View>
-      ) : (
-        <FlatList
-          data={displayed}
-          keyExtractor={(item) => item.id}
-          numColumns={numColumns}
-          contentContainerStyle={{ padding: spacing }}
-          renderItem={({ item, index }) => (
-            <View
-              style={{
-                marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
-                marginRight: index % numColumns === 0 ? spacing / 2 : 0,
-                marginBottom: spacing,
-              }}
-            >
-              <CatalogCard
-                cardWidth={cardWidth}
-                name={item.name}
-                brand={item.brand}
-                size={item.size}
-                gender={item.gender}
-                points={item.points}
-                grade={item.grade}
-                thumbnail={item.thumbnail}
-                 onActionPress={() =>
-                  navigation.navigate('Detail', { itemId: item.id })
-                }
-              />
-            </View>
-          )}
+      <View style={styles.searchOverlay}>
+        <SearchBar
+          data={byCategory}
+          keys={['name', 'brand']}
+          placeholder="Search by name or brand"
+          onSearchResults={setSearchResults}
         />
-      )}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
-  spacing: { height: 10 },
   noDataContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   noDataText: { fontSize: 18 },
+  searchOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+  },
 });

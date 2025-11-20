@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
+import { View, StyleSheet } from 'react-native';
+import DropDownPicker from 'react-native-dropdown-picker';
 import { lightTheme } from '@/src/theme/theme';
 
 const theme = lightTheme;
@@ -26,6 +26,10 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
     filters.reduce((acc, f) => ({ ...acc, [f.key]: 'All' }), {})
   );
 
+  const [open, setOpen] = useState<Record<string, boolean>>(
+    filters.reduce((acc, f) => ({ ...acc, [f.key]: false }), {})
+  );
+
   const handleChange = (key: string, value: any) => {
     const updated = { ...selected, [key]: value };
     setSelected(updated);
@@ -34,23 +38,24 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
 
   return (
     <View style={styles.container}>
-      {filters.map((filter) => (
-        <View key={filter.key} style={styles.dropdownContainer}>
-          <View style={styles.pickerWrapper}>
-            <Picker
-              mode="dropdown"
-              selectedValue={selected[filter.key]}
-              onValueChange={(value) => handleChange(filter.key, value)}
-              style={styles.picker}
-              dropdownIconColor="red" 
-            >
-              <Picker.Item label={filter.title} value="All" />
-
-              {filter.options.map((opt) => (
-                <Picker.Item key={String(opt.value)} label={opt.label} value={opt.value} />
-              ))}
-            </Picker>
-          </View>
+      {filters.map((filter, index) => (
+        <View key={filter.key} style={styles.dropdownWrapper}>
+          <DropDownPicker
+            open={open[filter.key]}
+            value={selected[filter.key]}
+            items={[{ label: filter.title, value: 'All' }, ...filter.options]}
+            setOpen={(isOpen) =>
+              setOpen((prev) => ({ ...prev, [filter.key]: Boolean(isOpen) }))
+            }
+            setValue={(cb) => {
+              const value = cb(selected[filter.key]);
+              handleChange(filter.key, value);
+            }}
+            style={styles.dropdown}
+            containerStyle={styles.dropdownOuterContainer}  // verplichte stijl voor hoogte
+            dropDownContainerStyle={styles.dropdownContainer}
+            zIndex={9999 - index}
+          />
         </View>
       ))}
     </View>
@@ -60,23 +65,35 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     backgroundColor: theme.colors.cardBackground,
-    borderRadius: 10,
-    marginVertical: 10,    
+    borderRadius: 14,
+    marginVertical: 8,
     marginTop: -10,
-    gap: 10,
+    gap: 8,
+    zIndex: 9999,
+  },
+  dropdownWrapper: {
+    flex: 1,
+    zIndex: 9999,
+  },
+  dropdown: {
+    backgroundColor: theme.colors.dropdownBackground,
+    borderColor: theme.colors.dropdownBorder,
+    borderWidth: 1,
+    borderRadius: 12,
+    height: 28,
+    minHeight: 28,
+    paddingHorizontal: 8,
+  },
+  dropdownOuterContainer: {
+    height: 30,
   },
   dropdownContainer: {
-    flex: 1,
-  },
-  pickerWrapper: {
-    overflow: 'hidden',
-  },
-  picker: {
     backgroundColor: theme.colors.dropdownBackground,
-    borderWidth: 0,
-    borderRadius: 7,
+    borderColor: theme.colors.dropdownBorder,
+    borderWidth: 1,
+    borderRadius: 12,
   },
 });

@@ -1,12 +1,7 @@
-import React from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import { lightTheme } from '@/src/theme/theme';
-
-export interface Category {
-  id: string;
-  name: string;
-  image: any;
-}
+import React from 'react';
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Category } from '../types/category';
 
 interface CategoryFilterProps {
   categories: Category[];

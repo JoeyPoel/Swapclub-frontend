@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     marginHorizontal: 16,
-    marginTop: -10,
+    marginTop: +15,
     marginBottom: 10,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
