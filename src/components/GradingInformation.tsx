@@ -3,7 +3,8 @@ import { StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Entry = {
   label: string;
-  value: string | number;
+  value?: string | number;
+
 };
 
 type Props = {

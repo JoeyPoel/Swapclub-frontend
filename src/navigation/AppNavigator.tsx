@@ -1,16 +1,19 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DefaultStack from './DefaultStack';
-//import ProfileScreen from '../screens/ProfileScreen';
 import { Ionicons } from '@expo/vector-icons';
 import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
 import CatalogScreen from "@/src/screens/CatalogScreen";
-import DetailScreen from '../screens/DetailScreen';
+import {getIconName, TabName} from "@/src/theme/icons";
 
 const Tab = createBottomTabNavigator();
 
+/**
+ * Responsible for the bottom navigation bar.
+ * Can easily be expanded for future pages.
+ */
 export default function AppNavigator() {
     return (
         <Tab.Navigator
@@ -18,27 +21,9 @@ export default function AppNavigator() {
                 headerShown: false,
                 tabBarActiveTintColor: '#1A5D7A',
                 tabBarInactiveTintColor: '#717182',
-                tabBarIcon: ({ color, size }) => {
-                    let iconName: string;
-                    switch (route.name) {
-                        case 'catalog':
-                            iconName = 'bag-outline';
-                            break;
-                        case 'detail':
-                            iconName = 'bag-outline';
-                            break;
-                        case 'events':
-                            iconName = 'calendar-outline';
-                            break;
-                        case 'info':
-                            iconName = 'information-circle-outline';
-                            break;
-                        case 'profile':
-                            iconName = 'person-outline';
-                            break;
-                        default:
-                            iconName = 'help-outline';
-                    }
+                tabBarIcon: ({ color, size, focused }) => {
+                    const tab: TabName = route.name as TabName;
+                    const iconName: string = getIconName(tab, focused);
                     return <Ionicons name={iconName as any} size={size} color={color} />;
                 },
             })}
@@ -47,11 +32,6 @@ export default function AppNavigator() {
                 name="catalog"
                 children={() => <DefaultStack name="Catalog" screen={CatalogScreen} />}
                 options={{ tabBarLabel: 'Catalog' }}
-            />
-            <Tab.Screen
-                name="detail"
-                children={() => <DefaultStack name="Detail" screen={DetailScreen} />}
-                options={{ tabBarLabel: 'Detail' }}
             />
 
             <Tab.Screen

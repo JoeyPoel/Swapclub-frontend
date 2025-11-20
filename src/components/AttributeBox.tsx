@@ -3,25 +3,18 @@ import React from 'react';
 import { StyleSheet, Text, View, ViewStyle } from 'react-native';
  
 type Entry = {
-
   icon?: React.ElementType;
-
   label: string;
-
   value: string | number;
 
 };
  
 type Props = {
-
   entries: Entry[];
-
   containerStyle?: ViewStyle;
-
 };
  
 export default function AttributeBox({ entries, containerStyle }: Props) {
-
   return (
 <View style={[styles.container, containerStyle]}>
 <View style={styles.horizontalRow}>
