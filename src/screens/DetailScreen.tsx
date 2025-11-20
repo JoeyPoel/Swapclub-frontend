@@ -14,9 +14,7 @@ export default function DetailScreen() {
   const route = useRoute();
   const { itemId } = route.params as { itemId: string };
 
-  // Get base catalog data
   const catalogItem = dummyCatalogData.find(i => i.id === itemId);
-  // Get extra detail data
   const detailItem = dummyDetailData.find(i => i.id === itemId);
 
   const handleBack = () => navigation.goBack();
@@ -32,10 +30,11 @@ export default function DetailScreen() {
   return (
     <View style={styles.container}>
       <ScrollView>
+
         <Pressable onPress={handleBack} style={styles.backButton}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={styles.rowCenter}>
             <ArrowLeft size={16} color="#fff" />
-            <Text style={[styles.backButtonText, { marginLeft: 8 }]}>Back to catalog</Text>
+            <Text style={styles.backButtonText}>Back to catalog</Text>
           </View>
         </Pressable>
 
@@ -79,14 +78,15 @@ export default function DetailScreen() {
           ]}
         />
 
-        <Pressable style={styles.primaryButton} onPress={() => {}}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable style={styles.primaryButton}>
+          <View style={styles.rowCenter}>
             <CoinsIcon size={20} color="#fff" />
-            <Text style={[styles.primaryButtonText, { marginLeft: 8 }]}>
+            <Text style={styles.primaryButtonText}>
               Claim for {catalogItem.points} points
             </Text>
           </View>
         </Pressable>
+
       </ScrollView>
     </View>
   );
@@ -94,16 +94,68 @@ export default function DetailScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, backgroundColor: '#fff' },
+
+  rowCenter: { flexDirection: 'row', alignItems: 'center' },
+
   mainImage: { width: '100%', height: 300, borderRadius: 10, marginBottom: 20 },
-  backButton: { backgroundColor: '#1A5D7A', paddingVertical: 6, paddingHorizontal: 12, borderRadius: 5, alignSelf: 'flex-start', marginBottom: 10 },
-  backButtonText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: 10 },
-  title: { fontSize: 17, fontWeight: 'bold', flex: 1, marginRight: 8 },
-  condition: { fontSize: 15, color: 'white', backgroundColor: '#1A5D7A', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6 },
+
+  backButton: { 
+    backgroundColor: '#1A5D7A',
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 5,
+    alignSelf: 'flex-start',
+    marginBottom: 10 
+  },
+  backButtonText: { 
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginLeft: 8 
+  },
+
+  titleRow: { 
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: 10 
+  },
+  title: { 
+    fontSize: 17,
+    fontWeight: 'bold',
+    flex: 1,
+    marginRight: 8 
+  },
+  condition: { 
+    fontSize: 15,
+    color: 'white',
+    backgroundColor: '#1A5D7A',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 6 
+  },
+
   brand: { fontSize: 15, color: '#555', marginBottom: 10 },
+
   pointsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, marginBottom: 20 },
   pointsText: { fontSize: 18, fontWeight: 'bold', color: '#1A5D7A', marginLeft: 6 },
+
   itemInformationTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
-  primaryButton: { backgroundColor: '#1A5D7A', paddingVertical: 12, paddingHorizontal: 20, borderRadius: 8, width: '100%', alignItems: 'center', marginTop: 20 },
-  primaryButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+
+  primaryButton: { 
+    backgroundColor: '#1A5D7A',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 20 
+  },
+  primaryButtonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginLeft: 8
+  }
 });
