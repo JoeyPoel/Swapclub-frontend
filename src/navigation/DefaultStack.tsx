@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {JSX} from "react/jsx-runtime";
+import DetailScreen from '../screens/DetailScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,6 +25,12 @@ export default function DefaultStack({ screen, name }: Props): JSX.Element {
             <Stack.Screen
                 name={name}
                 component={screen}
+            />
+
+             <Stack.Screen
+                name="Detail"
+                component={DetailScreen}
+                options={{ title: 'Detail' }}
             />
         </Stack.Navigator>
     );
