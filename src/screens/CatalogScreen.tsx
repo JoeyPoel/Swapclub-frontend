@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from '../components/CatalogCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/Searchbar';
-import { SpecificationFilter } from '../components/specificationFilter';
+import { SpecificationFilter } from '../components/SpecificationFilter';
 import { dummyCatalogData } from '../data/dummyCatalogData';
 import { dummyCategories } from '../data/dummyCategories';
 import { useNavigation } from '@react-navigation/native';
@@ -141,14 +141,14 @@ const styles = StyleSheet.create({
 
   headerWrapper: {
     backgroundColor: theme.colors.background,
-    paddingTop: 70,
+    paddingTop: 80,
     paddingBottom: 10,
     zIndex: 999,
   },
 
   searchOverlay: {
     position: 'absolute',
-    top: 10,
+    top: 20,
     left: 20,
     right: 20,
     zIndex: 9999,
