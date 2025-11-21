@@ -1,14 +1,46 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function EventsScreen() {
+/**
+ * EventsScreen
+ */
+const EventsScreen: React.FC = () => {
     return (
-        <View style={styles.container}>
-            <Text>Events Screen</Text>
-        </View>
+        <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+            <View style={styles.header}>
+                <Text style={styles.title}>Events</Text>
+                <Text style={styles.subtitle}>Register and earn points</Text>
+            </View>
+        </SafeAreaView>
     );
-}
+};
+
+export default EventsScreen;
+
+/* ------------------------------------------------------ */
+/* ------------------------- STYLES ---------------------- */
+/* ------------------------------------------------------ */
 
 const styles = StyleSheet.create({
-    container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#FFFFFF',
+    },
+    header: {
+        paddingTop: 16,
+        paddingBottom: 12,
+        paddingHorizontal: 16,
+    },
+    title: {
+        fontSize: 16,
+        fontWeight: '400',
+        color: '#000000',
+    },
+    subtitle: {
+        marginTop: 4,
+        fontSize: 14,
+        fontWeight: '400',
+        color: '#717182',
+    },
 });
