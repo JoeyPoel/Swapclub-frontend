@@ -1,6 +1,6 @@
 import { lightTheme } from '@/src/theme/theme';
 import React, { useState } from 'react';
-import { FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from '../components/CatalogCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/Searchbar';
@@ -16,7 +16,7 @@ export default function CatalogScreen() {
   const { width } = useWindowDimensions();
   const spacing = 5;
   const numColumns = 2;
-  const cardWidth = (width - spacing * (numColumns + 1)) / numColumns;
+  const cardWidth = (width - 40 - spacing * (numColumns - 1)) / numColumns;
 
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchResults, setSearchResults] = useState(dummyCatalogData);
@@ -90,7 +90,7 @@ export default function CatalogScreen() {
         data={displayed}
         keyExtractor={(item) => item.id}
         numColumns={numColumns}
-        contentContainerStyle={{ padding: spacing }}
+        contentContainerStyle={{ paddingBottom: 20 }}
         ListHeaderComponent={renderHeader}
         renderItem={({ item, index }) => (
           <View
@@ -129,9 +129,9 @@ export default function CatalogScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { flex: 1, padding: 20, backgroundColor: theme.colors.background },
   noDataContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  noDataText: { fontSize: 18 },
+  noDataText: { fontSize: 18, color: theme.colors.text },
   searchOverlay: {
     position: 'absolute',
     top: 0,
