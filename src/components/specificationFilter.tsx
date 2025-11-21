@@ -52,12 +52,10 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
                 handleChange(filter.key, value);
               }}
               style={styles.dropdown}
-              containerStyle={styles.dropdownOuterContainer}  // verplichte stijl voor hoogte
+              containerStyle={styles.dropdownOuterContainer}  
               dropDownContainerStyle={[styles.dropdownContainer, { elevation: 8 }]}
               zIndex={9999 - index}
               zIndexInverse={index}
-              //add print statement to see the value when changed zindex
-              onChangeValue={(value) => console.log(index, value)}
             />
         </View>
       ))}
