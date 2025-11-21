@@ -87,13 +87,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingBottom: 16,
     },
-    // Voor lege lijst: nog steeds padding, maar geen centering van de header
     listContentEmpty: {
         paddingHorizontal: 16,
         paddingBottom: 16,
     },
 
-    // Simpele card voor Sprint 1
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
