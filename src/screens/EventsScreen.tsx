@@ -18,10 +18,6 @@ const EventsScreen: React.FC = () => {
 
 export default EventsScreen;
 
-/* ------------------------------------------------------ */
-/* ------------------------- STYLES ---------------------- */
-/* ------------------------------------------------------ */
-
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
