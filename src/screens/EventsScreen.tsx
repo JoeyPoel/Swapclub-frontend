@@ -9,17 +9,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Event = {
     id: string;
+    title: string;
 };
 
-// Temporary mock data – currently empty for sprint
-const mockEvents: Event[] = [];
+// Temporary mock data – will later be replaced by backend data
+const mockEvents: Event[] = [
+    { id: '1', title: 'First Saturdays - Gallery Tour' },
+    { id: '2', title: 'Downtown Clothing Swap' },
+];
 
 const EventsScreen: React.FC = () => {
     const hasEvents = mockEvents.length > 0;
 
     const renderEventItem = ({ item }: { item: Event }) => {
         return (
-            <View style={styles.card} />
+            <View style={styles.card}>
+                <Text style={styles.cardTitle}>{item.title}</Text>
+            </View>
         );
     };
 
@@ -81,10 +87,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingBottom: 16,
     },
+    // Voor lege lijst: nog steeds padding, maar geen centering van de header
     listContentEmpty: {
-        flexGrow: 1,
+        paddingHorizontal: 16,
+        paddingBottom: 16,
     },
 
+    // Simpele card voor Sprint 1
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
@@ -94,12 +103,16 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#E3E3E8',
     },
+    cardTitle: {
+        fontSize: 16,
+        fontWeight: '500',
+        color: '#000000',
+    },
 
     emptyStateContainer: {
-        flex: 1,
-        justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 32,
+        marginTop: 40,
     },
     emptyStateTitle: {
         fontSize: 16,
