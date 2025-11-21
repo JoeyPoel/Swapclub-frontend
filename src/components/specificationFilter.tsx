@@ -40,22 +40,25 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
     <View style={styles.container}>
       {filters.map((filter, index) => (
         <View key={filter.key} style={styles.dropdownWrapper}>
-          <DropDownPicker
-            open={open[filter.key]}
-            value={selected[filter.key]}
-            items={[{ label: filter.title, value: 'All' }, ...filter.options]}
-            setOpen={(isOpen) =>
-              setOpen((prev) => ({ ...prev, [filter.key]: Boolean(isOpen) }))
-            }
-            setValue={(cb) => {
-              const value = cb(selected[filter.key]);
-              handleChange(filter.key, value);
-            }}
-            style={styles.dropdown}
-            containerStyle={styles.dropdownOuterContainer}  // verplichte stijl voor hoogte
-            dropDownContainerStyle={styles.dropdownContainer}
-            zIndex={9999 - index}
-          />
+            <DropDownPicker
+              open={open[filter.key]}
+              value={selected[filter.key]}
+              items={[{ label: filter.title, value: 'All' }, ...filter.options]}
+              setOpen={(isOpen) =>
+                setOpen((prev) => ({ ...prev, [filter.key]: Boolean(isOpen) }))
+              }
+              setValue={(cb) => {
+                const value = cb(selected[filter.key]);
+                handleChange(filter.key, value);
+              }}
+              style={styles.dropdown}
+              containerStyle={styles.dropdownOuterContainer}  // verplichte stijl voor hoogte
+              dropDownContainerStyle={[styles.dropdownContainer, { elevation: 8 }]}
+              zIndex={9999 - index}
+              zIndexInverse={index}
+              //add print statement to see the value when changed zindex
+              onChangeValue={(value) => console.log(index, value)}
+            />
         </View>
       ))}
     </View>
@@ -72,11 +75,9 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     marginTop: -10,
     gap: 8,
-    zIndex: 9999,
   },
   dropdownWrapper: {
     flex: 1,
-    zIndex: 9999,
   },
   dropdown: {
     backgroundColor: theme.colors.dropdownBackground,
@@ -95,5 +96,6 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.dropdownBorder,
     borderWidth: 1,
     borderRadius: 12,
+   
   },
 });

@@ -84,7 +84,7 @@ export default function CatalogCard({
 
 const styles = StyleSheet.create({
   card: { borderRadius: 12, overflow: 'hidden' },
-  imageContainer: { width: '100%', height: 225, position: 'relative' },
+  imageContainer: { width: '100%', height: 225, position: 'relative', overflow: 'hidden' },
   thumbnail: { width: '100%', height: '100%', borderRadius: 8 },
   pointsBadge: { position: 'absolute', top: 8, left: 8, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6 },
   pointsText: { fontSize: 14, fontWeight: 'bold' },
