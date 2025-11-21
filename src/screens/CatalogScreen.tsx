@@ -44,44 +44,13 @@ export default function CatalogScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.headerWrapper}>
-        <CategoryFilter
-          categories={dummyCategories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
-
-        <SpecificationFilter
-          filters={[
-            {
-              key: 'gender',
-              title: 'Gender',
-              options: [
-                { label: 'Male', value: 'Male' },
-                { label: 'Female', value: 'Female' },
-                { label: 'Unisex', value: 'Unisex' },
-              ],
-            },
-            {
-              key: 'size',
-              title: 'Size',
-              options: [
-                { label: 'S', value: 'S' },
-                { label: 'M', value: 'M' },
-                { label: 'L', value: 'L' },
-              ],
-            },
-            {
-              key: 'grade',
-              title: 'Condition',
-              options: [
-                { label: 'Like New', value: 'Like new' },
-                { label: 'Lightly worn', value: 'Lightly worn' },
-                { label: 'Well worn', value: 'Well worn' },
-              ],
-            },
-          ]}
-          onChange={setSpecFilters}
+      
+      <View style={styles.searchOverlay}>
+        <SearchBar
+          data={byCategory}
+          keys={['name', 'brand']}
+          placeholder="Search by name or brand"
+          onSearchResults={setSearchResults}
         />
       </View>
 
@@ -89,7 +58,52 @@ export default function CatalogScreen() {
         data={displayed}
         keyExtractor={(item) => item.id}
         numColumns={numColumns}
+        stickyHeaderIndices={[0]} 
         contentContainerStyle={{ paddingBottom: 20 }}
+
+        ListHeaderComponent={
+          <View style={styles.headerWrapper}>
+            <CategoryFilter
+              categories={dummyCategories}
+              selectedCategory={selectedCategory}
+              onSelectCategory={setSelectedCategory}
+            />
+
+            <SpecificationFilter
+              filters={[
+                {
+                  key: 'gender',
+                  title: 'Gender',
+                  options: [
+                    { label: 'Male', value: 'Male' },
+                    { label: 'Female', value: 'Female' },
+                    { label: 'Unisex', value: 'Unisex' },
+                  ],
+                },
+                {
+                  key: 'size',
+                  title: 'Size',
+                  options: [
+                    { label: 'S', value: 'S' },
+                    { label: 'M', value: 'M' },
+                    { label: 'L', value: 'L' },
+                  ],
+                },
+                {
+                  key: 'grade',
+                  title: 'Condition',
+                  options: [
+                    { label: 'Like New', value: 'Like new' },
+                    { label: 'Lightly worn', value: 'Lightly worn' },
+                    { label: 'Well worn', value: 'Well worn' },
+                  ],
+                },
+              ]}
+              onChange={setSpecFilters}
+            />
+          </View>
+        }
+
         renderItem={({ item, index }) => (
           <View
             style={{
@@ -114,33 +128,29 @@ export default function CatalogScreen() {
           </View>
         )}
       />
-
-      <View style={styles.searchOverlay}>
-        <SearchBar
-          data={byCategory}
-          keys={['name', 'brand']}
-          placeholder="Search by name or brand"
-          onSearchResults={setSearchResults}
-        />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    paddingHorizontal: 20, 
+    backgroundColor: theme.colors.background 
+  },
 
   headerWrapper: {
-    zIndex: 99999,
-    elevation: 50,
-    position: 'relative',
-    paddingTop: 60,
+    backgroundColor: theme.colors.background,
+    paddingTop: 70,
+    paddingBottom: 10,
+    zIndex: 999,
   },
 
   searchOverlay: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
+    top: 10,
+    left: 20,
+    right: 20,
+    zIndex: 9999,
   },
 });
