@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
+import {JSX} from "react/jsx-runtime";
 
 /**
  * Header component which displays the logo of app and the current points of the app.
  * TODO: Make points dynamic and load them from current user.
  */
-export default function Header() {
+export default function Header(): JSX.Element {
     return (
         <View style={styles.container}>
             <Image
@@ -31,8 +32,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        borderBottomWidth: 0.3,
-        borderBottomColor: '#333',
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: '#ccc',
     },
     logo: {
         width: 40,
