@@ -1,17 +1,18 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
-import { useNavigation } from '@react-navigation/native';
-import {Button} from "react-native-paper";
+import { Button } from "react-native-paper";
+import { useNavigation } from '@react-navigation/native'; // Import the hook
+import type { StackNavigationProp } from '@react-navigation/stack';
 
-
-/**
- * Header component which displays the logo of app and the current points of the app.
- * TODO: Make points dynamic and load them from current user.
- */
+type RootStackParamList = {
+    profile: undefined;
+    // add other routes if needed
+};
 
 export default function Header() {
-    const navigator = useNavigation();
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>(); // Use the hook to get the navigation object
+
     return (
         <View style={styles.container}>
             <Image
@@ -19,10 +20,13 @@ export default function Header() {
                 style={styles.logo}
                 resizeMode="contain"
             />
-            <Button style={styles.walletButton}  mode="text" onPress={() => navigator.navigate("profile") }>
+            <Button
+                style={styles.walletButton}
+                mode="text"
+                onPress={() => navigation.navigate("profile")} // Use the navigation object
+            >
                 <View style={styles.points}>
                     <CoinsIcon color="orange" width={16} height={16} />
-
                     <Text style={styles.pointsText}>200</Text>
                 </View>
             </Button>
@@ -57,6 +61,6 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
     walletButton: {
-        marginRight: -10
-    }
+        marginRight: -10,
+    },
 });
