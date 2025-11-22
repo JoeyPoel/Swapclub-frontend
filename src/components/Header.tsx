@@ -11,6 +11,7 @@ import {Button} from "react-native-paper";
  */
 
 export default function Header() {
+    const navigator = useNavigation();
     return (
         <View style={styles.container}>
             <Image
@@ -18,7 +19,7 @@ export default function Header() {
                 style={styles.logo}
                 resizeMode="contain"
             />
-            <Button style={styles.walletButton}  mode="text" >
+            <Button style={styles.walletButton}  mode="text" onPress={() => navigator.navigate("profile") }>
                 <View style={styles.points}>
                     <CoinsIcon color="orange" width={16} height={16} />
 
