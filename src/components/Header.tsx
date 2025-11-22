@@ -3,7 +3,6 @@ import { View, Text, Image, StyleSheet } from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
 import { useNavigation } from '@react-navigation/native';
 import {Button} from "react-native-paper";
-import {BottomTabNavigationProp} from "@react-navigation/bottom-tabs";
 
 
 /**
@@ -12,7 +11,6 @@ import {BottomTabNavigationProp} from "@react-navigation/bottom-tabs";
  */
 
 export default function Header() {
-    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <Image
@@ -20,7 +18,7 @@ export default function Header() {
                 style={styles.logo}
                 resizeMode="contain"
             />
-            <Button mode="contained" onPress={() => navigation.navigate('Profile')}>
+            <Button style={styles.walletButton}  mode="text" >
                 <View style={styles.points}>
                     <CoinsIcon color="orange" width={16} height={16} />
 
@@ -57,4 +55,7 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: '600',
     },
+    walletButton: {
+        marginRight: -10
+    }
 });

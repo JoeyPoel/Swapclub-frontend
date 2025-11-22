@@ -3,6 +3,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "@/src/components/Header";
 import AppNavigator from "@/src/navigation/AppNavigator";
 import {StatusBar} from "expo-status-bar";
+import {NavigationContainer} from "@react-navigation/native";
+import {navigationRef} from "@/src/navigation/NavigationService";
 
 /**
  * Global app layout.
@@ -14,8 +16,10 @@ export default function RootLayout() {
         <>
             <StatusBar style={"dark"}/>
             <SafeAreaView style={{flex: 1}} edges={['top']}>
-                <Header/>
-                <AppNavigator/>
+                <NavigationContainer ref={navigationRef}>
+                    <Header/>
+                </NavigationContainer>
+                <AppNavigator />
             </SafeAreaView>
         </>
     );
