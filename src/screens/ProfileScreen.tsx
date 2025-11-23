@@ -6,7 +6,7 @@ import {JSX} from "react/jsx-runtime";
 
 export default function ProfileScreen(): JSX.Element {
     return (
-        <ScrollView>
+        <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
             <Wallet />
             <ActivityHistory />
