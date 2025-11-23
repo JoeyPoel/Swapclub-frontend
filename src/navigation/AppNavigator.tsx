@@ -21,7 +21,6 @@ export default function AppNavigator(): JSX.Element {
         <Tab.Navigator
             screenOptions={({ route }) => ({
                 header: () => <Header />,
-                headerShown: false,
                 tabBarActiveTintColor: '#1A5D7A',
                 tabBarInactiveTintColor: '#717182',
                 tabBarIcon: ({ color, size, focused }) => {

@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         borderBottomWidth: StyleSheet.hairlineWidth,
         borderBottomColor: '#ccc',
+        backgroundColor: '#fff',
     },
     logo: {
         width: 40,

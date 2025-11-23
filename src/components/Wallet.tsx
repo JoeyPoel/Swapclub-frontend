@@ -29,11 +29,14 @@ const MyComponent = () => (
 const styles = StyleSheet.create({
     card: {
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        backgroundColor: '#fff',
+        marginBottom: 10,
+
     },
 
     background: {
-        width: "85%",
+        width: "90%",
         height: 130,
         backgroundColor: '#d8e3e9',
         alignSelf: "center",
@@ -44,6 +47,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 25,
+        fontWeight: "bold",
         alignSelf: "center"
     },
     subTitle: {
@@ -57,7 +61,8 @@ const styles = StyleSheet.create({
         width: "80%"
     },
     myWalletTitle: {
-        fontSize: 18,
+        fontSize: 16,
+        fontWeight: "bold",
 
     }
 })
