@@ -15,7 +15,8 @@ export default function AppNavigator() {
     return (
         <Tab.Navigator
             screenOptions={({ route }) => ({
-                header: () => <Header />, // Add Header here
+                header: () => <Header />,
+                safeAreaInsets: { top: 0 },
                 tabBarActiveTintColor: '#1A5D7A',
                 tabBarInactiveTintColor: '#717182',
                 tabBarIcon: ({ color, size, focused }) => {
