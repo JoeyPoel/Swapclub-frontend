@@ -28,6 +28,12 @@ export default function AppNavigator(): JSX.Element {
                     const iconName: string = getIconName(tab, focused);
                     return <Ionicons name={iconName as any} size={size} color={color} />;
                 },
+                tabBarStyle: {
+                    height: 50,
+                    paddingBottom: 0,
+                },
+                tabBarSafeAreaInsets: { bottom: 0 }
+
             })}
         >
             <Tab.Screen
