@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     },
 
     background: {
-        width: "80%",
+        width: "85%",
         height: 130,
         backgroundColor: '#d8e3e9',
         alignSelf: "center",
