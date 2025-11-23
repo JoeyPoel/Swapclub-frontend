@@ -6,17 +6,22 @@ import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
 import CatalogScreen from "@/src/screens/CatalogScreen";
-import { getIconName, TabName } from "@/src/theme/icons";
 import Header from "@/src/components/Header"; // Import Header
+import {getIconName, TabName} from "@/src/theme/icons";
+import {JSX} from "react/jsx-runtime";
 
 const Tab = createBottomTabNavigator();
 
-export default function AppNavigator() {
+/**
+ * Responsible for the bottom navigation bar.
+ * Can easily be expanded for future pages.
+ */
+export default function AppNavigator(): JSX.Element {
     return (
         <Tab.Navigator
             screenOptions={({ route }) => ({
                 header: () => <Header />,
-                safeAreaInsets: { top: 0 },
+                headerShown: false,
                 tabBarActiveTintColor: '#1A5D7A',
                 tabBarInactiveTintColor: '#717182',
                 tabBarIcon: ({ color, size, focused }) => {

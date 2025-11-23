@@ -1,0 +1,217 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AttributeBox Component matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "transparent",
+        "borderColor": "#E6E6E6",
+        "borderRadius": 8,
+        "borderWidth": 1,
+        "marginBottom": 20,
+        "padding": 14,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginRight": 20,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "flexDirection": "column",
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "fontWeight": "bold",
+              "marginBottom": 2,
+            }
+          }
+        >
+          Test
+        </Text>
+        <Text
+          style={
+            {
+              "color": "#333",
+            }
+          }
+        >
+          Value
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`Description Component matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 8,
+        "marginBottom": 20,
+        "padding": 14,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    style={
+      {
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "marginBottom": 6,
+      }
+    }
+  >
+    Description
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#333",
+        "fontSize": 14,
+        "lineHeight": 20,
+      }
+    }
+  >
+    Snapshot test
+  </Text>
+</View>
+`;
+
+exports[`GradingInformation Component matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderColor": "#ccc",
+        "borderRadius": 8,
+        "borderWidth": 1,
+        "marginBottom": 20,
+        "padding": 14,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginBottom": 12,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "width": "48%",
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "fontWeight": "bold",
+            "marginBottom": 4,
+          }
+        }
+      >
+        Test
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#333",
+          }
+        }
+      >
+        Value
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ItemInformation Component matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderColor": "#ccc",
+        "borderRadius": 8,
+        "borderWidth": 1,
+        "marginBottom": 20,
+        "padding": 14,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "marginBottom": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginBottom": 4,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "fontSize": 15,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        Test
+      </Text>
+    </View>
+    <Text
+      style={
+        {
+          "color": "#333",
+          "fontSize": 14,
+          "marginLeft": 26,
+        }
+      }
+    >
+      Value
+    </Text>
+  </View>
+</View>
+`;

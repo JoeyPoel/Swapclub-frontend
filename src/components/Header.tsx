@@ -4,13 +4,18 @@ import { CoinsIcon } from "lucide-react-native";
 import { Button } from "react-native-paper";
 import { useNavigation } from '@react-navigation/native'; // Import the hook
 import type { StackNavigationProp } from '@react-navigation/stack';
+import {JSX} from "react/jsx-runtime";
 
 type RootStackParamList = {
     profile: undefined;
     // add other routes if needed
 };
+/**
+ * Header component which displays the logo of app and the current points of the app.
+ * TODO: Make points dynamic and load them from current user.
+ */
 
-export default function Header() {
+export default function Header(): JSX.Element {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>(); // Use the hook to get the navigation object
 
     return (
@@ -41,8 +46,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        borderBottomWidth: 0.3,
-        borderBottomColor: '#333',
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: '#ccc',
     },
     logo: {
         width: 40,
