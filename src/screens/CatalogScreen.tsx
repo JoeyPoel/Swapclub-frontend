@@ -59,8 +59,8 @@ export default function CatalogScreen() {
         data={displayed}
         keyExtractor={(item) => item.id}
         numColumns={numColumns}
-        stickyHeaderIndices={[0]}
         contentContainerStyle={{ paddingBottom: 20 }}
+        ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
 
         ListHeaderComponent={
           <View style={styles.headerWrapper}>
@@ -111,6 +111,7 @@ export default function CatalogScreen() {
               marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
               marginRight: index % numColumns === 0 ? spacing / 2 : 0,
               marginBottom: spacing,
+              zIndex: 1, // Ensure cards are below filters
             }}
           >
             <CatalogCard
@@ -144,7 +145,8 @@ const createStyles = (theme: any) => StyleSheet.create({
     backgroundColor: theme.colors.background,
     paddingTop: 80,
     paddingBottom: 10,
-    zIndex: 999,
+    zIndex: 100, // Higher than cards
+    elevation: 10, // For Android
   },
 
   searchOverlay: {
@@ -152,6 +154,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     top: 20,
     left: 20,
     right: 20,
-    zIndex: 9999,
+    zIndex: 1000, // Highest
+    elevation: 20, // For Android
   },
 });
