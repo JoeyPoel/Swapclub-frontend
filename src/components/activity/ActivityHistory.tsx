@@ -3,8 +3,10 @@ import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
+import {JSX} from "react/jsx-runtime";
 
-export default function ActivityHistory() {
+
+export default function ActivityHistory(): JSX.Element {
     const [items, setItems] = useState<IActivityItem[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [page, setPage] = useState<number>(1);
