@@ -5,7 +5,6 @@ import AppNavigator from "@/src/navigation/AppNavigator";
 import {StatusBar} from "expo-status-bar";
 import {JSX} from "react/jsx-runtime";
 import {useTheme} from "@/src/theme/ThemeContext";
-import {lightTheme} from "@/src/theme/theme";
 
 /**
  * Global app layout.
@@ -13,11 +12,11 @@ import {lightTheme} from "@/src/theme/theme";
  * Everything inside here stays persistent across screen changes.
  */
 export default function RootLayout(): JSX.Element {
-    const { theme } = useTheme();
+    const { theme, mode } = useTheme();
 
     return (
         <>
-            <StatusBar style={theme === lightTheme ? "dark" : "light"}/>
+            <StatusBar style={mode === "light" ? "dark" : "light"}/>
             <SafeAreaView style={{flex: 1, backgroundColor: theme.colors.background}} edges={['top']}>
                 <Header/>
                 <AppNavigator/>
