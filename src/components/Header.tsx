@@ -43,6 +43,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     logo: {
         width: 40,
         height: 40,
+        tintColor: theme.colors.primary,
     },
     points: {
         flexDirection: 'row',
