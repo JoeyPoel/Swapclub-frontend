@@ -1,43 +1,30 @@
-import {StyleSheet, Text, View, FlatList, TouchableOpacity, ActivityIndicator} from 'react-native';
+import {StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, ScrollView} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
-import {JSX} from "react/jsx-runtime";
 
-/**
- * Displays a paginated list of the activity items for the user, currently defaulting to "Points".
- * Users can toggle between "Points" and "Events" tabs.
- * @author Rowen Zaal.
- */
-export default function ActivityHistory(): JSX.Element {
+export default function ActivityHistory() {
     const [items, setItems] = useState<IActivityItem[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [page, setPage] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<ActivityType>("points");
-    const PAGE_SIZE: number = 50;
+    const PAGE_SIZE = 50;
 
-    useEffect((): void => {
-        (async (): Promise<void> => {
+    useEffect(() => {
+        (async () => {
             await loadItems(page, activeTab);
         })();
-    }, [page]);
+    }, [page, activeTab]);
 
-    /**
-     * Fetches a page of activity items based on the selected type (points or events).
-     * TODO: Make events tab.
-     * @param pageNumber is the page to be retrieved.
-     * @param type "points" or "events".
-     */
-    const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
+    const loadItems = async (pageNumber: number, type: ActivityType) => {
         setLoading(true);
 
-        //TODO: Remove this timeout later, used for demonstrating purposes.
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise(resolve => setTimeout(resolve, 1000)); // demo wait
 
         if (type === "points") {
             const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
-            setItems((prev: IActivityItem[]) => [...prev, ...data]);
+            setItems(prev => [...prev, ...data]);
         } else {
             setItems([]);
         }
@@ -45,18 +32,12 @@ export default function ActivityHistory(): JSX.Element {
         setLoading(false);
     };
 
-    /**
-     * Renders a single activity item in the FlatList.
-     */
-    const renderItem = ({ item }: {item: IActivityItem}) => (
-        <ActivityItem item={item} />
-    );
-
     return (
         <View style={styles.container}>
             <Text style={styles.heading}>Activity History</Text>
             <Text style={styles.paragraph}>View your points and event history</Text>
 
+            {/* Tabs */}
             <View style={styles.tabContainer}>
                 {(["points", "events"] as ActivityType[]).map((tab) => (
                     <TouchableOpacity
@@ -65,7 +46,11 @@ export default function ActivityHistory(): JSX.Element {
                             styles.tabButton,
                             activeTab === tab && styles.activeTabButton
                         ]}
-                        onPress={() => setActiveTab(tab)}
+                        onPress={() => {
+                            setItems([]);
+                            setPage(1);
+                            setActiveTab(tab);
+                        }}
                     >
                         <Text
                             style={[
@@ -79,32 +64,39 @@ export default function ActivityHistory(): JSX.Element {
                 ))}
             </View>
 
-            <FlatList
-                data={items}
-                renderItem={renderItem}
-                keyExtractor={(item, index) => `${item.id}-${index}`}
-                onEndReached={(): void => setPage(prev => prev + 1)}
-                onEndReachedThreshold={0.5}
-                showsVerticalScrollIndicator={false}
-                ListEmptyComponent={
-                    !loading ? (
-                        <View style={styles.emptyActivityContainer}>
-                            <Text style={styles.emptyActivityText}>
-                                No activity yet
-                            </Text>
-                        </View>
-                    ) : null
-                }
-            />
+            <ScrollView
+                style={{ maxHeight: 350 }}
+                onScroll={({ nativeEvent }) => {
+                    const paddingToBottom = 40;
+                    const isBottom =
+                        nativeEvent.layoutMeasurement.height + nativeEvent.contentOffset.y >=
+                        nativeEvent.contentSize.height - paddingToBottom;
 
-            {loading && (
-                <View style={{ padding: 18, alignItems: 'center' }}>
-                    <ActivityIndicator size="small" color="#1A5D7A" />
-                </View>
-            )}
+                    if (isBottom && !loading) {
+                        setPage(prev => prev + 1);
+                    }
+                }}
+                scrollEventThrottle={16}
+            >
+                {items.length === 0 && !loading && (
+                    <View style={styles.emptyActivityContainer}>
+                        <Text style={styles.emptyActivityText}>No activity yet</Text>
+                    </View>
+                )}
+
+                {items.map((item, index) => (
+                    <ActivityItem key={`${item.id}-${index}`} item={item} />
+                ))}
+
+                {loading && (
+                    <View style={{ padding: 18, alignItems: 'center' }}>
+                        <ActivityIndicator size="small" color="#1A5D7A" />
+                    </View>
+                )}
+            </ScrollView>
         </View>
     );
-};
+}
 
 const styles = StyleSheet.create({
     container: {
