@@ -1,9 +1,10 @@
-import {StyleSheet, Text, View, FlatList, TouchableOpacity, ActivityIndicator} from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {getActivityHistory} from "@/src/services/activity";
-import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
-import {JSX} from "react/jsx-runtime";
+import { getActivityHistory } from "@/src/services/activity";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { ActivityType, IActivityItem } from "@/src/types/activityItem";
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { JSX } from "react/jsx-runtime";
 
 /**
  * Displays a paginated list of the activity items for the user, currently defaulting to "Points".
@@ -11,6 +12,8 @@ import {JSX} from "react/jsx-runtime";
  * @author Rowen Zaal.
  */
 export default function ActivityHistory(): JSX.Element {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     const [items, setItems] = useState<IActivityItem[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [page, setPage] = useState<number>(1);
@@ -48,7 +51,7 @@ export default function ActivityHistory(): JSX.Element {
     /**
      * Renders a single activity item in the FlatList.
      */
-    const renderItem = ({ item }: {item: IActivityItem}) => (
+    const renderItem = ({ item }: { item: IActivityItem }) => (
         <ActivityItem item={item} />
     );
 
@@ -99,19 +102,19 @@ export default function ActivityHistory(): JSX.Element {
 
             {loading && (
                 <View style={{ padding: 18, alignItems: 'center' }}>
-                    <ActivityIndicator size="small" color="#1A5D7A" />
+                    <ActivityIndicator size="small" color={theme.colors.primary} />
                 </View>
             )}
         </View>
     );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     container: {
-        backgroundColor: "#fff",
+        backgroundColor: theme.colors.cardBackground,
         borderRadius: 15,
         padding: 18,
-        borderColor: "#ccc",
+        borderColor: theme.colors.dropdownBorder,
         borderWidth: StyleSheet.hairlineWidth,
         borderStyle: "solid",
         maxHeight: 500,
@@ -120,10 +123,11 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: "bold",
         marginBottom: 6,
+        color: theme.colors.text,
     },
     paragraph: {
         fontSize: 14,
-        color: "#717182",
+        color: theme.colors.lightText,
         marginBottom: 10,
     },
     tabContainer: {
@@ -135,27 +139,27 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: "#ccc",
+        borderColor: theme.colors.dropdownBorder,
         marginRight: 6,
         alignItems: "center",
     },
     activeTabButton: {
-        backgroundColor: "#1A5D7A",
-        borderColor: "#1A5D7A",
+        backgroundColor: theme.colors.primary,
+        borderColor: theme.colors.primary,
     },
     tabText: {
-        color: "#717182",
+        color: theme.colors.lightText,
         fontWeight: "500",
     },
     activeTabText: {
-        color: "#fff",
+        color: theme.colors.background,
     },
     emptyActivityContainer: {
         padding: 18,
         alignItems: "center",
     },
     emptyActivityText: {
-        color: "#717182",
+        color: theme.colors.lightText,
         fontSize: 14,
     }
 });

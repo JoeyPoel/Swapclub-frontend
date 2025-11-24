@@ -1,3 +1,4 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import { StyleSheet, Text, View, ViewStyle } from 'react-native';
 
@@ -13,6 +14,9 @@ type Props = {
 };
 
 export default function ItemInformation({ entries, containerStyle }: Props) {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   return (
     <View style={[styles.container, containerStyle]}>
       {entries.map((entry, idx) => {
@@ -22,7 +26,7 @@ export default function ItemInformation({ entries, containerStyle }: Props) {
           <View key={idx} style={styles.row}>
 
             <View style={styles.labelRow}>
-              {Icon ? <Icon size={18} color="#1A5D7A" style={styles.icon} /> : null}
+              {Icon ? <Icon size={18} color={theme.colors.primary} style={styles.icon} /> : null}
               <Text style={styles.label}>{entry.label}</Text>
             </View>
 
@@ -34,10 +38,10 @@ export default function ItemInformation({ entries, containerStyle }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
   container: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: theme.colors.dropdownBorder,
     padding: 14,
     borderRadius: 8,
     marginBottom: 20,
@@ -60,11 +64,12 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: 'bold',
     fontSize: 15,
+    color: theme.colors.text,
   },
 
   value: {
-    color: '#333',
+    color: theme.colors.text,
     fontSize: 14,
-    marginLeft: 26, 
+    marginLeft: 26,
   },
 });

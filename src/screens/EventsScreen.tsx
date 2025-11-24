@@ -1,9 +1,10 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import {
-    View,
-    Text,
-    StyleSheet,
     FlatList,
+    StyleSheet,
+    Text,
+    View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,6 +20,8 @@ const mockEvents: Event[] = [
 ];
 
 const EventsScreen: React.FC = () => {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     const hasEvents = mockEvents.length > 0;
 
     const renderEventItem = ({ item }: { item: Event }) => {
@@ -61,10 +64,10 @@ const EventsScreen: React.FC = () => {
 
 export default EventsScreen;
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: theme.colors.background,
     },
 
     header: {
@@ -74,13 +77,13 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 16,
         fontWeight: '400',
-        color: '#000000',
+        color: theme.colors.text,
     },
     subtitle: {
         marginTop: 4,
         fontSize: 14,
         fontWeight: '400',
-        color: '#717182',
+        color: theme.colors.secondary,
     },
 
     listContent: {
@@ -93,18 +96,18 @@ const styles = StyleSheet.create({
     },
 
     card: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: theme.colors.cardBackground,
         borderRadius: 16,
         paddingVertical: 16,
         paddingHorizontal: 16,
         marginBottom: 16,
         borderWidth: 1,
-        borderColor: '#E3E3E8',
+        borderColor: theme.colors.dropdownBorder,
     },
     cardTitle: {
         fontSize: 16,
         fontWeight: '500',
-        color: '#000000',
+        color: theme.colors.text,
     },
 
     emptyStateContainer: {
@@ -115,12 +118,12 @@ const styles = StyleSheet.create({
     emptyStateTitle: {
         fontSize: 16,
         fontWeight: '500',
-        color: '#000000',
+        color: theme.colors.text,
         marginBottom: 4,
     },
     emptyStateSubtitle: {
         fontSize: 14,
-        color: '#717182',
+        color: theme.colors.secondary,
         textAlign: 'center',
     },
 });

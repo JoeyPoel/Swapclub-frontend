@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
-import { View, TextInput, StyleSheet } from 'react-native';
+import { useTheme } from '@/src/theme/ThemeContext';
 import { FontAwesome } from '@expo/vector-icons';
 import levenshtein from 'fast-levenshtein';
-import { lightTheme } from '@/src/theme/theme'; // Adjust import if using theme context
-
-const theme = lightTheme;
+import React, { useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 interface SearchBarProps<T> {
   data: T[];
@@ -19,6 +17,8 @@ export default function SearchBar<T extends Record<string, any>>({
   placeholder = 'Search...',
   onSearchResults,
 }: SearchBarProps<T>) {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [query, setQuery] = useState('');
 
   const handleChange = (text: string) => {
@@ -58,7 +58,7 @@ export default function SearchBar<T extends Record<string, any>>({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',

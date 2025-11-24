@@ -1,4 +1,5 @@
-import { lightTheme } from '@/src/theme/theme';
+import { useTheme } from '@/src/theme/ThemeContext';
+import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from '../components/CatalogCard';
@@ -7,11 +8,11 @@ import SearchBar from '../components/Searchbar';
 import { SpecificationFilter } from '../components/SpecificationFilter';
 import { dummyCatalogData } from '../data/dummyCatalogData';
 import { dummyCategories } from '../data/dummyCategories';
-import { useNavigation } from '@react-navigation/native';
 
-const theme = lightTheme;
 
 export default function CatalogScreen() {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const navigation = useNavigation<any>();
   const { width } = useWindowDimensions();
   const spacing = 5;
@@ -44,7 +45,7 @@ export default function CatalogScreen() {
 
   return (
     <View style={styles.container}>
-      
+
       <View style={styles.searchOverlay}>
         <SearchBar
           data={byCategory}
@@ -58,7 +59,7 @@ export default function CatalogScreen() {
         data={displayed}
         keyExtractor={(item) => item.id}
         numColumns={numColumns}
-        stickyHeaderIndices={[0]} 
+        stickyHeaderIndices={[0]}
         contentContainerStyle={{ paddingBottom: 20 }}
 
         ListHeaderComponent={
@@ -132,11 +133,11 @@ export default function CatalogScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    paddingHorizontal: 20, 
-    backgroundColor: theme.colors.background 
+const createStyles = (theme: any) => StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingHorizontal: 20,
+    backgroundColor: theme.colors.background
   },
 
   headerWrapper: {

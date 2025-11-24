@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { useTheme } from '@/src/theme/ThemeContext';
 import { FontAwesome } from '@expo/vector-icons';
-import { lightTheme } from '@/src/theme/theme';
-import { JSX } from 'react/jsx-runtime';
 import { CoinsIcon } from "lucide-react-native";
+import React, { useState } from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { JSX } from 'react/jsx-runtime';
 
 interface CatalogCardProps {
   cardWidth?: number;
@@ -17,7 +17,6 @@ interface CatalogCardProps {
   onCardPress?: () => void;
   onActionPress?: () => void;
   onLikePress?: (liked: boolean) => void;
-  theme?: typeof lightTheme;
 }
 
 export default function CatalogCard({
@@ -31,8 +30,8 @@ export default function CatalogCard({
   grade,
   onActionPress,
   onLikePress,
-  theme = lightTheme,
 }: CatalogCardProps): JSX.Element {
+  const { theme } = useTheme();
   const [liked, setLiked] = useState(false);
 
   const handleLikePress = () => {

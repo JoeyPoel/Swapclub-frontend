@@ -1,4 +1,4 @@
-import { lightTheme } from '@/src/theme/theme';
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Category } from '../types/category';
@@ -7,15 +7,14 @@ interface CategoryFilterProps {
   categories: Category[];
   selectedCategory?: string;
   onSelectCategory?: (categoryId: string) => void;
-  theme?: typeof lightTheme;
 }
 
 export default function CategoryFilter({
   categories,
   selectedCategory,
   onSelectCategory,
-  theme = lightTheme,
 }: CategoryFilterProps) {
+  const { theme } = useTheme();
 
   const renderItem = ({ item }: { item: Category }) => {
     const isSelected = item.id === selectedCategory;

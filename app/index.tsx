@@ -1,7 +1,7 @@
 import React from 'react';
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import RootLayout from "@/app/RootLayout";
-
+import { ThemeProvider } from '@/src/theme/ThemeContext';
 /**
  * Entry point of the app.
  * Loads the main AppNavigator which handles all navigation and screens.
@@ -9,7 +9,9 @@ import RootLayout from "@/app/RootLayout";
 export default function Index() {
     return(
         <SafeAreaProvider>
-            <RootLayout />
+            <ThemeProvider>
+                <RootLayout />
+            </ThemeProvider>
         </SafeAreaProvider>
     );
 }

@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
-import {IActivityItem} from "@/src/types/activityItem";
-import {JSX} from "react/jsx-runtime";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { IActivityItem } from "@/src/types/activityItem";
 import { formatTimeAgo } from "@/src/utils/date";
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { JSX } from "react/jsx-runtime";
 
 interface Props {
     item: IActivityItem;
@@ -14,6 +15,8 @@ interface Props {
  * @author Rowen Zaal.
  */
 export default function ActivityItem({ item }: Props): JSX.Element {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     const isPositive: boolean = item.points >= 0;
     const symbol: string = isPositive ? "+" : "-";
     const formattedPoints: string = isPositive ? `+${item.points}` : `${item.points}`
@@ -33,12 +36,12 @@ export default function ActivityItem({ item }: Props): JSX.Element {
     );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     container: {
         flexDirection: "row",
         alignItems: "center",
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: "#ccc",
+        borderColor: theme.colors.dropdownBorder,
         marginVertical: 8,
         borderRadius: 10,
         padding: 10,
@@ -75,10 +78,11 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 14,
         marginBottom: 5,
+        color: theme.colors.text,
     },
     timestamp: {
         fontSize: 12,
-        color: '#717182',
+        color: theme.colors.lightText,
     },
     points: {
         fontSize: 18,

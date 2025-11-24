@@ -1,13 +1,14 @@
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import DefaultStack from './DefaultStack';
-import { Ionicons } from '@expo/vector-icons';
+import CatalogScreen from "@/src/screens/CatalogScreen";
 import EventsScreen from "@/src/screens/EventsScreen";
 import InfoScreen from "@/src/screens/InfoScreen";
 import ProfileScreen from "@/src/screens/ProfileScreen";
-import CatalogScreen from "@/src/screens/CatalogScreen";
-import {getIconName, TabName} from "@/src/theme/icons";
-import {JSX} from "react/jsx-runtime";
+import { getIconName, TabName } from "@/src/theme/icons";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { Ionicons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React from 'react';
+import { JSX } from "react/jsx-runtime";
+import DefaultStack from './DefaultStack';
 
 const Tab = createBottomTabNavigator();
 
@@ -16,12 +17,18 @@ const Tab = createBottomTabNavigator();
  * Can easily be expanded for future pages.
  */
 export default function AppNavigator(): JSX.Element {
+    const { theme } = useTheme();
+
     return (
         <Tab.Navigator
             screenOptions={({ route }) => ({
                 headerShown: false,
-                tabBarActiveTintColor: '#1A5D7A',
-                tabBarInactiveTintColor: '#717182',
+                tabBarActiveTintColor: theme.colors.primary,
+                tabBarInactiveTintColor: theme.colors.secondary,
+                tabBarStyle: {
+                    backgroundColor: theme.colors.background,
+                    borderTopColor: theme.colors.dropdownBorder,
+                },
                 tabBarIcon: ({ color, size, focused }) => {
                     const tab: TabName = route.name as TabName;
                     const iconName: string = getIconName(tab, focused);

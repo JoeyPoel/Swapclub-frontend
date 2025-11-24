@@ -1,8 +1,8 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
 import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { lightTheme } from '@/src/theme/theme';
 import AttributeBox from '../components/AttributeBox';
 import DescriptionBox from '../components/Description';
 import GradingInformation from '../components/GradingInformation';
@@ -10,9 +10,9 @@ import ItemInformation from '../components/ItemInformation';
 import { dummyCatalogData } from '../data/dummyCatalogData';
 import { dummyDetailData } from '../data/dummyDetailData';
 
-const theme = lightTheme;
-
 export default function DetailScreen() {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const navigation = useNavigation();
   const route = useRoute();
   const { itemId } = route.params as { itemId: string };
@@ -24,20 +24,20 @@ export default function DetailScreen() {
 
   if (!catalogItem || !detailItem) {
     return (
-      <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <View style={styles.container}>
         <Text style={{ color: theme.colors.text }}>Item not found</Text>
       </View>
     );
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={styles.container}>
       <ScrollView>
 
-        <Pressable onPress={handleBack} style={[styles.backButton, { backgroundColor: theme.colors.primary }]}>
+        <Pressable onPress={handleBack} style={styles.backButton}>
           <View style={styles.rowCenter}>
             <ArrowLeft size={16} color={theme.colors.background} />
-            <Text style={[styles.backButtonText, { color: theme.colors.background }]}>Back to catalog</Text>
+            <Text style={styles.backButtonText}>Back to catalog</Text>
           </View>
         </Pressable>
 
@@ -47,15 +47,15 @@ export default function DetailScreen() {
         />
 
         <View style={styles.titleRow}>
-          <Text style={[styles.title, { color: theme.colors.text }]}>{catalogItem.name}</Text>
-          <Text style={[styles.condition, { backgroundColor: theme.colors.primary, color: theme.colors.background }]}>{catalogItem.grade}</Text>
+          <Text style={styles.title}>{catalogItem.name}</Text>
+          <Text style={styles.condition}>{catalogItem.grade}</Text>
         </View>
 
-        <Text style={[styles.brand, { color: theme.colors.lightText }]}>by {catalogItem.brand}</Text>
+        <Text style={styles.brand}>by {catalogItem.brand}</Text>
 
         <View style={styles.pointsRow}>
           <CoinsIcon size={20} color={theme.colors.primary} />
-          <Text style={[styles.pointsText, { color: theme.colors.primary }]}>{catalogItem.points} points</Text>
+          <Text style={styles.pointsText}>{catalogItem.points} points</Text>
         </View>
 
         <AttributeBox
@@ -67,10 +67,10 @@ export default function DetailScreen() {
 
         <DescriptionBox description={`This ${catalogItem.name} by ${catalogItem.brand} is a ${catalogItem.grade} item.`} />
 
-        <Text style={[styles.itemInformationTitle, { color: theme.colors.text }]}>Grading Information</Text>
+        <Text style={styles.itemInformationTitle}>Grading Information</Text>
         <GradingInformation entries={detailItem.gradingInformation} />
 
-        <Text style={[styles.itemInformationTitle, { color: theme.colors.text }]}>Item Information</Text>
+        <Text style={styles.itemInformationTitle}>Item Information</Text>
         <ItemInformation
           entries={[
             { icon: Car, label: 'License Plate', value: detailItem.licensePlate },
@@ -81,10 +81,10 @@ export default function DetailScreen() {
           ]}
         />
 
-        <Pressable style={[styles.primaryButton, { backgroundColor: theme.colors.primary }]}>
+        <Pressable style={styles.primaryButton}>
           <View style={styles.rowCenter}>
             <CoinsIcon size={20} color={theme.colors.background} />
-            <Text style={[styles.primaryButtonText, { color: theme.colors.background }]}>
+            <Text style={styles.primaryButtonText}>
               Claim for {catalogItem.points} points
             </Text>
           </View>
@@ -95,64 +95,71 @@ export default function DetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20 },
+const createStyles = (theme: any) => StyleSheet.create({
+  container: { flex: 1, padding: 20, backgroundColor: theme.colors.background },
 
   rowCenter: { flexDirection: 'row', alignItems: 'center' },
 
   mainImage: { width: '100%', height: 300, borderRadius: 10, marginBottom: 20 },
 
-  backButton: { 
+  backButton: {
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 5,
     alignSelf: 'flex-start',
-    marginBottom: 10 
+    marginBottom: 10,
+    backgroundColor: theme.colors.primary
   },
-  backButtonText: { 
+  backButtonText: {
     fontSize: 14,
     fontWeight: 'bold',
-    marginLeft: 8 
+    marginLeft: 8,
+    color: theme.colors.background
   },
 
-  titleRow: { 
+  titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    marginBottom: 10 
+    marginBottom: 10
   },
-  title: { 
+  title: {
     fontSize: 17,
     fontWeight: 'bold',
     flex: 1,
-    marginRight: 8 
+    marginRight: 8,
+    color: theme.colors.text
   },
-  condition: { 
+  condition: {
     fontSize: 15,
     paddingVertical: 4,
     paddingHorizontal: 8,
-    borderRadius: 6 
+    borderRadius: 6,
+    backgroundColor: theme.colors.primary,
+    color: theme.colors.background
   },
 
-  brand: { fontSize: 15, marginBottom: 10 },
+  brand: { fontSize: 15, marginBottom: 10, color: theme.colors.lightText },
 
   pointsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, marginBottom: 20 },
-  pointsText: { fontSize: 18, fontWeight: 'bold', marginLeft: 6 },
+  pointsText: { fontSize: 18, fontWeight: 'bold', marginLeft: 6, color: theme.colors.primary },
 
-  itemInformationTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
+  itemInformationTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: theme.colors.text },
 
-  primaryButton: { 
+  primaryButton: {
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
     width: '100%',
     alignItems: 'center',
-    marginTop: 20 
+    marginTop: 20,
+    backgroundColor: theme.colors.primary
   },
   primaryButtonText: {
     fontWeight: 'bold',
     fontSize: 16,
-    marginLeft: 8
+    marginLeft: 8,
+    color: theme.colors.background
   }
 });

@@ -1,13 +1,17 @@
-import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { useTheme } from '@/src/theme/ThemeContext';
 import { CoinsIcon } from "lucide-react-native";
-import {JSX} from "react/jsx-runtime";
+import React from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { JSX } from "react/jsx-runtime";
 
 /**
  * Header component which displays the logo of app and the current points of the app.
  * TODO: Make points dynamic and load them from current user.
  */
 export default function Header(): JSX.Element {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
+
     return (
         <View style={styles.container}>
             <Image
@@ -17,7 +21,7 @@ export default function Header(): JSX.Element {
             />
 
             <View style={styles.points}>
-                <CoinsIcon color="orange" width={16} height={16} />
+                <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
 
                 <Text style={styles.pointsText}>200</Text>
             </View>
@@ -25,7 +29,7 @@ export default function Header(): JSX.Element {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     container: {
         height: 60,
         paddingHorizontal: 16,
@@ -33,7 +37,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: '#ccc',
+        borderBottomColor: theme.colors.dropdownBorder,
+        backgroundColor: theme.colors.background,
     },
     logo: {
         width: 40,
@@ -41,14 +46,14 @@ const styles = StyleSheet.create({
     },
     points: {
         flexDirection: 'row',
-        backgroundColor: '#1A5D7A',
+        backgroundColor: theme.colors.pointsBackground,
         paddingVertical: 8,
         paddingHorizontal: 10,
         borderRadius: 20,
         gap: 10,
     },
     pointsText: {
-        color: 'white',
+        color: theme.colors.pointsText,
         fontWeight: '600',
     },
 });
