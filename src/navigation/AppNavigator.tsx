@@ -12,10 +12,6 @@ import DefaultStack from './DefaultStack';
 
 const Tab = createBottomTabNavigator();
 
-/**
- * Responsible for the bottom navigation bar.
- * Can easily be expanded for future pages.
- */
 export default function AppNavigator(): JSX.Element {
     const { theme } = useTheme();
 
@@ -38,24 +34,68 @@ export default function AppNavigator(): JSX.Element {
         >
             <Tab.Screen
                 name="catalog"
+                listeners={({ navigation }) => ({
+                    tabPress: e => {
+                        if (navigation.isFocused()) {
+                            e.preventDefault();
+                            navigation.reset({
+                                index: 0,
+                                routes: [{ name: "catalog" }],
+                            });
+                        }
+                    },
+                })}
                 children={() => <DefaultStack name="Catalog" screen={CatalogScreen} />}
                 options={{ tabBarLabel: 'Catalog' }}
             />
 
             <Tab.Screen
                 name="events"
+                listeners={({ navigation }) => ({
+                    tabPress: e => {
+                        if (navigation.isFocused()) {
+                            e.preventDefault();
+                            navigation.reset({
+                                index: 0,
+                                routes: [{ name: "events" }],
+                            });
+                        }
+                    },
+                })}
                 children={() => <DefaultStack name="Events" screen={EventsScreen} />}
                 options={{ tabBarLabel: 'Events' }}
             />
 
             <Tab.Screen
                 name="info"
+                listeners={({ navigation }) => ({
+                    tabPress: e => {
+                        if (navigation.isFocused()) {
+                            e.preventDefault();
+                            navigation.reset({
+                                index: 0,
+                                routes: [{ name: "info" }],
+                            });
+                        }
+                    },
+                })}
                 children={() => <DefaultStack name="Info" screen={InfoScreen} />}
                 options={{ tabBarLabel: 'Info' }}
             />
 
             <Tab.Screen
                 name="profile"
+                listeners={({ navigation }) => ({
+                    tabPress: e => {
+                        if (navigation.isFocused()) {
+                            e.preventDefault();
+                            navigation.reset({
+                                index: 0,
+                                routes: [{ name: "profile" }],
+                            });
+                        }
+                    },
+                })}
                 children={() => <DefaultStack name="Profile" screen={ProfileScreen} />}
                 options={{ tabBarLabel: 'Profile' }}
             />
