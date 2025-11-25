@@ -5,7 +5,11 @@ import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
 import {JSX} from "react/jsx-runtime";
 
-
+/**
+* Displays a paginated list of the activity items for the user, currently defaulting to "Points".
+* Users can toggle between "Points" and "Events" tabs.
+* @author Rowen Zaal.
+*/
 export default function ActivityHistory(): JSX.Element {
     const [items, setItems] = useState<IActivityItem[]>([]);
     const [loading, setLoading] = useState<boolean>(false);

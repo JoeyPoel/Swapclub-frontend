@@ -1,10 +1,13 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, Platform  } from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
 import { Button } from "react-native-paper";
 import { useNavigation } from '@react-navigation/native'; // Import the hook
 import type { StackNavigationProp } from '@react-navigation/stack';
 import {JSX} from "react/jsx-runtime";
+import {SafeAreaView} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 type RootStackParamList = {
     profile: undefined;
@@ -17,9 +20,10 @@ type RootStackParamList = {
 
 export default function Header(): JSX.Element {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>(); // Use the hook to get the navigation object
-
+    const insets = useSafeAreaInsets();
     return (
-        <View style={styles.container}>
+
+        <View style={[styles.container, {paddingTop: Platform.OS === "android" ? insets.top : 0}]} >
             <Image
                 source={require('@/assets/images/logo.png')}
                 style={styles.logo}
@@ -36,12 +40,13 @@ export default function Header(): JSX.Element {
                 </View>
             </Button>
         </View>
+
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        height: 60,
+        paddingTop: 0,
         paddingHorizontal: 16,
         flexDirection: 'row',
         alignItems: 'center',
@@ -49,6 +54,7 @@ const styles = StyleSheet.create({
         borderBottomWidth: StyleSheet.hairlineWidth,
         borderBottomColor: '#ccc',
         backgroundColor: '#fff',
+        minHeight: 60 // optioneel, minimum hoogte
     },
     logo: {
         width: 40,

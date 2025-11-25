@@ -1,9 +1,9 @@
 import * as React from 'react';
 import {StyleSheet, View} from "react-native";
-import {Button, Card, Text, Icon } from 'react-native-paper';
+import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 
-const MyComponent = () => (
+const MyWallet = () => (
     <Card style={styles.card}>
         <View style={styles.row}>
             <WalletIcon size={20}/>
@@ -67,4 +67,4 @@ const styles = StyleSheet.create({
     }
 })
 
-export default MyComponent;
+export default MyWallet;
