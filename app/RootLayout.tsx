@@ -1,7 +1,7 @@
 import React from "react";
 import AppNavigator from "@/src/navigation/AppNavigator";
 import { StatusBar } from "expo-status-bar";
-import {StyleSheet } from 'react-native';
+import {Platform, StyleSheet} from 'react-native';
 import {JSX} from "react/jsx-runtime";
 import {SafeAreaView} from "react-native-safe-area-context";
 
@@ -14,7 +14,7 @@ export default function RootLayout(): JSX.Element {
     return (
         <>
             <StatusBar style={"dark"} />
-            <SafeAreaView edges={["top"]} style={styles.view}>
+            <SafeAreaView edges={ Platform.OS === "android" ? ["top"] : []} style={styles.view}>
                 <AppNavigator />
             </SafeAreaView>
         </>
