@@ -14,7 +14,7 @@ export default function RootLayout(): JSX.Element {
     return (
         <>
             <StatusBar style={"dark"} />
-            <SafeAreaView edges={[]} style={styles.view}>
+            <SafeAreaView edges={["top"]} style={styles.view}>
                 <AppNavigator />
             </SafeAreaView>
         </>
