@@ -59,7 +59,8 @@ export default function ActivityHistory(): JSX.Element {
                             styles.tabButton,
                             activeTab === tab && styles.activeTabButton
                         ]}
-                        onPress={() => {
+                        disabled={activeTab === tab}
+                        onPress={(): void => {
                             setItems([]);
                             setPage(1);
                             setActiveTab(tab);
@@ -78,12 +79,11 @@ export default function ActivityHistory(): JSX.Element {
             </View>
 
             <ScrollView
-                style={{ maxHeight: 350 }}
+                nestedScrollEnabled={true}
                 onScroll={({ nativeEvent }) => {
-                    const paddingToBottom = 40;
                     const isBottom =
                         nativeEvent.layoutMeasurement.height + nativeEvent.contentOffset.y >=
-                        nativeEvent.contentSize.height - paddingToBottom;
+                        nativeEvent.contentSize.height;
 
                     if (isBottom && !loading) {
                         setPage(prev => prev + 1);
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
         borderColor: "#ccc",
         borderWidth: StyleSheet.hairlineWidth,
         borderStyle: "solid",
-        maxHeight: 500,
+        height: 500,
     },
     heading: {
         fontSize: 16,
