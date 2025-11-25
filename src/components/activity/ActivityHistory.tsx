@@ -15,18 +15,25 @@ export default function ActivityHistory(): JSX.Element {
     const [loading, setLoading] = useState<boolean>(false);
     const [page, setPage] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<ActivityType>("points");
-    const PAGE_SIZE = 50;
+    const PAGE_SIZE: number = 50;
 
-    useEffect(() => {
-        (async () => {
+    useEffect((): void => {
+        (async (): Promise<void> => {
             await loadItems(page, activeTab);
         })();
     }, [page, activeTab]);
 
-    const loadItems = async (pageNumber: number, type: ActivityType) => {
+    /**
+     * Fetches a page of activity items based on the selected type (points or events).
+     * TODO: Make events tab.
+     * @param pageNumber is the page to be retrieved.
+     * @param type "points" or "events".
+     */
+    const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
         setLoading(true);
 
-        await new Promise(resolve => setTimeout(resolve, 1000)); // demo wait
+        //TODO: Remove this timeout later, used for demonstrating purposes.
+        await new Promise(resolve => setTimeout(resolve, 1000));
 
         if (type === "points") {
             const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
