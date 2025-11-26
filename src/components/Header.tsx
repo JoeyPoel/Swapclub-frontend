@@ -1,42 +1,53 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import { CoinsIcon } from "lucide-react-native";
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
-import { JSX } from "react/jsx-runtime";
+import {View, Text, Image, StyleSheet, Pressable} from 'react-native';
+import { CoinsIcon } from "lucide-react-native";
+import { useNavigation } from '@react-navigation/native'; // Import the hook
+import type { StackNavigationProp } from '@react-navigation/stack';
+import {JSX} from "react/jsx-runtime";
 
+type RootStackParamList = {
+    profile: undefined;
+    // add other routes if needed
+};
 /**
  * Header component which displays the logo of app and the current points of the app.
  * TODO: Make points dynamic and load them from current user.
  */
-export default function Header(): JSX.Element {
-    const { theme } = useTheme();
-    const styles = createStyles(theme);
 
+export default function Header(): JSX.Element {
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>(); // Use the hook to get the navigation object
     return (
-        <View style={styles.container}>
+        <View style={[styles.container]} >
             <Image
                 source={require('@/assets/images/logo.png')}
                 style={styles.logo}
                 resizeMode="contain"
             />
-
-            <View style={styles.points}>
-                <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
-
-                <Text style={styles.pointsText}>200</Text>
-            </View>
+            <Pressable
+                onPress={(): void => navigation.navigate("profile")} // Use the navigation object
+            >
+                <View style={styles.points}>
+                    <CoinsIcon color={theme.colors.pointsText}width={16} height={16} />
+                    <Text style={styles.pointsText}>200</Text>
+                </View>
+            </Pressable>
         </View>
+
     );
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
     container: {
-        height: 60,
+        paddingTop: 0,
         paddingHorizontal: 16,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: '#ccc',
+        backgroundColor: '#fff',
+        minHeight: 50, // optioneel, minimum hoogte
         borderBottomColor: theme.colors.dropdownBorder,
         backgroundColor: theme.colors.background,
     },

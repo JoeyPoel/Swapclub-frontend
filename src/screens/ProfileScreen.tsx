@@ -1,3 +1,6 @@
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
 import SettingsItem from '@/src/components/SettingsItem';
 import { useTheme } from '@/src/theme/ThemeContext';
@@ -12,7 +15,9 @@ export default function ProfileScreen(): JSX.Element {
     const styles = createStyles(theme);
     const navigation = useNavigation<any>();
     return (
+        <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
+            <Wallet />
             <Text style={styles.title}>Profile Screen</Text>
             <SettingsItem
                 icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
@@ -21,6 +26,7 @@ export default function ProfileScreen(): JSX.Element {
             />
             <ActivityHistory />
         </View>
+        </ScrollView>
     );
 }
 
