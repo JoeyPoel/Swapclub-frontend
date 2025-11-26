@@ -1,7 +1,7 @@
 import axios from "axios";
 import * as SecureStore from 'expo-secure-store';
 
-const API_BASE_URL = 'http://localhost:3002/api';
+const API_BASE_URL = 'http://192.168.2.26:3002/api';
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -41,5 +41,7 @@ export async function setTokenManually(token: string) {
 // It works by pasting your JWT token in the function.
 // The token setter should be moved when login functionality is created.
 export async function initDevToken() {
-    await setTokenManually("PASTE_YOUR_TOKEN_HERE");
+    await setTokenManually("YOUR_TOKEN");
 }
+
+export default api;

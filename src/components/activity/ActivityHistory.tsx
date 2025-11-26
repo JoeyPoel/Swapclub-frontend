@@ -1,6 +1,6 @@
 import {StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, ScrollView} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import {getActivityHistory} from "@/src/services/activity";
+import {getPointActivityByWalletId} from "@/src/services/activity";
 import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
 import { useTheme } from '@/src/theme/ThemeContext';
@@ -36,11 +36,8 @@ export default function ActivityHistory(): JSX.Element {
     const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
         setLoading(true);
 
-        //TODO: Remove this timeout later, used for demonstrating purposes.
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
         if (type === "points") {
-            const data: IActivityItem[] = await getActivityHistory(pageNumber, PAGE_SIZE);
+            const data: IActivityItem[] = await getPointActivityByWalletId(pageNumber, PAGE_SIZE);
             setItems(prev => [...prev, ...data]);
         } else {
             setItems([]);
