@@ -6,7 +6,6 @@ import React from 'react';
 import { SafeAreaView } from "react-native-safe-area-context";
 import DetailScreen from "../screens/DetailScreen";
 
-
 const Stack = createNativeStackNavigator();
 
 export default function DefaultStack({ screen: ScreenComponent, name }: any) {
@@ -15,14 +14,7 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
   return (
     <Stack.Navigator
       screenOptions={{
-        header: () => {
-          return (
-            <SafeAreaView edges={['top']} style={{ backgroundColor: theme.colors.background }}>
-              <AppHeader />
-            </SafeAreaView>
-          );
-        },
-        headerShown: true,
+        headerShown: false,
       }}
     >
       <Stack.Screen
@@ -34,35 +26,17 @@ export default function DefaultStack({ screen: ScreenComponent, name }: any) {
         <Stack.Screen
           name="AppPreferences"
           component={AppPreferencesScreen}
-          options={{
-            header: () => {
-              return (
-                <SafeAreaView edges={['top']} style={{ backgroundColor: theme.colors.background }}>
-                  <AppHeader
-                  />
-                </SafeAreaView>
-              );
-            },
-          }}
         />
-      )}
+      )} 
 
       {name === 'Catalog' && (
         <Stack.Screen
           name="Detail"
           component={DetailScreen}
-          options={{
-            header: () => {
-              return (
-                <SafeAreaView edges={['top']} style={{ backgroundColor: theme.colors.background }}>
-                  <AppHeader
-                  />
-                </SafeAreaView>
-              );
-            },
-          }}
         />
       )}
     </Stack.Navigator>
   );
 }
+
+ 
