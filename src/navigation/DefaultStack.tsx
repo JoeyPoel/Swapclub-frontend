@@ -1,50 +1,52 @@
+import AppHeader from "@/src/components/Header";
+import { useTheme } from '@/src/theme/ThemeContext';
+import AppPreferencesScreen from '@/src/screens/AppPreferencesScreen';
+import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
-import { JSX } from "react/jsx-runtime";
-import AppPreferencesScreen from '../screens/AppPreferencesScreen';
-import DetailScreen from '../screens/DetailScreen';
-import { useTheme } from '../theme/ThemeContext';
+import { SafeAreaView } from "react-native-safe-area-context";
+
 
 const Stack = createNativeStackNavigator();
 
-interface Props {
-    screen: React.ComponentType;
-    name: string;
-}
+export default function DefaultStack({ screen: ScreenComponent, name }: any) {
+  const { theme } = useTheme();
 
-/**
- * DefaultStack is a reusable stack navigator wrapper for any screen.
- * @param ScreenComponent the screen component to render inside the stack.
- * @param name the name of the screen (used by React Navigation).
- */
-export default function DefaultStack({ screen, name }: Props): JSX.Element {
-    const { theme } = useTheme();
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        header: () => {
+          return (
+            <SafeAreaView edges={['top']} style={{ backgroundColor: theme.colors.background }}>
+              <AppHeader />
+            </SafeAreaView>
+          );
+        },
+        headerShown: true,
+      }}
+    >
+      <Stack.Screen
+        name={name}
+        component={ScreenComponent}
+      />
 
-    return (
-        <Stack.Navigator
-            screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: theme.colors.background }
-            }}
-        >
-            <Stack.Screen
-                name={name}
-                component={screen}
-            />
+      {name === 'Profile' && (
+        <Stack.Screen
+          name="AppPreferences"
+          component={AppPreferencesScreen}
+          options={{
+            header: () => {
+              return (
+                <SafeAreaView edges={['top']} style={{ backgroundColor: theme.colors.background }}>
+                  <AppHeader
+                  />
+                </SafeAreaView>
+              );
+            },
+          }}
+        />
+      )}
 
-            <Stack.Screen
-                name="Detail"
-                component={DetailScreen}
-                options={{ title: 'Detail' }}
-            />
-
-            {name === 'Profile' && (
-                <Stack.Screen
-                    name="AppPreferences"
-                    component={AppPreferencesScreen}
-                    options={{ title: 'App Preferences' }}
-                />
-            )}
-        </Stack.Navigator>
-    );
+    </Stack.Navigator>
+  );
 }
