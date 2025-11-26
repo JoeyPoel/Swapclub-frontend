@@ -1,23 +1,47 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, StyleSheet, ScrollView } from 'react-native';
 import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
-import {JSX} from "react/jsx-runtime";
+import { useTheme } from '@/src/theme/ThemeContext';
+import SettingsItem from '@/src/components/SettingsItem';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+
+import { JSX } from "react/jsx-runtime";
 
 export default function ProfileScreen(): JSX.Element {
+    const navigation = useNavigation<any>();
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     return (
-        <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
-            <Wallet />
-            <ActivityHistory />
+            <ScrollView nestedScrollEnabled={true}>
+            <View style={styles.content}>
+                <Wallet />
+                <SettingsItem
+                    icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
+                    title="App Preferences"
+                    onPress={() => navigation.navigate('AppPreferences')}
+                />
+                <ActivityHistory />
+            </View>
+            </ScrollView>
         </View>
-        </ScrollView>
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
-        margin: 16
+        backgroundColor: theme.colors.background
+    },
+    content: {
+        flex: 1,
+        padding: 16,
+        backgroundColor: theme.colors.background
+    },
+    title: {
+        color: theme.colors.text,
+        marginBottom: 10
     }
 });

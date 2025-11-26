@@ -1,9 +1,10 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import {
+    FlatList,
+    StyleSheet,
     View,
     Text,
-    StyleSheet,
-    FlatList,
     ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -53,6 +54,8 @@ const mockEvents: Event[] = [
 ];
 
 const EventsScreen: React.FC = () => {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     const hasEvents = mockEvents.length > 0;
 
     const renderEventItem = ({ item }: { item: Event }) => {
@@ -149,136 +152,137 @@ const EventsScreen: React.FC = () => {
 
 export default EventsScreen;
 
-const styles = StyleSheet.create({
-    safeArea: {
-        flex: 1,
-        backgroundColor: '#FFFFFF',
-    },
+const createStyles = (theme: any) =>
+    StyleSheet.create({
+        safeArea: {
+            flex: 1,
+            backgroundColor: theme.colors.background,
+        },
 
-    header: {
-        paddingTop: 16,
-        paddingBottom: 12,
-    },
-    title: {
-        fontSize: 16,
-        fontWeight: '400',
-        color: '#000000',
-    },
-    subtitle: {
-        marginTop: 4,
-        fontSize: 14,
-        fontWeight: '400',
-        color: '#717182',
-    },
+        header: {
+            paddingTop: 16,
+            paddingBottom: 12,
+        },
+        title: {
+            fontSize: 16,
+            fontWeight: '400',
+            color: theme.colors.text,
+        },
+        subtitle: {
+            marginTop: 4,
+            fontSize: 14,
+            fontWeight: '400',
+            color: theme.colors.secondary,
+        },
 
-    listContent: {
-        paddingHorizontal: 16,
-        paddingBottom: 16,
-    },
-    listContentEmpty: {
-        flexGrow: 1,
-    },
+        listContent: {
+            paddingHorizontal: 16,
+            paddingBottom: 16,
+        },
+        listContentEmpty: {
+            flexGrow: 1,
+        },
 
-    card: {
-        backgroundColor: '#FFFFFF',
-        borderRadius: 16,
-        overflow: 'hidden',
-        marginBottom: 16,
-        borderWidth: 1,
-        borderColor: '#E3E3E8',
-    },
+        card: {
+            backgroundColor: theme.colors.cardBackground,
+            borderRadius: 16,
+            overflow: 'hidden',
+            marginBottom: 16,
+            borderWidth: 1,
+            borderColor: theme.colors.dropdownBorder,
+        },
 
-    cardImage: {
-        height: 200,
-        justifyContent: 'space-between',
-    },
+        cardImage: {
+            height: 200,
+            justifyContent: 'space-between',
+        },
 
-    dateBadge: {
-        position: 'absolute',
-        top: 16,
-        right: 16,
-        backgroundColor: '#FFFFFF',
-        borderRadius: 12,
-        paddingVertical: 6,
-        paddingHorizontal: 12,
-        alignItems: 'center',
-    },
-    dateDay: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: '#000000',
-    },
-    dateMonth: {
-        fontSize: 12,
-        fontWeight: '400',
-        color: '#FF3B30',
-    },
+        dateBadge: {
+            position: 'absolute',
+            top: 16,
+            right: 16,
+            backgroundColor: theme.colors.cardBackground,
+            borderRadius: 12,
+            paddingVertical: 6,
+            paddingHorizontal: 12,
+            alignItems: 'center',
+        },
+        dateDay: {
+            fontSize: 16,
+            fontWeight: '700',
+            color: theme.colors.text,
+        },
+        dateMonth: {
+            fontSize: 12,
+            fontWeight: '400',
+            color: theme.colors.dateMonth,
+        },
 
-    signedUpBadge: {
-        position: 'absolute',
-        left: 16,
-        bottom: 12,
-        backgroundColor: '#25C06D',
-        borderRadius: 999,
-        paddingVertical: 4,
-        paddingHorizontal: 10,
-    },
-    signedUpText: {
-        fontSize: 12,
-        fontWeight: '600',
-        color: '#FFFFFF',
-    },
+        signedUpBadge: {
+            position: 'absolute',
+            left: 16,
+            bottom: 12,
+            backgroundColor: theme.colors.signedUpBadge,
+            borderRadius: 999,
+            paddingVertical: 4,
+            paddingHorizontal: 10,
+        },
+        signedUpText: {
+            fontSize: 12,
+            fontWeight: '600',
+            color: theme.colors.pointsText,
+        },
 
-    cardContent: {
-        paddingHorizontal: 16,
-        paddingVertical: 16,
-    },
-    cardTitle: {
-        fontSize: 16,
-        fontWeight: '500',
-        color: '#000000',
-        marginBottom: 10,
-    },
+        cardContent: {
+            paddingHorizontal: 16,
+            paddingVertical: 16,
+        },
+        cardTitle: {
+            fontSize: 16,
+            fontWeight: '500',
+            color: theme.colors.text,
+            marginBottom: 10,
+        },
 
-    metaRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 4,
-    },
-    metaIcon: {
-        marginRight: 6,
-        top: 1.2,
-    },
-    metaText: {
-        fontSize: 14,
-        color: '#444444',
-    },
+        metaRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 4,
+        },
+        metaIcon: {
+            marginRight: 6,
+            top: 1.2,
+        },
+        metaText: {
+            fontSize: 14,
+            color: theme.colors.secondary,
+        },
 
-    footerRow: {
-        marginTop: 10,
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    capacityText: {
-        fontSize: 14,
-        color: '#717182',
-    },
+        footerRow: {
+            marginTop: 10,
+            flexDirection: 'row',
+            alignItems: 'center',
+        },
+        capacityText: {
+            fontSize: 14,
+            color: theme.colors.secondary,
+        },
 
-    emptyStateContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 32,
-    },
-    emptyStateTitle: {
-        fontSize: 16,
-        fontWeight: '500',
-        color: '#000000',
-        marginBottom: 4,
-    },
-    emptyStateSubtitle: {
-        fontSize: 14,
-        color: '#717182',
-        textAlign: 'center',
-    },
-});
+        emptyStateContainer: {
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            paddingHorizontal: 32,
+        },
+        emptyStateTitle: {
+            fontSize: 16,
+            fontWeight: '500',
+            color: theme.colors.text,
+            marginBottom: 4,
+        },
+        emptyStateSubtitle: {
+            fontSize: 14,
+            color: theme.colors.secondary,
+            textAlign: 'center',
+        },
+    });

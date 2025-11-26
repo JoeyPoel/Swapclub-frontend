@@ -1,14 +1,26 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function InfoScreen() {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
+
     return (
         <View style={styles.container}>
-            <Text>Info Screen</Text>
+            <Text style={styles.text}>Info Screen</Text>
         </View>
     );
 }
 
-const styles = StyleSheet.create({
-    container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+const createStyles = (theme: any) => StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: theme.colors.background
+    },
+    text: {
+        color: theme.colors.text
+    }
 });

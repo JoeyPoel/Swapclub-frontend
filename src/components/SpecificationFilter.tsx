@@ -1,9 +1,7 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { lightTheme } from '@/src/theme/theme';
-
-const theme = lightTheme;
 
 interface Option {
   label: string;
@@ -22,6 +20,9 @@ interface SpecificationFilterProps {
 }
 
 export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filters, onChange }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const [selected, setSelected] = useState<Record<string, any>>(
     filters.reduce((acc, f) => ({ ...acc, [f.key]: 'All' }), {})
   );
@@ -40,30 +41,33 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
     <View style={styles.container}>
       {filters.map((filter, index) => (
         <View key={filter.key} style={styles.dropdownWrapper}>
-            <DropDownPicker
-              open={open[filter.key]}
-              value={selected[filter.key]}
-              items={[{ label: filter.title, value: 'All' }, ...filter.options]}
-              setOpen={(isOpen) =>
-                setOpen((prev) => ({ ...prev, [filter.key]: Boolean(isOpen) }))
-              }
-              setValue={(cb) => {
-                const value = cb(selected[filter.key]);
-                handleChange(filter.key, value);
-              }}
-              style={styles.dropdown}
-              containerStyle={styles.dropdownOuterContainer}  
-              dropDownContainerStyle={[styles.dropdownContainer, { elevation: 8 }]}
-              zIndex={9999 - index}
-              zIndexInverse={index}
-            />
+          <DropDownPicker
+            open={open[filter.key]}
+            value={selected[filter.key]}
+            items={[{ label: filter.title, value: 'All' }, ...filter.options]}
+            setOpen={(isOpen) =>
+              setOpen((prev) => ({ ...prev, [filter.key]: Boolean(isOpen) }))
+            }
+            setValue={(cb) => {
+              const value = cb(selected[filter.key]);
+              handleChange(filter.key, value);
+            }}
+            style={styles.dropdown}
+            containerStyle={styles.dropdownOuterContainer}
+            dropDownContainerStyle={[styles.dropdownContainer, { elevation: 8 }]}
+            textStyle={{ color: theme.colors.dropdownText }}
+            labelStyle={{ color: theme.colors.dropdownText }}
+            zIndex={9999 - index}
+            zIndexInverse={index}
+            theme={theme.colors.background === '#18181B' ? 'DARK' : 'LIGHT'}
+          />
         </View>
       ))}
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     paddingHorizontal: 8,
@@ -94,6 +98,5 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.dropdownBorder,
     borderWidth: 1,
     borderRadius: 12,
-   
   },
 });

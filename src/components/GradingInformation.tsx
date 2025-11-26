@@ -1,10 +1,10 @@
+import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import { StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Entry = {
   label: string;
   value?: string | number;
-
 };
 
 type Props = {
@@ -13,6 +13,9 @@ type Props = {
 };
 
 export default function GradingInformation({ entries = [], containerStyle }: Props) {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   return (
     <View style={[styles.container, containerStyle]}>
       {entries.map((row, rowIndex) => (
@@ -32,10 +35,10 @@ export default function GradingInformation({ entries = [], containerStyle }: Pro
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
   container: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: theme.colors.dropdownBorder,
     padding: 14,
     borderRadius: 8,
     marginBottom: 20,
@@ -54,8 +57,9 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: 'bold',
     marginBottom: 4,
+    color: theme.colors.text,
   },
   value: {
-    color: '#333',
+    color: theme.colors.text,
   },
 });
