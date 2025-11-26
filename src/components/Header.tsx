@@ -2,14 +2,10 @@ import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import {View, Text, Image, StyleSheet, Pressable} from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
-import { useNavigation } from '@react-navigation/native'; // Import the hook
 import {JSX} from "react/jsx-runtime";
-import { StackNavigationProp } from '@react-navigation/stack';
+import {router} from "expo-router";
+import {Routes} from "@/src/routes/routes";
 
-type RootStackParamList = {
-    profile: undefined;
-    // add other routes if needed
-};
 /**
  * Header component which displays the logo of app and the current points of the app.
  * TODO: Make points dynamic and load them from current user.
@@ -18,7 +14,7 @@ type RootStackParamList = {
 export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>(); // Use the hook to get the navigation object
+
     return (
         <View style={[styles.container]} >
             <Image
@@ -27,10 +23,10 @@ export default function Header(): JSX.Element {
                 resizeMode="contain"
             />
             <Pressable
-                onPress={(): void => navigation.navigate("profile")} // Use the navigation object
+                onPress={(): void => router.push(Routes.PROFILE)}
             >
                 <View style={styles.points}>
-                    <CoinsIcon color={theme.colors.pointsText}width={16} height={16} />
+                    <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
                     <Text style={styles.pointsText}>200</Text>
                 </View>
             </Pressable>

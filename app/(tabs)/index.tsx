@@ -8,6 +8,7 @@ import { SpecificationFilter } from "@/src/components/SpecificationFilter";
 import { dummyCatalogData} from "@/src/data/dummyCatalogData";
 import { dummyCategories} from "@/src/data/dummyCategories";
 import {router} from "expo-router";
+import {Routes} from "@/src/routes/routes";
 
 export default function CatalogScreen() {
     const { theme } = useTheme();
@@ -121,10 +122,7 @@ export default function CatalogScreen() {
                             points={item.points}
                             grade={item.grade}
                             thumbnail={item.thumbnail}
-                            onActionPress={() => router.push({
-                                pathname: "/detail/[id]",
-                                params: {id: item.id}
-                            })}
+                            onActionPress={() => router.push(Routes.DETAIL(item.id))}
                         />
                     </View>
                 )}
