@@ -17,7 +17,10 @@ export default function RootLayout(): JSX.Element {
     return (
         <>
             <StatusBar style={mode === "light" ? "dark" : "light"} />
-            <SafeAreaView edges={ Platform.OS === "android" ? ["top"] : []} style={styles.view}>
+            <SafeAreaView
+                edges={ Platform.OS === "android" ? ["top"] : []}
+                style={{flex: 1, backgroundColor: theme.colors.background}}
+            >
                 <AppNavigator />
             </SafeAreaView>
         </>
@@ -25,7 +28,5 @@ export default function RootLayout(): JSX.Element {
 }
 
 const styles = StyleSheet.create({
-    view: {
-        flex: 1,
-    }
+
 })
