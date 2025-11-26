@@ -1,5 +1,4 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import { useNavigation, useRoute } from '@react-navigation/native';
 import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
 import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -9,18 +8,18 @@ import GradingInformation from "@/src/components/GradingInformation";
 import ItemInformation from "@/src/components/ItemInformation";
 import { dummyCatalogData} from "@/src/data/dummyCatalogData";
 import { dummyDetailData} from "@/src/data/dummyDetailData";
+import {useLocalSearchParams, useRouter} from "expo-router";
 
 export default function DetailScreen() {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation();
-    const route = useRoute();
-    const { itemId } = route.params as { itemId: string };
+    const route = useRouter();
+    const { id } = useLocalSearchParams<{ id: string }>();
 
-    const catalogItem = dummyCatalogData.find(i => i.id === itemId);
-    const detailItem = dummyDetailData.find(i => i.id === itemId);
+    const catalogItem = dummyCatalogData.find(i => i.id === id);
+    const detailItem = dummyDetailData.find(i => i.id === id);
 
-    const handleBack = () => navigation.goBack();
+    const handleBack = () => route.back();
 
     if (!catalogItem || !detailItem) {
         return (

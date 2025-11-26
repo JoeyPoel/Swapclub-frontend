@@ -1,5 +1,4 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from "@/src/components/CatalogCard";
@@ -8,11 +7,11 @@ import SearchBar from "@/src/components/Searchbar";
 import { SpecificationFilter } from "@/src/components/SpecificationFilter";
 import { dummyCatalogData} from "@/src/data/dummyCatalogData";
 import { dummyCategories} from "@/src/data/dummyCategories";
+import {router} from "expo-router";
 
 export default function CatalogScreen() {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation<any>();
     const { width } = useWindowDimensions();
     const spacing = 5;
     const numColumns = 2;
@@ -122,7 +121,10 @@ export default function CatalogScreen() {
                             points={item.points}
                             grade={item.grade}
                             thumbnail={item.thumbnail}
-                            onActionPress={() => (navigation as any).navigate('Detail', { itemId: item.id })}
+                            onActionPress={() => router.push({
+                                pathname: "/detail/[id]",
+                                params: {id: item.id}
+                            })}
                         />
                     </View>
                 )}
