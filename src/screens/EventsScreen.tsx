@@ -4,18 +4,31 @@ import {
     Text,
     StyleSheet,
     FlatList,
+    ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+// Temporary Event type for the front-end
 type Event = {
     id: string;
     title: string;
+    imageUrl: string;
 };
 
-// Temporary mock data – will later be replaced by backend data
+// Temporary mock data
 const mockEvents: Event[] = [
-    { id: '1', title: 'First Saturdays - Gallery Tour' },
-    { id: '2', title: 'Downtown Clothing Swap' },
+    {
+        id: '1',
+        title: 'First Saturdays - Gallery Tour',
+        imageUrl:
+            'https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg',
+    },
+    {
+        id: '2',
+        title: 'Downton Clothing Swap',
+        imageUrl:
+            'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
+    },
 ];
 
 const EventsScreen: React.FC = () => {
@@ -24,13 +37,23 @@ const EventsScreen: React.FC = () => {
     const renderEventItem = ({ item }: { item: Event }) => {
         return (
             <View style={styles.card}>
-                <Text style={styles.cardTitle}>{item.title}</Text>
+                <ImageBackground
+                    source={{ uri: item.imageUrl }}
+                    style={styles.cardImage}
+                />
+
+                <View style={styles.cardContent}>
+                    <Text style={styles.cardTitle}>{item.title}</Text>
+                </View>
             </View>
         );
     };
 
     return (
-        <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
+        <SafeAreaView
+            style={styles.safeArea}
+            edges={['left', 'right']}
+        >
             <FlatList
                 data={mockEvents}
                 keyExtractor={(item) => item.id}
@@ -88,29 +111,39 @@ const styles = StyleSheet.create({
         paddingBottom: 16,
     },
     listContentEmpty: {
-        paddingHorizontal: 16,
-        paddingBottom: 16,
+        flexGrow: 1,
     },
 
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
-        paddingVertical: 16,
-        paddingHorizontal: 16,
+        overflow: 'hidden',
         marginBottom: 16,
         borderWidth: 1,
         borderColor: '#E3E3E8',
+    },
+
+    cardImage: {
+        height: 200,
+        justifyContent: 'space-between',
+    },
+
+    cardContent: {
+        paddingHorizontal: 16,
+        paddingVertical: 16,
     },
     cardTitle: {
         fontSize: 16,
         fontWeight: '500',
         color: '#000000',
+        marginBottom: 10,
     },
 
     emptyStateContainer: {
+        flex: 1,
+        justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 32,
-        marginTop: 40,
     },
     emptyStateTitle: {
         fontSize: 16,
