@@ -123,9 +123,7 @@ export default function CatalogScreen() {
               points={item.points}
               grade={item.grade}
               thumbnail={item.thumbnail}
-              onActionPress={() =>
-                navigation.navigate('Detail', { itemId: item.id })
-              }
+              onActionPress={() => (navigation as any).navigate('Detail', { itemId: item.id })}
             />
           </View>
         )}
