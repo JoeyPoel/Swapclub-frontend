@@ -16,6 +16,7 @@ type Event = {
     startTime: string;
     endTime: string;
     location: string;
+    capacityLabel: string;
     imageUrl: string;
 };
 
@@ -27,15 +28,17 @@ const mockEvents: Event[] = [
         startTime: '16:00',
         endTime: '17:30',
         location: 'Gallery District',
+        capacityLabel: '45/80',
         imageUrl:
             'https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg',
     },
     {
         id: '2',
-        title: 'Downtown Clothing Swap',
+        title: 'Downton Clothing Swap',
         startTime: '14:00',
         endTime: '18:00',
         location: 'Community Center, Downtown',
+        capacityLabel: '32/60',
         imageUrl:
             'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
     },
@@ -77,6 +80,12 @@ const EventsScreen: React.FC = () => {
                             style={styles.metaIcon}
                         />
                         <Text style={styles.metaText}>{item.location}</Text>
+                    </View>
+
+                    {/* Capacity right aligned */}
+                    <View style={styles.footerRow}>
+                        <View style={{ flex: 1 }} />
+                        <Text style={styles.capacityText}>{item.capacityLabel}</Text>
                     </View>
                 </View>
             </View>
@@ -159,13 +168,13 @@ const styles = StyleSheet.create({
 
     cardImage: {
         height: 200,
+        justifyContent: 'space-between',
     },
 
     cardContent: {
         paddingHorizontal: 16,
         paddingVertical: 16,
     },
-
     cardTitle: {
         fontSize: 16,
         fontWeight: '500',
@@ -185,6 +194,16 @@ const styles = StyleSheet.create({
     metaText: {
         fontSize: 14,
         color: '#444444',
+    },
+
+    footerRow: {
+        marginTop: 10,
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    capacityText: {
+        fontSize: 14,
+        color: '#717182',
     },
 
     emptyStateContainer: {
