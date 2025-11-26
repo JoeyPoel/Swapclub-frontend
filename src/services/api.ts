@@ -1,5 +1,6 @@
 import axios from "axios";
 import * as SecureStore from 'expo-secure-store';
+import {Platform} from "react-native";
 
 const API_BASE_URL = 'http://192.168.2.26:3002/api';
 
@@ -26,7 +27,11 @@ api.interceptors.request.use(async (config) => {
  * Retrieves the stored auth token from Expo SecureStore.
  */
 async function getTokenFromStorage(): Promise<string | null> {
-    return await SecureStore.getItemAsync("authToken");
+    if (Platform.OS === 'web') {
+        return localStorage.getItem('authToken');
+    } else {
+        return await SecureStore.getItemAsync("authToken");
+    }
 }
 
 /**
@@ -34,7 +39,11 @@ async function getTokenFromStorage(): Promise<string | null> {
  * @param token is the JWT.
  */
 export async function setTokenManually(token: string) {
-    await SecureStore.setItemAsync("authToken", token);
+    if (Platform.OS === 'web') {
+        localStorage.setItem('authToken', token);
+    } else {
+        await SecureStore.setItemAsync("authToken", token);
+    }
 }
 
 //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
