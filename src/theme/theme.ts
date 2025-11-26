@@ -16,6 +16,10 @@ export const lightTheme = {
         dropdownBackground: '#FFFFFF',
         dropdownBorder: '#E5E7EB', // Gray 200
         dropdownText: '#1F2937',
+
+        // Events screen additions
+        signedUpBadge: '#25C06D',
+        dateMonth: '#FF3B30',
     },
 };
 
@@ -37,5 +41,9 @@ export const darkTheme = {
         dropdownBackground: '#27272A',
         dropdownBorder: '#3F3F46', // Zinc 700
         dropdownText: '#F4F4F5',
+
+        // Events screen additions
+        signedUpBadge: '#25C06D',
+        dateMonth: '#FF3B30',
     },
 };
