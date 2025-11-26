@@ -3,11 +3,8 @@ import React, {useEffect, useState} from 'react';
 import {getActivityHistory} from "@/src/services/activity";
 import {IActivityItem, ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
-import { getActivityHistory } from "@/src/services/activity";
 import { useTheme } from '@/src/theme/ThemeContext';
-import { ActivityType, IActivityItem } from "@/src/types/activityItem";
-import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
 import { JSX } from "react/jsx-runtime";
 
 /**

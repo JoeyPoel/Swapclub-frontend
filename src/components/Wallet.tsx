@@ -2,16 +2,20 @@ import * as React from 'react';
 import {StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
+import { useTheme } from '@/src/theme/ThemeContext';
 
-const MyWallet = () => (
+const MyWallet = () => {
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
+    return (
     <Card style={styles.card}>
         <View style={styles.row}>
-            <WalletIcon size={20}/>
+            <WalletIcon size={20} color={theme.colors.text}/>
             <Text style={styles.myWalletTitle}>My Wallet</Text>
         </View>
 
         <View style={styles.background}>
-            <CoinsIcon color="#fe9a00" size={30}/>
+            <CoinsIcon color={theme.colors.pointsBackground} size={30}/>
             <Card.Title
                 title= "200"
                 subtitle= "Available Points"
@@ -21,24 +25,23 @@ const MyWallet = () => (
             />
 
         </View>
-
-
     </Card>
-);
+    );
+};
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
     card: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: '#fff',
+        backgroundColor: theme.colors.cardBackground,
         marginBottom: 10,
-
+        borderRadius: 6,
     },
 
     background: {
         width: "90%",
         height: 130,
-        backgroundColor: '#d8e3e9',
+        backgroundColor: theme.colors.background,
         alignSelf: "center",
         margin: 10,
         borderRadius: 6,
@@ -48,10 +51,12 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 25,
         fontWeight: "bold",
-        alignSelf: "center"
+        alignSelf: "center",
+        color: theme.colors.text
     },
     subTitle: {
-        alignSelf: "center"
+        alignSelf: "center",
+        color: theme.colors.text
     },
     row: {
         flexDirection: "row",
@@ -63,7 +68,7 @@ const styles = StyleSheet.create({
     myWalletTitle: {
         fontSize: 16,
         fontWeight: "bold",
-
+        color: theme.colors.text
     }
 })
 

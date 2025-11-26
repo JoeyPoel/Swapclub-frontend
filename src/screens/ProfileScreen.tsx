@@ -2,18 +2,17 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
-import SettingsItem from '@/src/components/SettingsItem';
 import { useTheme } from '@/src/theme/ThemeContext';
+import SettingsItem from '@/src/components/SettingsItem';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+
 import { JSX } from "react/jsx-runtime";
 
 export default function ProfileScreen(): JSX.Element {
+    const navigation = useNavigation<any>();
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation<any>();
     return (
         <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
