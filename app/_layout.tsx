@@ -30,7 +30,7 @@ function RootLayoutInner() {
         <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
             <StatusBar barStyle={mode === 'light' ? 'dark-content' : 'light-content'} />
             <Header />
-            <Slot /> {/* child routes render here */}
+            <Slot />
         </SafeAreaView>
     );
 }

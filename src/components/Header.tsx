@@ -21,6 +21,7 @@ export default function Header(): JSX.Element {
                 source={require('@/assets/images/logo.png')}
                 style={styles.logo}
                 resizeMode="contain"
+                tintColor={theme.colors.primary}
             />
             <Pressable
                 onPress={(): void => router.push(Routes.PROFILE)}
@@ -50,7 +51,6 @@ const createStyles = (theme: any) => StyleSheet.create({
     logo: {
         width: 40,
         height: 40,
-        tintColor: theme.colors.primary,
     },
     points: {
         flexDirection: 'row',

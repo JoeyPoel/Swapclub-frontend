@@ -44,7 +44,6 @@ export default function CatalogScreen() {
 
     return (
         <View style={styles.container}>
-
             <View style={styles.searchOverlay}>
                 <SearchBar
                     data={byCategory}
