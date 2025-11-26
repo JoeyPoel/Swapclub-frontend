@@ -1,15 +1,10 @@
 import React from 'react';
-import {SafeAreaProvider} from "react-native-safe-area-context";
-import RootLayout from "@/app/RootLayout";
+import RootLayout from './RootLayout';
 
 /**
  * Entry point of the app.
  * Loads the main AppNavigator which handles all navigation and screens.
  */
-export default function Index() {
-    return(
-        <SafeAreaProvider>
-            <RootLayout />
-        </SafeAreaProvider>
-    );
+export default function App() {
+    return <RootLayout />;
 }

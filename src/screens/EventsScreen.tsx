@@ -30,7 +30,7 @@ const EventsScreen: React.FC = () => {
     };
 
     return (
-        <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
             <FlatList
                 data={mockEvents}
                 keyExtractor={(item) => item.id}

@@ -1,14 +1,17 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
 import {JSX} from "react/jsx-runtime";
 
 export default function ProfileScreen(): JSX.Element {
     return (
+        <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
-            <Text>Profile Screen</Text>
+            <Wallet />
             <ActivityHistory />
         </View>
+        </ScrollView>
     );
 }
 
