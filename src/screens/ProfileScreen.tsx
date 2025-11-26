@@ -14,22 +14,28 @@ export default function ProfileScreen(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     return (
-        <ScrollView nestedScrollEnabled={true}>
         <View style={styles.container}>
-            <Wallet />
-            <SettingsItem
-                icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
-                title="App Preferences"
-                onPress={() => navigation.navigate('AppPreferences')}
-            />
-            <ActivityHistory />
+            <ScrollView nestedScrollEnabled={true}>
+            <View style={styles.content}>
+                <Wallet />
+                <SettingsItem
+                    icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
+                    title="App Preferences"
+                    onPress={() => navigation.navigate('AppPreferences')}
+                />
+                <ActivityHistory />
+            </View>
+            </ScrollView>
         </View>
-        </ScrollView>
     );
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
     container: {
+        flex: 1,
+        backgroundColor: theme.colors.background
+    },
+    content: {
         flex: 1,
         padding: 16,
         backgroundColor: theme.colors.background
