@@ -57,7 +57,7 @@ export default function CatalogScreen() {
                 data={displayed}
                 keyExtractor={(item) => item.id}
                 numColumns={numColumns}
-                contentContainerStyle={{ paddingBottom: 20 }}
+                contentContainerStyle={{ paddingBottom: 30 }}
                 ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
 
                 ListHeaderComponent={
