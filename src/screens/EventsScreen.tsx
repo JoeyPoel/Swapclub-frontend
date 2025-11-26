@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
+// Temporary Event type for the front-end
 type Event = {
     id: string;
     title: string;
@@ -19,8 +20,10 @@ type Event = {
     day: string;
     monthShort: string;
     imageUrl: string;
+    signedUp?: boolean;
 };
 
+// Temporary mock data
 const mockEvents: Event[] = [
     {
         id: '1',
@@ -45,6 +48,7 @@ const mockEvents: Event[] = [
         monthShort: 'NOV',
         imageUrl:
             'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
+        signedUp: true,
     },
 ];
 
@@ -58,15 +62,25 @@ const EventsScreen: React.FC = () => {
                     source={{ uri: item.imageUrl }}
                     style={styles.cardImage}
                 >
+                    {/* Date badge */}
                     <View style={styles.dateBadge}>
                         <Text style={styles.dateDay}>{item.day}</Text>
                         <Text style={styles.dateMonth}>{item.monthShort}</Text>
                     </View>
+
+                    {/* Signed up badge */}
+                    {item.signedUp && (
+                        <View style={styles.signedUpBadge}>
+                            <Text style={styles.signedUpText}>Signed up</Text>
+                        </View>
+                    )}
                 </ImageBackground>
 
                 <View style={styles.cardContent}>
+                    {/* Title */}
                     <Text style={styles.cardTitle}>{item.title}</Text>
 
+                    {/* Time row */}
                     <View style={styles.metaRow}>
                         <Ionicons
                             name="time-outline"
@@ -79,6 +93,7 @@ const EventsScreen: React.FC = () => {
                         </Text>
                     </View>
 
+                    {/* Location row */}
                     <View style={styles.metaRow}>
                         <Ionicons
                             name="location-outline"
@@ -89,6 +104,7 @@ const EventsScreen: React.FC = () => {
                         <Text style={styles.metaText}>{item.location}</Text>
                     </View>
 
+                    {/* Capacity */}
                     <View style={styles.footerRow}>
                         <View style={{ flex: 1 }} />
                         <Text style={styles.capacityText}>{item.capacityLabel}</Text>
@@ -99,7 +115,10 @@ const EventsScreen: React.FC = () => {
     };
 
     return (
-        <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
+        <SafeAreaView
+            style={styles.safeArea}
+            edges={['left', 'right']}
+        >
             <FlatList
                 data={mockEvents}
                 keyExtractor={(item) => item.id}
@@ -135,6 +154,7 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#FFFFFF',
     },
+
     header: {
         paddingTop: 16,
         paddingBottom: 12,
@@ -150,6 +170,7 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: '#717182',
     },
+
     listContent: {
         paddingHorizontal: 16,
         paddingBottom: 16,
@@ -157,6 +178,7 @@ const styles = StyleSheet.create({
     listContentEmpty: {
         flexGrow: 1,
     },
+
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
@@ -165,10 +187,12 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#E3E3E8',
     },
+
     cardImage: {
         height: 200,
         justifyContent: 'space-between',
     },
+
     dateBadge: {
         position: 'absolute',
         top: 16,
@@ -189,6 +213,22 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: '#FF3B30',
     },
+
+    signedUpBadge: {
+        position: 'absolute',
+        left: 16,
+        bottom: 12,
+        backgroundColor: '#25C06D',
+        borderRadius: 999,
+        paddingVertical: 4,
+        paddingHorizontal: 10,
+    },
+    signedUpText: {
+        fontSize: 12,
+        fontWeight: '600',
+        color: '#FFFFFF',
+    },
+
     cardContent: {
         paddingHorizontal: 16,
         paddingVertical: 16,
@@ -199,6 +239,7 @@ const styles = StyleSheet.create({
         color: '#000000',
         marginBottom: 10,
     },
+
     metaRow: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -212,6 +253,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#444444',
     },
+
     footerRow: {
         marginTop: 10,
         flexDirection: 'row',
@@ -221,6 +263,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#717182',
     },
+
     emptyStateContainer: {
         flex: 1,
         justifyContent: 'center',
