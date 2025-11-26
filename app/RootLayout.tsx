@@ -1,8 +1,7 @@
 import React, {useEffect} from "react";
 import * as NavigationBar from "expo-navigation-bar"
 import AppNavigator from "@/src/navigation/AppNavigator";
-import { StatusBar } from "expo-status-bar";
-import {Platform, StyleSheet} from 'react-native';
+import {Platform, StyleSheet, StatusBar} from 'react-native';
 import {JSX} from "react/jsx-runtime";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {useTheme} from "@/src/theme/ThemeContext";
@@ -28,8 +27,7 @@ export default function RootLayout(): JSX.Element {
             style={{ flex: 1, backgroundColor: theme.colors.background }}
         >
             <StatusBar
-                style={mode === "light" ? "dark" : "light"}
-                backgroundColor={theme.colors.background}
+                barStyle={mode === "light" ? "dark-content" : "light-content"}
             />
             <AppNavigator />
         </SafeAreaView>
