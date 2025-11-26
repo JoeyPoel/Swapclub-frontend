@@ -15,6 +15,7 @@ type Event = {
     title: string;
     startTime: string;
     endTime: string;
+    location: string;
     imageUrl: string;
 };
 
@@ -25,14 +26,16 @@ const mockEvents: Event[] = [
         title: 'First Saturdays - Gallery Tour',
         startTime: '16:00',
         endTime: '17:30',
+        location: 'Gallery District',
         imageUrl:
             'https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg',
     },
     {
         id: '2',
-        title: 'Downton Clothing Swap',
+        title: 'Downtown Clothing Swap',
         startTime: '14:00',
         endTime: '18:00',
+        location: 'Community Center, Downtown',
         imageUrl:
             'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
     },
@@ -63,6 +66,17 @@ const EventsScreen: React.FC = () => {
                         <Text style={styles.metaText}>
                             {item.startTime} - {item.endTime}
                         </Text>
+                    </View>
+
+                    {/* Location row */}
+                    <View style={styles.metaRow}>
+                        <Ionicons
+                            name="location-outline"
+                            size={16}
+                            color="#717182"
+                            style={styles.metaIcon}
+                        />
+                        <Text style={styles.metaText}>{item.location}</Text>
                     </View>
                 </View>
             </View>
@@ -145,13 +159,13 @@ const styles = StyleSheet.create({
 
     cardImage: {
         height: 200,
-        justifyContent: 'space-between',
     },
 
     cardContent: {
         paddingHorizontal: 16,
         paddingVertical: 16,
     },
+
     cardTitle: {
         fontSize: 16,
         fontWeight: '500',
@@ -162,6 +176,7 @@ const styles = StyleSheet.create({
     metaRow: {
         flexDirection: 'row',
         alignItems: 'center',
+        marginBottom: 4,
     },
     metaIcon: {
         marginRight: 6,
