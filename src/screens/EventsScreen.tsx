@@ -7,11 +7,14 @@ import {
     ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 
 // Temporary Event type for the front-end
 type Event = {
     id: string;
     title: string;
+    startTime: string;
+    endTime: string;
     imageUrl: string;
 };
 
@@ -20,12 +23,16 @@ const mockEvents: Event[] = [
     {
         id: '1',
         title: 'First Saturdays - Gallery Tour',
+        startTime: '16:00',
+        endTime: '17:30',
         imageUrl:
             'https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg',
     },
     {
         id: '2',
         title: 'Downton Clothing Swap',
+        startTime: '14:00',
+        endTime: '18:00',
         imageUrl:
             'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
     },
@@ -44,6 +51,19 @@ const EventsScreen: React.FC = () => {
 
                 <View style={styles.cardContent}>
                     <Text style={styles.cardTitle}>{item.title}</Text>
+
+                    {/* Time row */}
+                    <View style={styles.metaRow}>
+                        <Ionicons
+                            name="time-outline"
+                            size={16}
+                            color="#717182"
+                            style={styles.metaIcon}
+                        />
+                        <Text style={styles.metaText}>
+                            {item.startTime} - {item.endTime}
+                        </Text>
+                    </View>
                 </View>
             </View>
         );
@@ -137,6 +157,19 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         color: '#000000',
         marginBottom: 10,
+    },
+
+    metaRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    metaIcon: {
+        marginRight: 6,
+        top: 1.2,
+    },
+    metaText: {
+        fontSize: 14,
+        color: '#444444',
     },
 
     emptyStateContainer: {
