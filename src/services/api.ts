@@ -1,3 +1,45 @@
+import axios from "axios";
+import * as SecureStore from 'expo-secure-store';
+
+const API_BASE_URL = 'http://localhost:3002/api';
+
+const api = axios.create({
+    baseURL: API_BASE_URL,
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    timeout: 1000, // 1sec
+});
+
 /**
- * In this folder we will implement the logic to be able to send requests to the backend.
+ * Request interceptor which is used to add a Bearer token to the api requests.
  */
+api.interceptors.request.use(async (config) => {
+    const token = await getTokenFromStorage();
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+}, error => Promise.reject(error));
+
+/**
+ * Retrieves the stored auth token from Expo SecureStore.
+ */
+async function getTokenFromStorage(): Promise<string | null> {
+    return await SecureStore.getItemAsync("authToken");
+}
+
+/**
+ * Stores the auth token in Expo SecureStore.
+ * @param token is the JWT.
+ */
+export async function setTokenManually(token: string) {
+    await SecureStore.setItemAsync("authToken", token);
+}
+
+//TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
+// It works by pasting your JWT token in the function.
+// The token setter should be moved when login functionality is created.
+export async function initDevToken() {
+    await setTokenManually("PASTE_YOUR_TOKEN_HERE");
+}
