@@ -1,10 +1,11 @@
-import axios from "axios";
+import axios, {AxiosInstance, InternalAxiosRequestConfig} from "axios";
 import * as SecureStore from 'expo-secure-store';
 import {Platform} from "react-native";
 
-const API_BASE_URL = 'http://145.28.149.244:3002/api';
+//TODO: Deploy backend to get a reachable API Base URL.
+const API_BASE_URL: string = 'BACKEND_URL/api';
 
-const api = axios.create({
+const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
     headers: {
         'Content-Type': 'application/json',
@@ -13,10 +14,11 @@ const api = axios.create({
 });
 
 /**
- * Request interceptor which is used to add a Bearer token to the api requests.
+ * Request interceptor which is used to add a Bearer token.
+ * Bearer token is used for authenticated endpoints.
  */
-api.interceptors.request.use(async (config) => {
-    const token = await getTokenFromStorage();
+api.interceptors.request.use(async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
+    const token: string | null = await getTokenFromStorage();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
     }
@@ -38,7 +40,7 @@ async function getTokenFromStorage(): Promise<string | null> {
  * Stores the auth token in Expo SecureStore.
  * @param token is the JWT.
  */
-export async function setTokenManually(token: string) {
+export async function setTokenManually(token: string): Promise<void> {
     if (Platform.OS === 'web') {
         localStorage.setItem('authToken', token);
     } else {
@@ -49,7 +51,7 @@ export async function setTokenManually(token: string) {
 //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
 // It works by pasting your JWT token in the function.
 // The token setter should be moved when login functionality is created.
-export async function initDevToken() {
+export async function initDevToken(): Promise<void> {
     await setTokenManually("YOUR_TOKEN_HERE");
 }
 
