@@ -2,14 +2,14 @@ import axios from "axios";
 import * as SecureStore from 'expo-secure-store';
 import {Platform} from "react-native";
 
-const API_BASE_URL = 'http://192.168.2.26:3002/api';
+const API_BASE_URL = 'http://145.28.149.244:3002/api';
 
 const api = axios.create({
     baseURL: API_BASE_URL,
     headers: {
         'Content-Type': 'application/json',
     },
-    timeout: 1000, // 1sec
+    timeout: 10000, // 10sec
 });
 
 /**
@@ -50,7 +50,7 @@ export async function setTokenManually(token: string) {
 // It works by pasting your JWT token in the function.
 // The token setter should be moved when login functionality is created.
 export async function initDevToken() {
-    await setTokenManually("YOUR_TOKEN");
+    await setTokenManually("YOUR_TOKEN_HERE");
 }
 
 export default api;
