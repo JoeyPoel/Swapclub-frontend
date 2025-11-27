@@ -70,6 +70,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
+    minHeight: 50,
   },
   icon: {
     marginRight: 12,

@@ -1,0 +1,8 @@
+export const Routes = {
+    CATALOG: "/",
+    DETAIL: (id: string) => `/detail/${id}` as "/detail/[id]",
+    EVENTS: "/events",
+    INFO: "/info",
+    PROFILE: "/profile",
+    APP_PREFERENCES: "/app-preferences",
+} as const;

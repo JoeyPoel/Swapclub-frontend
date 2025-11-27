@@ -1,12 +1,36 @@
-
-import { ThemeProvider } from '@/src/theme/ThemeContext';
+import {ThemeProvider, useTheme} from '@/src/theme/ThemeContext';
 import { Slot } from 'expo-router';
-import React from 'react';
+import React, {useEffect} from 'react';
+import {Platform, StatusBar} from "react-native";
+import * as NavigationBar from 'expo-navigation-bar';
+import {SafeAreaView} from "react-native-safe-area-context";
+import Header from "@/src/components/Header";
 
 export default function RootLayout() {
     return (
         <ThemeProvider>
-            <Slot />
+            <RootLayoutInner />
         </ThemeProvider>
+    );
+}
+
+function RootLayoutInner() {
+    const { theme, mode } = useTheme();
+
+    useEffect(() => {
+        // Android nav bar button color
+        if (Platform.OS === 'android') {
+            (async () => {
+                await NavigationBar.setButtonStyleAsync(mode === 'light' ? 'dark' : 'light');
+            })();
+        }
+    }, [mode]);
+
+    return (
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
+            <StatusBar barStyle={mode === 'light' ? 'dark-content' : 'light-content'} />
+            <Header />
+            <Slot />
+        </SafeAreaView>
     );
 }
