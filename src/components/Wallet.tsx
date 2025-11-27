@@ -35,7 +35,9 @@ const createStyles = (theme: any) => StyleSheet.create({
         alignItems: "center",
         backgroundColor: theme.colors.cardBackground,
         marginBottom: 10,
-        borderRadius: 6,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderColor: theme.colors.dropdownBorder,
+        borderRadius: 10
     },
 
     background: {

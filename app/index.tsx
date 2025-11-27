@@ -5,6 +5,8 @@ import {useTheme} from "@/src/theme/ThemeContext";
 import Header from "@/src/components/Header";
 import {StatusBar, Platform} from 'react-native';
 import * as NavigationBar from "expo-navigation-bar"
+import Toast from 'react-native-toast-message';
+
 
 export default function Index() {
     const { theme, mode } = useTheme();
@@ -24,6 +26,7 @@ export default function Index() {
             />
             <Header />
             <AppNavigator />
+            <Toast topOffset={50} />
         </SafeAreaView>
     );
 }
