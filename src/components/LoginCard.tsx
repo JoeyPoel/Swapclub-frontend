@@ -83,17 +83,17 @@ const Login = () => {
                         {errors.password && touched.password && (
                             <Text style={styles.errorText}>{errors.password}</Text>
                         )}
-                        {/*<TouchableOpacity onPress={() => navigation.navigate('catalog')}>*/}
-                        {/*    <Text style={styles.forgotPassword}>Forgot Password?</Text>*/}
-                        {/*</TouchableOpacity>*/}
+                        <TouchableOpacity >
+                            <Text style={styles.forgotPassword}>Forgot Password?</Text>
+                        </TouchableOpacity>
                         <TouchableOpacity style={styles.button} onPress={() => handleSubmit()}>
                             <Text style={styles.buttonText}>Login</Text>
                         </TouchableOpacity>
-                        {/*<TouchableOpacity onPress={() => navigation.navigate('SignUp')}>*/}
-                        {/*    <Text style={styles.signUp}>*/}
-                        {/*        Don't have an account? <Text style={styles.signUpLink}>Sign Up</Text>*/}
-                        {/*    </Text>*/}
-                        {/*</TouchableOpacity>*/}
+                        <TouchableOpacity >
+                            <Text style={styles.signUp}>
+                                Don't have an account? <Text style={styles.signUpLink}>Sign Up</Text>
+                            </Text>
+                        </TouchableOpacity>
                     </>
                 )}
             </Formik>
@@ -161,9 +161,11 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     signUp: {
         color: '#000',
+        marginBottom: 10,
     },
     signUpLink: {
         color: '#1E90FF',
+
     },
     errorText: {
         color: 'red',
