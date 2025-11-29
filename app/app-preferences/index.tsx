@@ -2,11 +2,10 @@ import { useNavigation } from '@react-navigation/native';
 import { ArrowLeft } from 'lucide-react-native';
 import React from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
-import { darkTheme } from '../theme/theme';
-import { useTheme } from '../theme/ThemeContext';
+import { useTheme} from "@/src/theme/ThemeContext";
 
 export default function AppPreferencesScreen() {
-    const { theme, toggleTheme } = useTheme();
+    const { theme, toggleTheme, mode } = useTheme();
     const styles = createStyles(theme);
     const navigation = useNavigation();
 
@@ -26,7 +25,7 @@ export default function AppPreferencesScreen() {
             {/* Dark Mode Toggle */}
             <View style={styles.preferenceItem}>
                 <Text style={styles.preferenceText}>Dark Mode</Text>
-                <Switch value={theme === darkTheme} onValueChange={toggleTheme} />
+                <Switch value={mode === "dark"} onValueChange={toggleTheme} />
             </View>
 
         </View>

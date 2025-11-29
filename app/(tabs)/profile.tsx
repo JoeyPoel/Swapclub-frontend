@@ -5,13 +5,13 @@ import ActivityHistory from "@/src/components/activity/ActivityHistory";
 import { useTheme } from '@/src/theme/ThemeContext';
 import SettingsItem from '@/src/components/SettingsItem';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 
 import { JSX } from "react/jsx-runtime";
 import Login from "@/src/components/LoginCard";
+import {router} from "expo-router";
+import {Routes} from "@/src/routes/routes";
 
 export default function ProfileScreen(): JSX.Element {
-    const navigation = useNavigation<any>();
     const { theme } = useTheme();
     const styles = createStyles(theme);
     return (
@@ -23,7 +23,7 @@ export default function ProfileScreen(): JSX.Element {
                 <SettingsItem
                     icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
                     title="App Preferences"
-                    onPress={() => navigation.navigate('AppPreferences')}
+                    onPress={() => router.push(Routes.APP_PREFERENCES)}
                 />
                 <ActivityHistory />
             </View>
