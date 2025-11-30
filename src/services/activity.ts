@@ -1,28 +1,21 @@
-import api from "@/src/services/api"; // jouw axios instance
+import api, {HTTPResponse} from "@/src/services/api";
 import { IActivityItem } from "@/src/types/activityItem";
+import {AxiosResponse} from "axios";
 
 /**
  * Fetches the activity history for the current user.
  * @return most recent activity items first.
+ * @author Rowen Zaal.
  */
-//TODO: Make a call to the API to retrieve the activity history from the backend.
-export async function getPointActivityByWalletId(pageNumber: number, PAGE_SIZE: number) {
-    try {
-        //TODO: Remove hardcoded walletNumber later.
-        const walletNumber: string = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
-        const response = await api.get(`/wallet/pointActivity`, {
-            params: { walletNumber: walletNumber }
-        });
+export async function getPointActivityByWalletId(pageNumber: number, PAGE_SIZE: number): Promise<IActivityItem[]> {
+    //TODO: Retrieve walletNumber by logged in user.
+    const walletNumber: string = "5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e";
+    const response: AxiosResponse = await api.get<HTTPResponse<IActivityItem>>(`/wallet/pointActivity`, {
+        params: { walletNumber: walletNumber }
+    });
 
-        return response.data.map((item: IActivityItem) => ({
-            id: item.id,
-            title: item.title,
-            points: item.points,
-            type: item.type,
-            timestamp: new Date(item.timestamp),
-        }));
-    } catch (error) {
-        console.error("Failed to fetch point activities:", error);
-        return [];
-    }
+    return response.data.map((item: IActivityItem) => ({
+        ...item,
+        timestamp: new Date(item.timestamp),
+    }));
 }
