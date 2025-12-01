@@ -11,7 +11,7 @@ export async function getAllProducts(): Promise<IProduct[]> {
 
 export async function getProductById(id: string): Promise<IProductDetail | null> {
     try {
-        const response: AxiosResponse<IProductDetail> = await api.get(`/catalog/${id}`);
+        const response: AxiosResponse<IProductDetail> = await api.get(`/products/${id}`);
         return response.data;
     } catch (error: any) {
         if (error.response && error.response.status === 404) {
