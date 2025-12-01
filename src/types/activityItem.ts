@@ -1,7 +1,9 @@
 export interface IActivityItem {
     id: string;
-    title: string;
+    walletNumber: string;
     points: number;
+    title: string;
+    type: string;
     timestamp: Date;
 }
 

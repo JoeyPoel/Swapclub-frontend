@@ -1,5 +1,5 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from "@/src/components/CatalogCard";
 import CategoryFilter from "@/src/components/CategoryFilter";
@@ -9,8 +9,15 @@ import { dummyCatalogData} from "@/src/data/dummyCatalogData";
 import { dummyCategories} from "@/src/data/dummyCategories";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
+import {initDevToken} from "@/src/services/api";
 
 export default function CatalogScreen() {
+    //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
+    // The token setter should be moved login functionality is created.
+    useEffect(() => {
+        initDevToken().then();
+    }, []);
+
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { width } = useWindowDimensions();
