@@ -1,14 +1,14 @@
-import { useTheme } from '@/src/theme/ThemeContext';
-import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
-import React from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import AttributeBox from "@/src/components/AttributeBox";
-import DescriptionBox from "@/src/components/Description"
+import DescriptionBox from "@/src/components/Description";
 import GradingInformation from "@/src/components/GradingInformation";
 import ItemInformation from "@/src/components/ItemInformation";
-import { dummyCatalogData} from "@/src/data/dummyCatalogData";
-import { dummyDetailData} from "@/src/data/dummyDetailData";
-import {useLocalSearchParams, useRouter} from "expo-router";
+import { getProductById } from "@/src/services/catalog";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { IProductDetail } from "@/src/types/productDetail";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function DetailScreen() {
     const { theme } = useTheme();
@@ -16,18 +16,66 @@ export default function DetailScreen() {
     const route = useRouter();
     const { id } = useLocalSearchParams<{ id: string }>();
 
-    const catalogItem = dummyCatalogData.find(i => i.id === id);
-    const detailItem = dummyDetailData.find(i => i.id === id);
+    const [product, setProduct] = useState<IProductDetail | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (id) {
+            loadProduct(id);
+        }
+    }, [id]);
+
+    const loadProduct = async (productId: string) => {
+        try {
+            setLoading(true);
+            const data = await getProductById(productId);
+            setProduct(data);
+        } catch (error) {
+            console.error("Failed to load product:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const handleBack = () => route.back();
 
-    if (!catalogItem || !detailItem) {
+    if (loading) {
         return (
-            <View style={styles.container}>
-                <Text style={{ color: theme.colors.text }}>Item not found</Text>
+            <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <ActivityIndicator size="large" color={theme.colors.primary} />
             </View>
         );
     }
+
+    if (!product) {
+        return (
+            <View style={styles.container}>
+                <Pressable onPress={handleBack} style={styles.backButton}>
+                    <View style={styles.rowCenter}>
+                        <ArrowLeft size={16} color={theme.colors.background} />
+                        <Text style={styles.backButtonText}>Back to catalog</Text>
+                    </View>
+                </Pressable>
+                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ color: theme.colors.text }}>Item not found</Text>
+                </View>
+            </View>
+        );
+    }
+
+    const gradingEntries = [
+        [
+            { label: 'Defect Level', value: product.defectLevel },
+            { label: 'Build Quality', value: product.buildQuality },
+        ],
+        [
+            { label: 'Fabric Tier', value: product.fabricTier },
+            { label: 'Brand Tier', value: product.brandTier },
+        ],
+        [
+            { label: 'Product State', value: product.productState },
+        ]
+    ];
 
     return (
         <View style={styles.container}>
@@ -41,42 +89,42 @@ export default function DetailScreen() {
                 </Pressable>
 
                 <Image
-                    source={catalogItem.thumbnail || require('../../assets/images/productExample.png')}
+                    source={product.pictures && product.pictures.length > 0 ? { uri: product.pictures[0] } : require('../../assets/images/productExample.png')}
                     style={styles.mainImage}
                 />
 
                 <View style={styles.titleRow}>
-                    <Text style={styles.title}>{catalogItem.name}</Text>
-                    <Text style={styles.condition}>{catalogItem.grade}</Text>
+                    <Text style={styles.title}>{product.name}</Text>
+                    <Text style={styles.condition}>{product.grade}</Text>
                 </View>
 
-                <Text style={styles.brand}>by {catalogItem.brand}</Text>
+                <Text style={styles.brand}>by {product.brand}</Text>
 
                 <View style={styles.pointsRow}>
                     <CoinsIcon size={20} color={theme.colors.primary} />
-                    <Text style={styles.pointsText}>{catalogItem.points} points</Text>
+                    <Text style={styles.pointsText}>{product.points} points</Text>
                 </View>
 
                 <AttributeBox
                     entries={[
-                        { icon: Ruler, label: 'Size', value: catalogItem.size },
-                        { icon: Palette, label: 'Gender', value: catalogItem.gender },
+                        { icon: Ruler, label: 'Size', value: product.size },
+                        { icon: Palette, label: 'Gender', value: product.gender },
                     ]}
                 />
 
-                <DescriptionBox description={`This ${catalogItem.name} by ${catalogItem.brand} is a ${catalogItem.grade} item.`} />
+                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${product.grade} item.`} />
 
                 <Text style={styles.itemInformationTitle}>Grading Information</Text>
-                <GradingInformation entries={detailItem.gradingInformation} />
+                <GradingInformation entries={gradingEntries} />
 
                 <Text style={styles.itemInformationTitle}>Item Information</Text>
                 <ItemInformation
                     entries={[
-                        { icon: Car, label: 'License Plate', value: detailItem.licensePlate },
-                        { icon: MapPin, label: 'Address', value: detailItem.address },
-                        { icon: User, label: 'Brought in by', value: detailItem.broughtBy },
-                        { icon: Clock, label: 'Graded On', value: detailItem.gradedOn },
-                        { icon: CheckCircle, label: 'Status', value: detailItem.status },
+                        { icon: Car, label: 'License Plate', value: product.licensePlate },
+                        { icon: MapPin, label: 'Address', value: product.address },
+                        { icon: User, label: 'Brought in by', value: product.broughtBy },
+                        { icon: Clock, label: 'Graded On', value: product.gradedOn },
+                        { icon: CheckCircle, label: 'Status', value: product.status },
                     ]}
                 />
 
@@ -84,7 +132,7 @@ export default function DetailScreen() {
                     <View style={styles.rowCenter}>
                         <CoinsIcon size={20} color={theme.colors.background} />
                         <Text style={styles.primaryButtonText}>
-                            Claim for {catalogItem.points} points
+                            Claim for {product.points} points
                         </Text>
                     </View>
                 </Pressable>
