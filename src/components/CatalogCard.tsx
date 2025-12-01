@@ -41,7 +41,7 @@ export default function CatalogCard({
   };
 
   return (
-    <TouchableOpacity activeOpacity={0.9}>
+    <TouchableOpacity activeOpacity={0.9} style={{ width: cardWidth }}>
       <View style={[styles.card, { backgroundColor: theme.colors.cardBackground, width: cardWidth }]}>
         <View style={styles.imageContainer}>
           <Image style={styles.thumbnail} source={thumbnail} />
