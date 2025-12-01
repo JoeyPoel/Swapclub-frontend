@@ -4,16 +4,30 @@ stages:
   - install
   - lint
   - test
+  - build
+  - deploy
 
+# This 'default' section applies configuration to ALL jobs.
+default:
+  # MANDATORY: Adds the 'hva' tag to jobs so they are picked up by the
+  # available HvA instance runners, as required by your project's settings.
+  tags:
+    - hva
+
+# Cache node modules for faster execution across stages
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - node_modules/
 
+# --- CI JOBS ---
+
 install_dependencies:
   stage: install
   script:
+    - echo "Installing dependencies..."
     - npm install
+  # Save node_modules so subsequent jobs can use them
   artifacts:
     paths:
       - node_modules/
@@ -21,6 +35,7 @@ install_dependencies:
 lint_code:
   stage: lint
   script:
+    - echo "Linting code..."
     - npm run lint
   dependencies:
     - install_dependencies
@@ -28,6 +43,36 @@ lint_code:
 test_code:
   stage: test
   script:
+    - echo "Running tests..."
     - npm run test
   dependencies:
     - install_dependencies
+
+# --- CD JOBS ---
+
+build_application:
+  stage: build
+  script:
+    - echo "Building application for production..."
+    # Execute the build command (e.g., creates 'dist' folder)
+    - npm run build
+  dependencies:
+    - install_dependencies
+  artifacts:
+    # Set the path to the folder containing your final built files
+    paths:
+      - dist/
+
+pages:
+  stage: deploy
+  # This job must be named 'pages' for GitLab Pages to work.
+  # It only runs when changes are merged to the default branch (e.g., 'main' or 'master')
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "Preparing files for GitLab Pages deployment..."
+    # GitLab Pages requires the built files to be in a directory named 'public'
+    - mv dist/ public
+  artifacts:
+    paths:
+      - public
