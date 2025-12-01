@@ -1,0 +1,33 @@
+image: node:18
+
+stages:
+  - install
+  - lint
+  - test
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+
+lint_code:
+  stage: lint
+  script:
+    - npm run lint
+  dependencies:
+    - install_dependencies
+
+test_code:
+  stage: test
+  script:
+    - npm run test
+  dependencies:
+    - install_dependencies
