@@ -1,3 +1,9 @@
+# This file is a GitLab CI/CD configuration file.
+# It defines the pipeline for building and deploying your application.
+# Learn more: https://docs.gitlab.com/ee/ci/
+# @author: Joey van der Poel
+# @version: 1.0
+
 image: node:18
 
 stages:
@@ -83,3 +89,15 @@ pages:
   artifacts:
     paths:
       - public
+
+deploy_expo:
+  stage: deploy
+  script:
+    - echo "Deploying to Expo Go..."
+    - npm install -g eas-cli
+    - eas update --auto --branch $CI_COMMIT_BRANCH
+  dependencies:
+    - install_dependencies
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "development"
