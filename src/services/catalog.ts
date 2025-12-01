@@ -3,8 +3,9 @@ import { IProduct } from "@/src/types/product";
 import { AxiosResponse } from "axios";
 import { IProductDetail } from "../types/productDetail";
 
+
 export async function getAllProducts(): Promise<IProduct[]> {
-    const response: AxiosResponse<IProduct[]> = await api.get(`/catalog`);
+    const response: AxiosResponse<IProduct[]> = await api.get<IProduct[]>(`/products`);
     return response.data;
 }
 
