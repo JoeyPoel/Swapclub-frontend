@@ -3,6 +3,7 @@
 # Learn more: https://docs.gitlab.com/ee/ci/
 # @author: Joey van der Poel
 # @version: 1.0
+# @date: 2025-12-01
 
 image: node:18
 
