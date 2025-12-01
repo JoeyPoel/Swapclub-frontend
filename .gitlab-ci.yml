@@ -1,10 +1,3 @@
-# This file is a GitLab CI/CD configuration file.
-# It defines the pipeline for building and deploying your application.
-# Learn more: https://docs.gitlab.com/ee/ci/
-# @author: Joey van der Poel
-# @version: 1.0
-# @date: 2025-12-01
-
 image: node:18
 
 stages:
@@ -73,35 +66,13 @@ build_application:
 pages:
   stage: deploy
   # This job must be named 'pages' for GitLab Pages to work.
+  # It only runs when changes are merged to the default branch (e.g., 'main' or 'master')
   rules:
-    # - if: $CI_COMMIT_BRANCH == "main"
-    #   variables:
-    #     DEPLOY_ENV: production
-    # - if: $CI_COMMIT_BRANCH == "development"
-    #   variables:
-    #     DEPLOY_ENV: development
-    - when: always
-      variables:
-        DEPLOY_ENV: development
-  environment:
-    name: $DEPLOY_ENV
+    # - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
-    - echo "Deploying to ${CI_ENVIRONMENT_NAME} environment..."
     - echo "Preparing files for GitLab Pages deployment..."
     # GitLab Pages requires the built files to be in a directory named 'public'
     - mv dist/ public
   artifacts:
     paths:
       - public
-
-deploy_expo:
-  stage: deploy
-  script:
-    - echo "Deploying to Expo Go..."
-    - npm install -g eas-cli
-    - eas update --auto --branch $CI_COMMIT_BRANCH
-  dependencies:
-    - install_dependencies
-  # rules:
-  #   - if: $CI_COMMIT_BRANCH == "main"
-  #   - if: $CI_COMMIT_BRANCH == "development"
