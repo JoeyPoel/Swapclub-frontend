@@ -68,7 +68,7 @@ pages:
   # This job must be named 'pages' for GitLab Pages to work.
   # It only runs when changes are merged to the default branch (e.g., 'main' or 'master')
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    # - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - echo "Preparing files for GitLab Pages deployment..."
     # GitLab Pages requires the built files to be in a directory named 'public'
