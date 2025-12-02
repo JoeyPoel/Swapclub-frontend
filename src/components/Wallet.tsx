@@ -3,26 +3,15 @@ import {StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
-import { getWalletPointsById } from "@/src/services/api";
-
+import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
 
-    const [points, setPoints] = React.useState<number | null>(null);
+    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
 
-    React.useEffect(() => {
-        const loadPoints = async () => {
-            try {
-                const value = await getWalletPointsById("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
-                setPoints(value);
-            } catch (error) {
-                console.error("Error loading wallet points:", error);
-            }
-        };
-        loadPoints();
-    }, []);
+
     return (
     <Card style={styles.card}>
         <View style={styles.row}>
