@@ -48,15 +48,12 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "6c02849e-b885-48a5-ae52-4b46697eb8de"
+        "projectId": "0f790c7b-f534-40cd-9773-a6e9d1e0d94a"
       }
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
-    "updates": {
-      "url": "https://u.expo.dev/6c02849e-b885-48a5-ae52-4b46697eb8de"
-    },
-    "owner": "joey_poel"
+    "owner": "batuhan1453"
   }
 }
