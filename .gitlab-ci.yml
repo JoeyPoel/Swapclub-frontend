@@ -66,6 +66,7 @@ build_application:
 
 build_android:
   stage: build_mobile
+  timeout: 50m
   script:
     - echo "Building Android app..."
     - npx eas-cli build --platform android --non-interactive --profile preview
