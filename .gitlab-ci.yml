@@ -5,6 +5,7 @@ stages:
   - lint
   - test
   - build
+  - build_mobile
   - deploy
 
 # This 'default' section applies configuration to ALL jobs.
@@ -62,6 +63,15 @@ build_application:
     # Set the path to the folder containing your final built files
     paths:
       - dist/
+
+build_android:
+  stage: build_mobile
+  script:
+    - echo "Building Android app..."
+    # Requires EXPO_TOKEN to be set in CI/CD Variables
+    - npx eas-cli build --platform android --non-interactive --profile preview
+  dependencies:
+    - install_dependencies
 
 pages:
   stage: deploy
