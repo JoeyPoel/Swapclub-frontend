@@ -83,7 +83,7 @@ pages:
   stage: deploy
   # This job must be named 'pages' for GitLab Pages to work.
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "main"
       variables:
         DEPLOY_ENV: prod
     - if: $CI_COMMIT_BRANCH == "dev"
