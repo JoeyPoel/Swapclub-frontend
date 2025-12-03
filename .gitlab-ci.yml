@@ -14,6 +14,7 @@ default:
   # available HvA instance runners, as required by your project's settings.
   tags:
     - hva
+  timeout: 10h
 
 # Cache node modules for faster execution across stages
 cache:
