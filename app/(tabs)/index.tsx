@@ -1,15 +1,16 @@
-import { useTheme } from '@/src/theme/ThemeContext';
-import React, {useEffect, useState} from 'react';
-import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import CatalogCard from "@/src/components/CatalogCard";
 import CategoryFilter from "@/src/components/CategoryFilter";
 import SearchBar from "@/src/components/Searchbar";
 import { SpecificationFilter } from "@/src/components/SpecificationFilter";
-import { dummyCatalogData} from "@/src/data/dummyCatalogData";
-import { dummyCategories} from "@/src/data/dummyCategories";
-import {router} from "expo-router";
-import {Routes} from "@/src/routes/routes";
-import {initDevToken} from "@/src/services/api";
+import { dummyCategories } from "@/src/data/dummyCategories";
+import { Routes } from "@/src/routes/routes";
+import { initDevToken } from "@/src/services/api";
+import { getAllProducts } from "@/src/services/catalog";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { IProduct } from "@/src/types/product";
+import { router } from "expo-router";
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
     //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
@@ -25,17 +26,37 @@ export default function CatalogScreen() {
     const numColumns = 2;
     const cardWidth = (width - 40 - spacing * (numColumns - 1)) / numColumns;
 
+    const [products, setProducts] = useState<IProduct[]>([]);
+    const [loading, setLoading] = useState(true);
     const [selectedCategory, setSelectedCategory] = useState('all');
-    const [searchResults, setSearchResults] = useState(dummyCatalogData);
+    const [searchResults, setSearchResults] = useState<IProduct[]>([]);
     const [specFilters, setSpecFilters] = useState<Record<string, any>>({});
+
+    useEffect(() => {
+        loadProducts();
+    }, []);
+
+    const loadProducts = async () => {
+        try {
+            setLoading(true);
+            const data = await getAllProducts();
+            setProducts(data);
+            setSearchResults(data); // Initialize search results
+        } catch (error) {
+            console.error("Failed to load products:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const byCategory =
         selectedCategory === 'all'
-            ? dummyCatalogData
-            : dummyCatalogData.filter((i) => i.categoryId === selectedCategory);
+            ? products
+            : products.filter((i) => i.category === selectedCategory);
 
+    // Ensure search results are within the selected category
     const bySearch = searchResults.filter((i) =>
-        byCategory.some((c) => c.id === i.id)
+        byCategory.some((c) => c.licensePlate === i.licensePlate)
     );
 
     const bySpecs = bySearch.filter((item) => {
@@ -48,6 +69,14 @@ export default function CatalogScreen() {
     });
 
     const displayed = bySpecs;
+
+    if (loading) {
+        return (
+            <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <ActivityIndicator size="large" color={theme.colors.primary} />
+            </View>
+        );
+    }
 
     return (
         <View style={styles.container}>
@@ -62,7 +91,7 @@ export default function CatalogScreen() {
 
             <FlatList
                 data={displayed}
-                keyExtractor={(item) => item.id}
+                keyExtractor={(item) => item.licensePlate}
                 numColumns={numColumns}
                 contentContainerStyle={{ paddingBottom: 30 }}
                 ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
@@ -96,7 +125,7 @@ export default function CatalogScreen() {
                                     ],
                                 },
                                 {
-                                    key: 'grade',
+                                    key: 'condition', // Changed from 'grade' to 'condition' to match IProduct
                                     title: 'Condition',
                                     options: [
                                         { label: 'Like New', value: 'Like new' },
@@ -126,9 +155,9 @@ export default function CatalogScreen() {
                             size={item.size}
                             gender={item.gender}
                             points={item.points}
-                            grade={item.grade}
-                            thumbnail={item.thumbnail}
-                            onActionPress={() => router.push(Routes.DETAIL(item.id))}
+                            grade={item.condition} // Mapped condition to grade prop
+                            thumbnail={item.pictures && item.pictures.length > 0 ? { uri: item.pictures[0] } : require('../../assets/images/productExample.png')}
+                            onActionPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                         />
                     </View>
                 )}
