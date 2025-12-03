@@ -49,7 +49,6 @@ test_code:
     - install_dependencies
 
 # --- CD JOBS ---
-
 build_application:
   stage: build
   script:
