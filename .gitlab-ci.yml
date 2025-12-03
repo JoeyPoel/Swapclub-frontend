@@ -67,10 +67,10 @@ build_android:
   stage: build_mobile
   timeout: 12h
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_REF_NAME == "main"
       variables:
         DEPLOY_ENV: prod
-    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_REF_NAME == "dev"
       variables:
         DEPLOY_ENV: dev
   script:
@@ -83,10 +83,10 @@ pages:
   stage: deploy
   # This job must be named 'pages' for GitLab Pages to work.
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_REF_NAME == "main"
       variables:
         DEPLOY_ENV: prod
-    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_REF_NAME == "dev"
       variables:
         DEPLOY_ENV: dev
   environment:
