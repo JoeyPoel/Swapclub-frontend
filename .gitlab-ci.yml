@@ -73,14 +73,24 @@ build_android:
     - npx eas-cli build --platform android --non-interactive --profile preview
   dependencies:
     - install_dependencies
-
+    
 pages:
   stage: deploy
   # This job must be named 'pages' for GitLab Pages to work.
-  # It only runs when changes are merged to the default branch (e.g., 'main' or 'master')
   rules:
-    # - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        DEPLOY_ENV: production
+    - if: $CI_COMMIT_BRANCH == "development"
+      variables:
+        DEPLOY_ENV: development
+    - when: always
+      variables:
+        DEPLOY_ENV: development
+  environment:
+    name: $DEPLOY_ENV
   script:
+    - echo "Deploying to ${CI_ENVIRONMENT_NAME} environment..."
     - echo "Preparing files for GitLab Pages deployment..."
     # GitLab Pages requires the built files to be in a directory named 'public'
     - mv dist/ public
