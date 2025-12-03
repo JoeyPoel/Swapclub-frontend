@@ -1,0 +1,102 @@
+image: node:22
+
+stages:
+  - install
+  - lint
+  - test
+  - build
+  - build_mobile
+  - deploy
+
+# This 'default' section applies configuration to ALL jobs.
+default:
+  # MANDATORY: Adds the 'hva' tag to jobs so they are picked up by the
+  # available HvA instance runners, as required by your project's settings.
+  tags:
+    - custom
+
+# Cache node modules for faster execution across stages
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+# --- CI JOBS ---
+install_dependencies:
+  stage: install
+  script:
+    - echo "Installing dependencies..."
+    - npm install
+  # Save node_modules so subsequent jobs can use them
+  artifacts:
+    paths:
+      - node_modules/
+
+lint_code:
+  stage: lint
+  script:
+    - echo "Linting code..."
+    - npm run lint
+  dependencies:
+    - install_dependencies
+
+test_code:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - npm run test
+  dependencies:
+    - install_dependencies
+
+# --- CD JOBS ---
+
+build_application:
+  stage: build
+  script:
+    - echo "Building application for production..."
+    # Execute the build command (e.g., creates 'dist' folder)
+    - npm run build
+  dependencies:
+    - install_dependencies
+  artifacts:
+    # Set the path to the folder containing your final built files
+    paths:
+      - dist/
+
+build_android:
+  stage: build_mobile
+  timeout: 12h
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        DEPLOY_ENV: prod
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        DEPLOY_ENV: dev
+  script:
+    - echo "Building Android app..."
+    - npx eas-cli build --platform android --non-interactive --profile preview
+  dependencies:
+    - install_dependencies
+
+pages:
+  stage: deploy
+  # This job must be named 'pages' for GitLab Pages to work.
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        DEPLOY_ENV: prod
+    - if: $CI_COMMIT_BRANCH == "dev"
+      variables:
+        DEPLOY_ENV: dev
+  environment:
+    name: $DEPLOY_ENV
+  script:
+    - echo "Deploying to ${CI_ENVIRONMENT_NAME} environment..."
+    - echo "Preparing files for GitLab Pages deployment..."
+    - mv dist/ public
+  artifacts:
+    paths:
+      - public
+  dependencies:
+    - build_application
