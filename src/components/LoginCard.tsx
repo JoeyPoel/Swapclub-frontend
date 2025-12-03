@@ -144,7 +144,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     forgotPassword: {
         alignSelf: 'flex-end',
         marginBottom: 20,
-        color: '#000',
+        color: theme.colors.text,
     },
     button: {
         width: '100%',
@@ -160,7 +160,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontSize: 18,
     },
     signUp: {
-        color: '#000',
+        color: theme.colors.text,
         marginBottom: 10,
     },
     signUpLink: {
