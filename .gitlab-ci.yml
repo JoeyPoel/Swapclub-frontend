@@ -5,7 +5,7 @@ stages:
   - lint
   - test
   - build
-  - deploy
+  - deploy_web
   - build_mobile
 
 # This 'default' section applies configuration to ALL jobs.
@@ -64,7 +64,7 @@ build_application:
       - dist/
 
 pages:
-  stage: deploy
+  stage: deploy_web
   # This job must be named 'pages' for GitLab Pages to work.
   rules:
     - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_REF_NAME == "main"
