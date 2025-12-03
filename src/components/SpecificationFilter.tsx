@@ -20,7 +20,7 @@ interface SpecificationFilterProps {
 }
 
 export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filters, onChange }) => {
-  const { theme } = useTheme();
+  const { theme, mode } = useTheme();
   const styles = createStyles(theme);
 
   const [selected, setSelected] = useState<Record<string, any>>(
@@ -59,7 +59,7 @@ export const SpecificationFilter: React.FC<SpecificationFilterProps> = ({ filter
             labelStyle={{ color: theme.colors.dropdownText }}
             zIndex={9999 - index}
             zIndexInverse={index}
-            theme={theme.colors.background === '#18181B' ? 'DARK' : 'LIGHT'}
+            theme={mode === 'dark' ? 'DARK' : 'LIGHT'}
           />
         </View>
       ))}

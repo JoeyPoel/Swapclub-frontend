@@ -9,8 +9,7 @@ export interface HTTPResponse<T> {
     data: T[]
 }
 
-//TODO: Deploy backend to get a reachable API Base URL.
-const API_BASE_URL: string = `${process.env.EXPO_PUBLIC_API_URL}/api`;
+const API_BASE_URL: string = `https://swapclubbackend-latest.onrender.com/api`;
 
 const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,

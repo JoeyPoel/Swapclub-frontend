@@ -6,7 +6,7 @@ exports[`AttributeBox Component matches snapshot 1`] = `
     [
       {
         "backgroundColor": "transparent",
-        "borderColor": "#E6E6E6",
+        "borderColor": "#E5E7EB",
         "borderRadius": 8,
         "borderWidth": 1,
         "marginBottom": 20,
@@ -44,6 +44,7 @@ exports[`AttributeBox Component matches snapshot 1`] = `
         <Text
           style={
             {
+              "color": "#1F2937",
               "fontWeight": "bold",
               "marginBottom": 2,
             }
@@ -54,7 +55,7 @@ exports[`AttributeBox Component matches snapshot 1`] = `
         <Text
           style={
             {
-              "color": "#333",
+              "color": "#1F2937",
             }
           }
         >
@@ -82,6 +83,7 @@ exports[`Description Component matches snapshot 1`] = `
   <Text
     style={
       {
+        "color": "#1F2937",
         "fontSize": 16,
         "fontWeight": "bold",
         "marginBottom": 6,
@@ -93,7 +95,7 @@ exports[`Description Component matches snapshot 1`] = `
   <Text
     style={
       {
-        "color": "#333",
+        "color": "#1F2937",
         "fontSize": 14,
         "lineHeight": 20,
       }
@@ -109,7 +111,7 @@ exports[`GradingInformation Component matches snapshot 1`] = `
   style={
     [
       {
-        "borderColor": "#ccc",
+        "borderColor": "#E5E7EB",
         "borderRadius": 8,
         "borderWidth": 1,
         "marginBottom": 20,
@@ -138,6 +140,7 @@ exports[`GradingInformation Component matches snapshot 1`] = `
       <Text
         style={
           {
+            "color": "#1F2937",
             "fontWeight": "bold",
             "marginBottom": 4,
           }
@@ -148,7 +151,7 @@ exports[`GradingInformation Component matches snapshot 1`] = `
       <Text
         style={
           {
-            "color": "#333",
+            "color": "#1F2937",
           }
         }
       >
@@ -164,7 +167,7 @@ exports[`ItemInformation Component matches snapshot 1`] = `
   style={
     [
       {
-        "borderColor": "#ccc",
+        "borderColor": "#E5E7EB",
         "borderRadius": 8,
         "borderWidth": 1,
         "marginBottom": 20,
@@ -193,6 +196,7 @@ exports[`ItemInformation Component matches snapshot 1`] = `
       <Text
         style={
           {
+            "color": "#1F2937",
             "fontSize": 15,
             "fontWeight": "bold",
           }
@@ -204,7 +208,7 @@ exports[`ItemInformation Component matches snapshot 1`] = `
     <Text
       style={
         {
-          "color": "#333",
+          "color": "#1F2937",
           "fontSize": 14,
           "marginLeft": 26,
         }
