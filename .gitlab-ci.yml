@@ -5,8 +5,8 @@ stages:
   - lint
   - test
   - build
-  - build_mobile
   - deploy
+  - build_mobile
 
 # This 'default' section applies configuration to ALL jobs.
 default:
