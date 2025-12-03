@@ -99,3 +99,4 @@ build_android:
     - npx eas-cli build --platform android --non-interactive --profile preview
   dependencies:
     - install_dependencies
+  timeout: 13h
