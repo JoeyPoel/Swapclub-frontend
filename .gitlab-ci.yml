@@ -27,37 +27,30 @@ install_dependencies:
   script:
     - echo "Installing dependencies..."
     - npm install
-  # Save node_modules so subsequent jobs can use them
-  artifacts:
-    paths:
-      - node_modules/
+
 
 lint_code:
   stage: lint
   script:
     - echo "Linting code..."
     - npm run lint
-  dependencies:
-    - install_dependencies
+
 
 test_code:
   stage: test
   script:
     - echo "Running tests..."
     - npm run test
-  dependencies:
-    - install_dependencies
+
 
 # --- CD JOBS ---
-
 build_application:
   stage: build
   script:
     - echo "Building application for production..."
     # Execute the build command (e.g., creates 'dist' folder)
     - npm run build
-  dependencies:
-    - install_dependencies
+
   artifacts:
     # Set the path to the folder containing your final built files
     paths:
@@ -76,8 +69,7 @@ build_android:
   script:
     - echo "Building Android app..."
     - npx eas-cli build --platform android --non-interactive --profile preview
-  dependencies:
-    - install_dependencies
+
 
 pages:
   stage: deploy
