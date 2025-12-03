@@ -1,25 +1,15 @@
 import CatalogCard from "@/src/components/CatalogCard";
-import CategoryFilter from "@/src/components/CategoryFilter";
+import { CatalogHeader } from "@/src/components/CatalogHeader";
 import SearchBar from "@/src/components/Searchbar";
-import { SpecificationFilter } from "@/src/components/SpecificationFilter";
 import { dummyCategories } from "@/src/data/dummyCategories";
+import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
-import { initDevToken } from "@/src/services/api";
-import { getAllProducts } from "@/src/services/catalog";
 import { useTheme } from '@/src/theme/ThemeContext';
-import { Category, Condition, Gender, Size } from "@/src/types/enums";
-import { IProduct } from "@/src/types/product";
 import { router } from "expo-router";
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
-    //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
-    // The token setter should be moved login functionality is created.
-    useEffect(() => {
-        initDevToken().then();
-    }, []);
-
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { width } = useWindowDimensions();
@@ -27,58 +17,15 @@ export default function CatalogScreen() {
     const numColumns = 2;
     const cardWidth = (width - 40 - spacing * (numColumns - 1)) / numColumns;
 
-    const [products, setProducts] = useState<IProduct[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
-    const [searchResults, setSearchResults] = useState<IProduct[]>([]);
-    const [specFilters, setSpecFilters] = useState<{
-        gender?: Gender | 'All';
-        size?: Size | 'All';
-        condition?: Condition | 'All';
-    }>({});
-
-    useEffect(() => {
-        loadProducts();
-    }, []);
-    const loadProducts = async () => {
-        try {
-            setLoading(true);
-            const categoryParam = selectedCategory === 'all' ? undefined : selectedCategory;
-            const data = await getAllProducts(
-                categoryParam,
-                specFilters.size === 'All' ? undefined : specFilters.size,
-                specFilters.condition === 'All' ? undefined : specFilters.condition,
-                specFilters.gender === 'All' ? undefined : specFilters.gender
-            );
-            setProducts(data);
-            setSearchResults(data); // Initialize search results
-        } catch (error) {
-            console.error("Failed to load products:", error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const byCategory =
-        selectedCategory === 'all'
-            ? products
-            : products.filter((i) => i.category === selectedCategory);
-
-    // Ensure search results are within the selected category
-    const bySearch = searchResults.filter((i) =>
-        byCategory.some((c) => c.licensePlate === i.licensePlate)
-    );
-
-    const bySpecs = bySearch.filter((item) => {
-        return Object.entries(specFilters).every(([key, value]) => {
-            if (value === 'All' || !value) return true;
-            const itemValue = (item as any)[key];
-            if (Array.isArray(itemValue)) return itemValue.includes(value);
-            return itemValue === value;
-        });
-    });
-
-    const displayed = bySpecs;
+    const {
+        loading,
+        displayedProducts,
+        selectedCategory,
+        setSelectedCategory,
+        setSearchResults,
+        setSpecFilters,
+        byCategory,
+    } = useCatalog();
 
     if (loading) {
         return (
@@ -100,53 +47,19 @@ export default function CatalogScreen() {
             </View>
 
             <FlatList
-                data={displayed}
+                data={displayedProducts}
                 keyExtractor={(item) => item.licensePlate}
                 numColumns={numColumns}
                 contentContainerStyle={{ paddingBottom: 30 }}
                 ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
 
                 ListHeaderComponent={
-                    <View style={styles.headerWrapper}>
-                        <CategoryFilter
-                            categories={dummyCategories}
-                            selectedCategory={selectedCategory}
-                            onSelectCategory={setSelectedCategory}
-                        />
-
-                        <SpecificationFilter
-                            filters={[
-                                {
-                                    key: 'gender',
-                                    title: 'Gender',
-                                    options: [
-                                        { label: 'Male', value: Gender.MALE },
-                                        { label: 'Female', value: Gender.FEMALE },
-                                        { label: 'Unisex', value: Gender.UNISEX },
-                                    ],
-                                },
-                                {
-                                    key: 'size',
-                                    title: 'Size',
-                                    options: [
-                                        { label: 'S', value: Size.S },
-                                        { label: 'M', value: Size.M },
-                                        { label: 'L', value: Size.L },
-                                    ],
-                                },
-                                {
-                                    key: 'condition',
-                                    title: 'Condition',
-                                    options: [
-                                        { label: 'Like New', value: Condition.LIKE_NEW },
-                                        { label: 'New', value: Condition.NEW },
-                                        { label: 'Used', value: Condition.USED },
-                                    ],
-                                },
-                            ]}
-                            onChange={(filters) => setSpecFilters(filters as any)}
-                        />
-                    </View>
+                    <CatalogHeader
+                        categories={dummyCategories}
+                        selectedCategory={selectedCategory}
+                        onSelectCategory={setSelectedCategory}
+                        onSpecFiltersChange={(filters) => setSpecFilters(filters as any)}
+                    />
                 }
 
                 renderItem={({ item, index }) => (
@@ -182,15 +95,6 @@ const createStyles = (theme: any) => StyleSheet.create({
         paddingHorizontal: 20,
         backgroundColor: theme.colors.background
     },
-
-    headerWrapper: {
-        backgroundColor: theme.colors.background,
-        paddingTop: 80,
-        paddingBottom: 10,
-        zIndex: 100, // Higher than cards
-        elevation: 10, // For Android
-    },
-
     searchOverlay: {
         position: 'absolute',
         top: 20,
