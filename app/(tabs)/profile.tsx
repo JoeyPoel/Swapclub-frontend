@@ -7,7 +7,6 @@ import SettingsItem from '@/src/components/SettingsItem';
 import { Ionicons } from '@expo/vector-icons';
 
 import { JSX } from "react/jsx-runtime";
-import Login from "@/src/components/LoginCard";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 
@@ -19,7 +18,6 @@ export default function ProfileScreen(): JSX.Element {
             <ScrollView nestedScrollEnabled={true}>
             <View style={styles.content}>
                 <Wallet />
-                <Login />
                 <SettingsItem
                     icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
                     title="App Preferences"
