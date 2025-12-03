@@ -14,7 +14,6 @@ default:
   # available HvA instance runners, as required by your project's settings.
   tags:
     - custom
-  timeout: 10h
 
 # Cache node modules for faster execution across stages
 cache:
@@ -23,7 +22,6 @@ cache:
     - node_modules/
 
 # --- CI JOBS ---
-
 install_dependencies:
   stage: install
   script:
@@ -85,7 +83,7 @@ pages:
   stage: deploy
   # This job must be named 'pages' for GitLab Pages to work.
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       variables:
         DEPLOY_ENV: prod
     - if: $CI_COMMIT_BRANCH == "dev"
@@ -100,3 +98,5 @@ pages:
   artifacts:
     paths:
       - public
+  dependencies:
+    - build_application
