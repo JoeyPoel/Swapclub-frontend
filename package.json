@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "test": "jest",
-    "build": "expo export -p web"
+    "build": "expo export -p web",
+    "eas-build-pre-install": "rm -f package-lock.json"
   },
   "jest": {
     "preset": "jest-expo"
