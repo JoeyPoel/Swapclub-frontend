@@ -13,7 +13,7 @@ default:
   # MANDATORY: Adds the 'hva' tag to jobs so they are picked up by the
   # available HvA instance runners, as required by your project's settings.
   tags:
-    - custom
+    - runner_B
 
 # Cache node modules for faster execution across stages
 cache:
