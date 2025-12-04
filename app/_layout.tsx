@@ -5,6 +5,7 @@ import {Platform, StatusBar} from "react-native";
 import * as NavigationBar from 'expo-navigation-bar';
 import {SafeAreaView} from "react-native-safe-area-context";
 import Header from "@/src/components/Header";
+import Toast from "react-native-toast-message";
 
 export default function RootLayout() {
     return (
@@ -31,6 +32,7 @@ function RootLayoutInner() {
             <StatusBar barStyle={mode === 'light' ? 'dark-content' : 'light-content'} />
             <Header />
             <Slot />
+            <Toast topOffset={50} />
         </SafeAreaView>
     );
 }
