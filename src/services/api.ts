@@ -10,7 +10,6 @@ export interface HTTPResponse<T> {
 }
 
 const API_BASE_URL: string = `https://swapclubbackend-latest.onrender.com/api`;
-const LOCAL_API_BASE_URL: string = `${process.env.EXPO_PUBLIC_API_URL}/api`;
 
 const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
@@ -87,14 +86,6 @@ export async function setTokenManually(token: string): Promise<void> {
 export async function initDevToken(): Promise<void> {
     const token: string | undefined = process.env.EXPO_PUBLIC_DEV_TOKEN
     if (token) await setTokenManually(token);
-}
-
-
-export const getWalletPointsById = async (id: string) => {
-    const response = await axios.get(`${LOCAL_API_BASE_URL}/wallet/${id}/points`);
-    console.log("Loaded API URL:", process.env.EXPO_PUBLIC_API_URL);
-
-    return response.data.points;
 }
 
 export default api;

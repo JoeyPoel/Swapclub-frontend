@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getWalletPointsById } from "@/src/services/api";
+import { getWalletPointsById } from "@/src/services/wallet";
 
 export function useWalletPoints(walletId: string) {
     const [points, setPoints] = useState<number | null>(null);
