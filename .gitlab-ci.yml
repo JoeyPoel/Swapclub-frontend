@@ -96,7 +96,6 @@ build_android:
         DEPLOY_ENV: dev
   script:
     - echo "Building Android app..."
-    - npx eas-cli build --platform android --non-interactive --profile preview
+    - npx eas-cli build --platform android --non-interactive --profile preview --no-wait
   dependencies:
     - install_dependencies
-  timeout: 13h
