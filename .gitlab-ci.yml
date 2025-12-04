@@ -99,3 +99,4 @@ build_android:
     - npx eas-cli build --platform android --non-interactive --profile preview --no-wait
   dependencies:
     - install_dependencies
+
