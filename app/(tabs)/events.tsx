@@ -1,64 +1,87 @@
-import { useTheme } from '@/src/theme/ThemeContext';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     FlatList,
     StyleSheet,
     View,
     Text,
     ImageBackground,
+    ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@/src/theme/ThemeContext';
+import { getAllEvents } from '@/src/services/events';
+import { IEvent } from '@/src/types/event';
 
-// Temporary Event type for the front-end
-type Event = {
+type EventCardData = {
     id: string;
     title: string;
-    startTime: string;
-    endTime: string;
+    startTimeLabel: string;
+    endTimeLabel: string;
     location: string;
-    capacityLabel: string;
     day: string;
     monthShort: string;
     imageUrl: string;
-    signedUp?: boolean;
 };
 
-// Temporary mock data
-const mockEvents: Event[] = [
-    {
-        id: '1',
-        title: 'First Saturdays - Gallery Tour',
-        startTime: '16:00',
-        endTime: '17:30',
-        location: 'Gallery District',
-        capacityLabel: '45/80',
-        day: '01',
-        monthShort: 'NOV',
-        imageUrl:
-            'https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg',
-    },
-    {
-        id: '2',
-        title: 'Downton Clothing Swap',
-        startTime: '14:00',
-        endTime: '18:00',
-        location: 'Community Center, Downtown',
-        capacityLabel: '32/60',
-        day: '06',
-        monthShort: 'NOV',
-        imageUrl:
-            'https://images.pexels.com/photos/1407354/pexels-photo-1407354.jpeg',
-        signedUp: true,
-    },
-];
+function mapEventToCardData(event: IEvent): EventCardData {
+    const start = new Date(event.startTime);
+    const end = new Date(event.endTime);
+
+    const day = start.getDate().toString().padStart(2, '0');
+    const monthShort = start
+        .toLocaleString('en-US', { month: 'short' })
+        .toUpperCase();
+
+    const startTimeLabel = start.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+
+    const endTimeLabel = end.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+
+    return {
+        id: event.id,
+        title: event.title,
+        startTimeLabel,
+        endTimeLabel,
+        location: event.location,
+        day,
+        monthShort,
+        imageUrl: event.imageUrl,
+    };
+}
 
 const EventsScreen: React.FC = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const hasEvents = mockEvents.length > 0;
 
-    const renderEventItem = ({ item }: { item: Event }) => {
+    const [events, setEvents] = useState<EventCardData[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+
+    useEffect(() => {
+        const loadEvents = async () => {
+            try {
+                setLoading(true);
+                const data = await getAllEvents();
+                const mapped = data.map(mapEventToCardData);
+                setEvents(mapped);
+            } catch (error) {
+                console.error('Failed to load events:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadEvents();
+    }, []);
+
+    const hasEvents = events.length > 0;
+
+    const renderEventItem = ({ item }: { item: EventCardData }) => {
         return (
             <View style={styles.card}>
                 <ImageBackground
@@ -70,13 +93,6 @@ const EventsScreen: React.FC = () => {
                         <Text style={styles.dateDay}>{item.day}</Text>
                         <Text style={styles.dateMonth}>{item.monthShort}</Text>
                     </View>
-
-                    {/* Signed up badge */}
-                    {item.signedUp && (
-                        <View style={styles.signedUpBadge}>
-                            <Text style={styles.signedUpText}>Signed up</Text>
-                        </View>
-                    )}
                 </ImageBackground>
 
                 <View style={styles.cardContent}>
@@ -92,7 +108,7 @@ const EventsScreen: React.FC = () => {
                             style={styles.metaIcon}
                         />
                         <Text style={styles.metaText}>
-                            {item.startTime} - {item.endTime}
+                            {item.startTimeLabel} - {item.endTimeLabel}
                         </Text>
                     </View>
 
@@ -106,16 +122,23 @@ const EventsScreen: React.FC = () => {
                         />
                         <Text style={styles.metaText}>{item.location}</Text>
                     </View>
-
-                    {/* Capacity */}
-                    <View style={styles.footerRow}>
-                        <View style={{ flex: 1 }} />
-                        <Text style={styles.capacityText}>{item.capacityLabel}</Text>
-                    </View>
                 </View>
             </View>
         );
     };
+
+    if (loading) {
+        return (
+            <SafeAreaView
+                style={styles.safeArea}
+                edges={['left', 'right']}
+            >
+                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                    <ActivityIndicator size="large" color={theme.colors.primary} />
+                </View>
+            </SafeAreaView>
+        );
+    }
 
     return (
         <SafeAreaView
@@ -123,7 +146,7 @@ const EventsScreen: React.FC = () => {
             edges={['left', 'right']}
         >
             <FlatList
-                data={mockEvents}
+                data={events}
                 keyExtractor={(item) => item.id}
                 renderItem={renderEventItem}
                 showsVerticalScrollIndicator={false}
@@ -218,21 +241,6 @@ const createStyles = (theme: any) =>
             color: theme.colors.dateMonth,
         },
 
-        signedUpBadge: {
-            position: 'absolute',
-            left: 16,
-            bottom: 12,
-            backgroundColor: theme.colors.signedUpBadge,
-            borderRadius: 999,
-            paddingVertical: 4,
-            paddingHorizontal: 10,
-        },
-        signedUpText: {
-            fontSize: 12,
-            fontWeight: '600',
-            color: theme.colors.pointsText,
-        },
-
         cardContent: {
             paddingHorizontal: 16,
             paddingVertical: 16,
@@ -254,16 +262,6 @@ const createStyles = (theme: any) =>
             top: 1.2,
         },
         metaText: {
-            fontSize: 14,
-            color: theme.colors.secondary,
-        },
-
-        footerRow: {
-            marginTop: 10,
-            flexDirection: 'row',
-            alignItems: 'center',
-        },
-        capacityText: {
             fontSize: 14,
             color: theme.colors.secondary,
         },
