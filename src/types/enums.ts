@@ -11,63 +11,65 @@ export enum Condition {
 }
 
 export enum Status {
-    IN_STOCK = 'IN_STOCK',
-    SOLD = 'SOLD',
+    IN_STOCK,
+    SOLD,
 }
 
 export enum DefectLevel {
-    NONE = 'NONE',
-    MINOR = 'MINOR',
-    MAJOR = 'MAJOR',
+    NONE,
+    MINOR,
+    MAJOR,
 }
 
 export enum BuildQuality {
-    EXCELLENT = 'EXCELLENT',
-    GOOD = 'GOOD',
-    FAIR = 'FAIR',
+    EXCELLENT,
+    GOOD,
+    FAIR,
 }
 
 export enum FabricTier {
-    TIER_1 = 'TIER_1',
-    TIER_2 = 'TIER_2',
-    TIER_3 = 'TIER_3',
+    TIER_1,
+    TIER_2,
+    TIER_3,
 }
 
 export enum BrandTier {
-    A = 'A',
-    B = 'B',
-    C = 'C',
+    A,
+    B,
+    C,
 }
 
 export enum ProductState {
-    UNGRADED = 'UNGRADED',
-    GRADED = 'GRADED',
-    SWAPPED = 'SWAPPED',
-    INSTORAGE = 'INSTORAGE',
-    LISTEDFORSALE = 'LISTEDFORSALE',
+    UNGRADED,
+    GRADED,
+    SWAPPED,
+    INSTORAGE,
+    LISTEDFORSALE,
 }
 
 export enum Gender {
-    MALE = 'MALE',
-    FEMALE = 'FEMALE',
-    UNISEX = 'UNISEX',
+    MALE,
+    FEMALE,
+    UNISEX,
 }
 
 export enum Category {
-    JACKETS = 'JACKETS',
-    JEANS = 'JEANS',
-    SHIRTS = 'SHIRTS',
-    SNEAKERS = 'SNEAKERS',
-    DRESSES = 'DRESSES',
+    CLOTHING,
+    SHOES,
+    ACCESSORIES,
+    BOOKS_AND_GAMES,
+    COSMETICS,
+    HOUSE_ITEMS,
+    KIDS,
 }
 
 export enum Size {
-    XS = 'XS',
-    S = 'S',
-    M = 'M',
-    L = 'L',
-    XL = 'XL',
-    XXL = 'XXL',
+    XS,
+    S,
+    M,
+    L,
+    XL,
+    XXL,
 }
 
 export interface User {

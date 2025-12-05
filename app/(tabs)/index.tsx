@@ -1,7 +1,7 @@
 import CatalogCard from "@/src/components/CatalogCard";
 import { CatalogHeader } from "@/src/components/CatalogHeader";
 import SearchBar from "@/src/components/Searchbar";
-import { dummyCategories } from "@/src/data/dummyCategories";
+import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
