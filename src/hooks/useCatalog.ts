@@ -12,6 +12,7 @@ export interface SpecFilters {
 
 export const useCatalog = () => {
     const [products, setProducts] = useState<IProduct[]>([]);
+    const [initialLoading, setInitialLoading] = useState(true);
     const [loading, setLoading] = useState(true);
     const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
     const [searchResults, setSearchResults] = useState<IProduct[]>([]);
@@ -38,6 +39,7 @@ export const useCatalog = () => {
                 console.error("Failed to load products:", error);
             } finally {
                 setLoading(false);
+                setInitialLoading(false);
             }
         };
 
@@ -60,6 +62,7 @@ export const useCatalog = () => {
     });
 
     return {
+        initialLoading,
         loading,
         displayedProducts,
         selectedCategory,

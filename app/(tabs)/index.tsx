@@ -19,6 +19,7 @@ export default function CatalogScreen() {
 
     const {
         loading,
+        initialLoading,
         displayedProducts,
         selectedCategory,
         setSelectedCategory,
@@ -27,7 +28,7 @@ export default function CatalogScreen() {
         byCategory,
     } = useCatalog();
 
-    if (loading) {
+    if (initialLoading) {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
                 <ActivityIndicator size="large" color={theme.colors.primary} />

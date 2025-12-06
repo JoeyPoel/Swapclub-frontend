@@ -99,6 +99,7 @@ describe('CatalogScreen Integration', () => {
         jest.clearAllMocks();
         (useCatalog as jest.Mock).mockReturnValue({
             loading: false,
+            initialLoading: false,
             displayedProducts: mockProducts,
             selectedCategory: 'all',
             setSelectedCategory: mockSetSelectedCategory,
@@ -123,6 +124,7 @@ describe('CatalogScreen Integration', () => {
     it('shows loading indicator when loading', () => {
         (useCatalog as jest.Mock).mockReturnValue({
             loading: true,
+            initialLoading: true,
             displayedProducts: [],
             selectedCategory: 'all',
             setSelectedCategory: mockSetSelectedCategory,
