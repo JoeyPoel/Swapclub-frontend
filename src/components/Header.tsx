@@ -5,6 +5,8 @@ import { CoinsIcon } from "lucide-react-native";
 import {JSX} from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
+import { useWalletPoints } from "@/src/hooks/useWalletPoints";
+
 
 /**
  * Header component which displays the logo of app and the current points of the app.
@@ -14,6 +16,9 @@ import {Routes} from "@/src/routes/routes";
 export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
+
+    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
+
 
     return (
         <View style={[styles.container]} >
@@ -28,7 +33,7 @@ export default function Header(): JSX.Element {
             >
                 <View style={styles.points}>
                     <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
-                    <Text style={styles.pointsText}>200</Text>
+                    <Text style={styles.pointsText}>{points !== null ? points.toString() : "..."}</Text>
                 </View>
             </Pressable>
         </View>

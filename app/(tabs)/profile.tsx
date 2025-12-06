@@ -16,15 +16,15 @@ export default function ProfileScreen(): JSX.Element {
     return (
         <View style={styles.container}>
             <ScrollView nestedScrollEnabled={true}>
-                <View style={styles.content}>
-                    <Wallet />
-                    <SettingsItem
-                        icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
-                        title="App Preferences"
-                        onPress={() => router.push(Routes.APP_PREFERENCES)}
-                    />
-                    <ActivityHistory />
-                </View>
+            <View style={styles.content}>
+                <Wallet />
+                <SettingsItem
+                    icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
+                    title="App Preferences"
+                    onPress={() => router.push(Routes.APP_PREFERENCES)}
+                />
+                <ActivityHistory />
+            </View>
             </ScrollView>
         </View>
     );
