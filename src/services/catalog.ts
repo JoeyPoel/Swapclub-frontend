@@ -10,7 +10,14 @@ import { IProductDetail } from "../types/productDetail";
  * @author Batuhan Arslan & Joey van der Poel.
  */
 export async function getAllProducts(category?: Category, size?: Size, condition?: Condition, gender?: Gender): Promise<IProduct[]> {
-    const response: AxiosResponse<IProduct[]> = await api.get<IProduct[]>(`/products?category=${category}&size=${size}&condition=${condition}&gender=${gender}`);
+    const response: AxiosResponse<IProduct[]> = await api.get<IProduct[]>(`/products`, {
+        params: {
+            category,
+            size,
+            condition,
+            gender
+        }
+    });
     return response.data;
 }
 

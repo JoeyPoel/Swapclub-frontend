@@ -3,7 +3,7 @@ import { Category, Condition, Gender, Size } from '@/src/types/enums';
 import { fireEvent, render } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
-import CatalogScreen from '../index';
+import CatalogScreen from '../app/(tabs)/index';
 
 // Mock the useCatalog hook
 jest.mock('@/src/hooks/useCatalog');
@@ -30,7 +30,7 @@ jest.mock('@/src/components/CatalogHeader', () => ({
         const { View, Text, TouchableOpacity } = require('react-native');
         return (
             <View>
-                <TouchableOpacity onPress={() => onSelectCategory(0)}>
+                <TouchableOpacity onPress={() => onSelectCategory('CLOTHING')}>
                     <Text>Clothing</Text>
                 </TouchableOpacity>
             </View>
