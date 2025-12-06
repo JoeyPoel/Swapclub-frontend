@@ -1,3 +1,5 @@
+import { IGrade } from './productDetail';
+
 export interface IProduct {
   licensePlate: string;
   name: string;
@@ -8,5 +10,6 @@ export interface IProduct {
   category: string;
   color: string;
   points: number;
-  condition: string;
+  grade?: IGrade | null;
+  price?: number;
 }

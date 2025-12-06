@@ -65,15 +65,15 @@ export default function DetailScreen() {
 
     const gradingEntries = [
         [
-            { label: 'Defect Level', value: product.defectLevel },
-            { label: 'Build Quality', value: product.buildQuality },
+            { label: 'Defect Level', value: product.grade?.defectLevel || 'N/A' },
+            { label: 'Condition', value: product.grade?.condition || 'N/A' },
         ],
         [
-            { label: 'Fabric Tier', value: product.fabricTier },
-            { label: 'Brand Tier', value: product.brandTier },
+            { label: 'Fabric Tier', value: product.grade?.fabricTier || 'N/A' },
+            { label: 'Brand Tier', value: product.grade?.brandTier || 'N/A' },
         ],
         [
-            { label: 'Product State', value: product.productState },
+            { label: 'Product State', value: product.grade?.productState || 'N/A' },
         ]
     ];
 
@@ -95,14 +95,14 @@ export default function DetailScreen() {
 
                 <View style={styles.titleRow}>
                     <Text style={styles.title}>{product.name}</Text>
-                    <Text style={styles.condition}>{product.grade}</Text>
+                    <Text style={styles.condition}>{product.grade?.condition || 'Ungraded'}</Text>
                 </View>
 
                 <Text style={styles.brand}>by {product.brand}</Text>
 
                 <View style={styles.pointsRow}>
                     <CoinsIcon size={20} color={theme.colors.primary} />
-                    <Text style={styles.pointsText}>{product.points} points</Text>
+                    <Text style={styles.pointsText}>{product.price} points</Text>
                 </View>
 
                 <AttributeBox
@@ -112,7 +112,7 @@ export default function DetailScreen() {
                     ]}
                 />
 
-                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${product.grade} item.`} />
+                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${product.grade?.condition || 'ungraded'} item.`} />
 
                 <Text style={styles.itemInformationTitle}>Grading Information</Text>
                 <GradingInformation entries={gradingEntries} />
@@ -122,8 +122,8 @@ export default function DetailScreen() {
                     entries={[
                         { icon: Car, label: 'License Plate', value: product.licensePlate },
                         { icon: MapPin, label: 'Address', value: product.address },
-                        { icon: User, label: 'Brought in by', value: product.broughtBy },
-                        { icon: Clock, label: 'Graded On', value: product.gradedOn },
+                        { icon: User, label: 'Brought in by', value: product.wallet?.customer?.userName || product.wallet?.customer?.customerName || 'Unknown' },
+                        { icon: Clock, label: 'Graded On', value: product.grade?.gradeDate ? new Date(product.grade.gradeDate).toLocaleDateString() : 'N/A' },
                         { icon: CheckCircle, label: 'Status', value: product.status },
                     ]}
                 />
@@ -132,7 +132,7 @@ export default function DetailScreen() {
                     <View style={styles.rowCenter}>
                         <CoinsIcon size={20} color={theme.colors.background} />
                         <Text style={styles.primaryButtonText}>
-                            Claim for {product.points} points
+                            Claim for {product.price} points
                         </Text>
                     </View>
                 </Pressable>
