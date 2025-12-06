@@ -1,5 +1,5 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import React from 'react';
+import React, {useState} from 'react';
 import {View, Text, Image, StyleSheet, Pressable} from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
 import {JSX} from "react/jsx-runtime";
@@ -17,7 +17,8 @@ export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
 
-    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
+
+    const { points } = useWalletPoints();
 
 
     return (

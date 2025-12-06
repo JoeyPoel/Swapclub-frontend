@@ -9,7 +9,7 @@ const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
 
-    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
+    const { points } = useWalletPoints();
 
 
     return (

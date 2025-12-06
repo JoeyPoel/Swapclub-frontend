@@ -1,24 +1,25 @@
 import { useEffect, useState } from "react";
-import { getWalletPointsById } from "@/src/services/wallet";
+import { getTokenFromStorage } from '@/src/services/api';
+import { getWalletPointsForLoggedInCustomer } from "@/src/services/wallet";
 
-export function useWalletPoints(walletId: string) {
+
+export const useWalletPoints = () => {
     const [points, setPoints] = useState<number | null>(null);
-    const [error, setError] = useState<Error | null>(null);
-
-    const loadPoints = async () => {
-        try {
-
-            const value = await getWalletPointsById(walletId);
-            setPoints(value);
-            setError(null);
-        } catch (err: any) {
-            setError(err);
-        }
-    };
 
     useEffect(() => {
-        loadPoints();
-    }, [walletId]);
+        const fetchPoints = async () => {
+            try {
+                const token = await getTokenFromStorage();
+                console.log("Token before API call:", token);
+                const response = await getWalletPointsForLoggedInCustomer(); // backend haalt id uit JWT
+                setPoints(response);
+            } catch (err) {
+                console.error("Failed to load wallet points:", err);
+            }
+        };
 
-    return { points, error, refresh: loadPoints };
-}
+        fetchPoints();
+    }, []);
+
+    return { points };
+};

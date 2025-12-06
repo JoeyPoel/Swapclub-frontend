@@ -9,7 +9,8 @@ export interface HTTPResponse<T> {
     data: T[]
 }
 
-const API_BASE_URL: string = `https://swapclubbackend-latest.onrender.com/api`;
+// const API_BASE_URL: string = `https://swapclubbackend-latest.onrender.com/api`;
+const API_BASE_URL: string = "http://192.168.1.54:3002/api";
 
 const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
@@ -59,7 +60,7 @@ api.interceptors.response.use(
  * Retrieves the stored auth token from Expo SecureStore.
  * @author Rowen Zaal.
  */
-async function getTokenFromStorage(): Promise<string | null> {
+export async function getTokenFromStorage(): Promise<string | null> {
     if (Platform.OS === 'web') {
         return localStorage.getItem('authToken');
     } else {
@@ -83,9 +84,9 @@ export async function setTokenManually(token: string): Promise<void> {
 //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
 // It works by pasting your JWT token in the .env.
 // This token setter should be called when login functionality is created.
-export async function initDevToken(): Promise<void> {
-    const token: string | undefined = process.env.EXPO_PUBLIC_DEV_TOKEN
-    if (token) await setTokenManually(token);
-}
+// export async function initDevToken(): Promise<void> {
+//     const token: string | undefined = process.env.EXPO_PUBLIC_DEV_TOKEN
+//     if (token) await setTokenManually(token);
+// }
 
 export default api;

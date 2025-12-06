@@ -4,7 +4,7 @@ import SearchBar from "@/src/components/Searchbar";
 import { SpecificationFilter } from "@/src/components/SpecificationFilter";
 import { dummyCategories } from "@/src/data/dummyCategories";
 import { Routes } from "@/src/routes/routes";
-import { initDevToken } from "@/src/services/api";
+// import { initDevToken } from "@/src/services/api";
 import { getAllProducts } from "@/src/services/catalog";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { IProduct } from "@/src/types/product";
@@ -15,9 +15,9 @@ import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } fr
 export default function CatalogScreen() {
     //TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
     // The token setter should be moved login functionality is created.
-    useEffect(() => {
-        initDevToken().then();
-    }, []);
+    // useEffect(() => {
+    //     initDevToken().then();
+    // }, []);
 
     const { theme } = useTheme();
     const styles = createStyles(theme);
