@@ -78,8 +78,8 @@ export default function CatalogScreen() {
                             brand={item.brand}
                             size={item.size}
                             gender={item.gender}
-                            points={item.points}
-                            grade={item.condition} // Mapped condition to grade prop
+                            points={item.price || item.points}
+                            grade={item.grade?.condition || 'Unknown'} // Mapped nested condition
                             thumbnail={item.pictures && item.pictures.length > 0 ? { uri: item.pictures[0] } : require('../../assets/images/productExample.png')}
                             onActionPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                         />

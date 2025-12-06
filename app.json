@@ -23,7 +23,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.batuhan1453.sestrijdersswapclub"
+      "package": "com.batuhan1453.sestrijdersswapclub",
+      "usesCleartextTraffic": true
     },
     "web": {
       "output": "static",

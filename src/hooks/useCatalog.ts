@@ -30,7 +30,7 @@ export const useCatalog = () => {
                 const data = await getAllProducts(
                     categoryParam,
                     specFilters.size === 'All' ? undefined : specFilters.size,
-                    specFilters.condition === 'All' ? undefined : specFilters.condition,
+                    undefined, 
                     specFilters.gender === 'All' ? undefined : specFilters.gender
                 );
                 setProducts(data);
@@ -55,8 +55,13 @@ export const useCatalog = () => {
     const displayedProducts = bySearch.filter((item) => {
         return Object.entries(specFilters).every(([key, value]) => {
             if (value === 'All' || !value) return true;
-            const itemValue = (item as any)[key];
-            if (Array.isArray(itemValue)) return itemValue.includes(value);
+
+            let itemValue = (item as any)[key];
+
+            if (key === 'condition') {
+                itemValue = item.grade?.condition;
+            }
+
             return itemValue === value;
         });
     });
@@ -70,6 +75,6 @@ export const useCatalog = () => {
         setSearchResults,
         specFilters,
         setSpecFilters,
-        byCategory, // Needed for SearchBar data
+        byCategory,
     };
 };
