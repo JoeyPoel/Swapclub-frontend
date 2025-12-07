@@ -1,12 +1,13 @@
 import { useTheme } from '@/src/theme/ThemeContext';
 import React from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Category } from '../types/category';
+import { CategoryItem } from '../types/category';
+import { Category } from '../types/enums';
 
 interface CategoryFilterProps {
-  categories: Category[];
-  selectedCategory?: string;
-  onSelectCategory?: (categoryId: string) => void;
+  categories: CategoryItem[];
+  selectedCategory?: Category | 'all';
+  onSelectCategory?: (categoryId: Category | 'all') => void;
 }
 
 export default function CategoryFilter({
@@ -16,7 +17,7 @@ export default function CategoryFilter({
 }: CategoryFilterProps) {
   const { theme } = useTheme();
 
-  const renderItem = ({ item }: { item: Category }) => {
+  const renderItem = ({ item }: { item: CategoryItem }) => {
     const isSelected = item.id === selectedCategory;
     return (
       <TouchableOpacity

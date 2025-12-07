@@ -1,6 +1,6 @@
-import axios, {AxiosInstance, InternalAxiosRequestConfig} from "axios";
+import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import * as SecureStore from 'expo-secure-store';
-import {Platform} from "react-native";
+import { Platform } from "react-native";
 
 /**
  * Generic interface with the basic structure of an api response.
@@ -9,15 +9,19 @@ export interface HTTPResponse<T> {
     data: T[]
 }
 
-// const API_BASE_URL: string = `https://swapclubbackend-latest.onrender.com/api`;
-const API_BASE_URL: string = "http://192.168.1.54:3002/api";
+let envUrl = process.env.EXPO_PUBLIC_API_URL;
+if (envUrl && !envUrl.includes('/api')) {
+    envUrl = `${envUrl}/api`;
+}
+const API_BASE_URL: string = envUrl || `https://swapclubbackend-latest.onrender.com/api`;
+console.log("Loaded API URL:", API_BASE_URL);
 
 const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
     headers: {
         'Content-Type': 'application/json',
     },
-    timeout: 10000, // 10sec
+    timeout: 15000, // 15sec
 });
 
 /**
@@ -26,6 +30,7 @@ const api: AxiosInstance = axios.create({
  * @author Rowen Zaal.
  */
 api.interceptors.request.use(async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
+    console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
     const token: string | null = await getTokenFromStorage();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
