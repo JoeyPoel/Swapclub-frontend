@@ -71,7 +71,7 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
   ---
 |  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
 |---------|-------------|----------|---------|---------|
-| Abdullah Dasar | Events Front-end  | Events Back-End| Prisma model Events | Testing |      
+| Abdullah Dasar | Events Front-end  | Events Back-End| Prisma model Events | Events Testing |      
 
 #### Tops:
  - 
