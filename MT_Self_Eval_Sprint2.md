@@ -11,13 +11,13 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 
 ### Group Backlog progress
 ---
-|Name          | Sprint #     |User stories worked on  |
-|--------------|-----------   |------------------------|
-| Joey van der Poel     | **2**        | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=poelj5  |
-| Batuhan Arslan     | **2**        | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3|
-| Rowen Zaal     | **2**        | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2|
-| Abdullah Dasar  | **2**        | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=dasara|
-| Kerim Yildizely     | **2**        | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 |
+| Name               | Sprint # | User Stories Worked On | M&T Topic            |
+|--------------------|-----------|--------------------------|-----------------------|
+| Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=poelj5 | Testing & CI/CD |
+| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3 | Testing & CI/CD  |
+| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2 | |
+| Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=dasara | |
+| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 | |
 
 
 ### Individual Evaluation Feedback
@@ -30,8 +30,12 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 #### Tops:
  - Completed on design patterns (Seperation of concen pattern) for catalog
  - Completed CI/CD pipeline with the help of Batuhan Arslan
- - tests written for every part of the catalog logic
- 
+ - Tests written for every part of the catalog logic
+ - Tests written for every part of the filtering logic
+ - Took initiative to refactor the database schema
+ - Took initiative to fix issues caused by others
+ - Took initiative to help others
+
 
 #### Tips:
  - Database schema was not in line with the admin team, needed refactor
@@ -45,8 +49,10 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 #### Tops:
  - Completed CI/CD pipeline with the help of Joey van der Poel
  - Completed on design patterns (Seperation of concen pattern) for product detail
- - tests written for every part of the product detail logic
-
+ - Tests written for every part of the product detail logic 
+ - Tests written for every part of the product like logic 
+ - Took initiative to fix issues caused by others
+ - Took initiative to help others
 
 #### Tips:
  - Database schema was not in line with the admin team, needed refactor
