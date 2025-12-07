@@ -6,13 +6,16 @@ import * as NavigationBar from 'expo-navigation-bar';
 import {SafeAreaView} from "react-native-safe-area-context";
 import Header from "@/src/components/Header";
 import Toast from "react-native-toast-message";
-import {initDevToken} from "@/src/services/api";
+import {AuthProvider} from "@/src/components/AuthProvider";
+// import {initDevToken} from "@/src/services/api";
 
 export default function RootLayout() {
     return (
-        <ThemeProvider>
-            <RootLayoutInner />
-        </ThemeProvider>
+        <AuthProvider>
+            <ThemeProvider>
+                <RootLayoutInner />
+            </ThemeProvider>
+        </AuthProvider>
     );
 }
 

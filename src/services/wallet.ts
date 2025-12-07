@@ -9,11 +9,8 @@ export const getWalletPointsById = async (id: string) => {
 }
 
 export const getWalletPointsForLoggedInCustomer = async () => {
-    try {
+
         const response = await api.get("/wallet/me"); // backend haalt id uit token
         return response.data.points;
-    } catch (error: any) {
-        console.error("Failed to load wallet points:", error.message);
-        return null;
-    }
+
 };
