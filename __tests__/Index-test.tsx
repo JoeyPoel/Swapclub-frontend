@@ -5,7 +5,9 @@ import { router } from 'expo-router';
 import React from 'react';
 import CatalogScreen from '../app/(tabs)/index';
 
-// Mock the useCatalog hook
+// SOLID Principle: Dependency Inversion Principle (DIP)
+// We depend on abstractions (mocks) rather than concrete implementations.
+// Here, we mock the `useCatalog` hook and `expo-router` to decouple the test from the actual logic and navigation.
 jest.mock('@/src/hooks/useCatalog');
 
 // Mock expo-router
@@ -15,7 +17,9 @@ jest.mock('expo-router', () => ({
     },
 }));
 
-// Mock child components
+// SOLID Principle: Liskov Substitution Principle (LSP)
+// We replace the actual child components with mock implementations.
+// These mocks are substitutable for the real components in the context of this test, ensuring the parent component relies on the contract (props) rather than the internal logic of children.
 jest.mock('@/src/components/Searchbar', () => {
     const { View, TextInput } = require('react-native');
     return (props: any) => (
@@ -66,6 +70,9 @@ jest.mock('@/src/theme/ThemeContext', () => ({
 }));
 
 describe('CatalogScreen Integration', () => {
+    // SOLID Principle: Single Responsibility Principle (SRP)
+    // This test suite has a single responsibility: verify the integration and behavior of the CatalogScreen.
+    // It delegates the responsibility of testing individual child components to their respective test files.
     const mockSetSelectedCategory = jest.fn();
     const mockSetSearchResults = jest.fn();
     const mockSetSpecFilters = jest.fn();
@@ -138,6 +145,9 @@ describe('CatalogScreen Integration', () => {
         // Note: ActivityIndicator doesn't have a default testID, but we can check if it renders.
     });
 
+    // SOLID Principle: Open/Closed Principle (OCP)
+    // The test suite is open for extension. We can add new test cases (like handling errors, new interactions)
+    // without modifying the existing test logic or the components themselves.
     it('handles category selection', () => {
         const { getByText } = render(<CatalogScreen />);
 
@@ -149,6 +159,9 @@ describe('CatalogScreen Integration', () => {
     });
 
     it('handles navigation to product detail', () => {
+        // SOLID Principle: Interface Segregation Principle (ISP)
+        // In this test, we are only validating the navigation behavior. We don't need to mock the full complexity
+        // of the Product object or the full CatalogScreen state, just the parts "required" (segregated) for this interaction.
         const { getByText } = render(<CatalogScreen />);
 
         const productCard = getByText('Test Product 1');
