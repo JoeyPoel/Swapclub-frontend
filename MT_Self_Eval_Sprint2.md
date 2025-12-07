@@ -11,13 +11,13 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 
 ### Group Backlog progress
 ---
-| Name               | Sprint # | User Stories Worked On | M&T Topic            |
-|--------------------|-----------|--------------------------|-----------------------|
-| Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=poelj5 | Testing & CI/CD |
-| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3 | Testing & CI/CD  |
-| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2 | |
+| Name               | Sprint # | User Stories Worked On | M&T Topic                                                        |
+|--------------------|-----------|--------------------------|------------------------------------------------------------------|
+| Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=poelj5 | Testing & CI/CD                                                  |
+| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3 | Testing & CI/CD                                                  |
+| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2 |                                                                  |
 | Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=dasara | Events Front-end + Back-end, Prisma model Events, Events Testing | 
-| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 | |
+| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 | Wallet points back-end + hook, Login System Back-end + Front-end |
 
 
 ### Individual Evaluation Feedback
@@ -80,12 +80,15 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
  -
 
   ---
-|  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
-|---------|-------------|----------|---------|---------|
-| Kerim Yildizely |   | | | |      
+| Name            | Focus 1                | Focus 2                       | Focus 3                        | Focus 4        |
+|-----------------|------------------------|-------------------------------|--------------------------------|----------------|
+| Kerim Yildizeli | Wallet Points Back-end | Creating useWalletPoints Hook | Design Login Card + Validation | Login Back-end |      
 
 #### Tops:
- - 
+ - Reusable wallet points hook
+ - Global Authentication Provider for the project (logged in user info is easily accessible for the team)
+ - Wallet Card displays when the user is logged in and hides the login card vice versa
 
 #### Tips:
- -
+ - No documentation 
+ - Testing is done on local database and not with the live database
