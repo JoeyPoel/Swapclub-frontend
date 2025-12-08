@@ -1,11 +1,12 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import React from 'react';
+import React, {useState} from 'react';
 import {View, Text, Image, StyleSheet, Pressable} from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
 import {JSX} from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
+import { useAuth } from "@/src/components/AuthProvider";
 
 
 /**
@@ -16,8 +17,11 @@ import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const { isLoggedIn, token } = useAuth();
 
-    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
+
+
+    const { points } = useWalletPoints();
 
 
     return (
@@ -28,13 +32,19 @@ export default function Header(): JSX.Element {
                 resizeMode="contain"
                 tintColor={theme.colors.primary}
             />
-            <Pressable
-                onPress={(): void => router.push(Routes.PROFILE)}
-            >
-                <View style={styles.points}>
-                    <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
-                    <Text style={styles.pointsText}>{points !== null ? points.toString() : "..."}</Text>
-                </View>
+            <Pressable onPress={() => router.push(Routes.PROFILE)}>
+                {isLoggedIn ? (
+                    <View style={styles.points}>
+                        <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
+                        <Text style={styles.pointsText}>
+                            {points !== null ? points.toString() : "..."}
+                        </Text>
+                    </View>
+                ) : (
+                    <View style={styles.loginBox}>
+                        <Text style={styles.loginText}>Login</Text>
+                    </View>
+                )}
             </Pressable>
         </View>
 
@@ -67,6 +77,16 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     pointsText: {
         color: theme.colors.pointsText,
+        fontWeight: '600',
+    },
+    loginBox: {
+        backgroundColor: '#1E90FF',
+        paddingVertical: 6,
+        paddingHorizontal: 14,
+        borderRadius: 20,
+    },
+    loginText: {
+        color: theme.colors.background,
         fontWeight: '600',
     },
 });

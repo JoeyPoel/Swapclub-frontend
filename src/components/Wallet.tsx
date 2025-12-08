@@ -4,12 +4,16 @@ import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
+import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const { token } = useAuthForProvider();
 
-    const { points } = useWalletPoints("5c6e96fb-96ec-4c1b-ba89-4b8f465a7b9e");
+    const { points } = useWalletPoints();
+
+
 
 
     return (

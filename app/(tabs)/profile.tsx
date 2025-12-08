@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
@@ -9,15 +9,19 @@ import { Ionicons } from '@expo/vector-icons';
 import { JSX } from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
+import Login from "@/src/components/LoginCard";
+import { useAuthForProvider } from "@/src/hooks/useAuthForProvider";
 
 export default function ProfileScreen(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const { isLoggedIn } = useAuthForProvider();
+
     return (
         <View style={styles.container}>
             <ScrollView nestedScrollEnabled={true}>
             <View style={styles.content}>
-                <Wallet />
+                {isLoggedIn ? <Wallet /> : <Login />}
                 <SettingsItem
                     icon={<Ionicons name="settings" size={24} color={theme.colors.text} />}
                     title="App Preferences"

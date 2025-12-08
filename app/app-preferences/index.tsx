@@ -1,15 +1,32 @@
-import { useNavigation } from '@react-navigation/native';
+import {CommonActions, useNavigation} from '@react-navigation/native';
 import { ArrowLeft } from 'lucide-react-native';
 import React from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import {Pressable, StyleSheet, Switch, Text, TouchableOpacity, View} from 'react-native';
 import { useTheme} from "@/src/theme/ThemeContext";
+import {logoutCustomer} from "@/src/services/login";
+import Toast from "react-native-toast-message";
+import {useAuth} from "@/src/components/AuthProvider";
 
 export default function AppPreferencesScreen() {
     const { theme, toggleTheme, mode } = useTheme();
     const styles = createStyles(theme);
     const navigation = useNavigation();
+    const { refreshAuth } = useAuth();
 
     const handleBack = () => navigation.goBack();
+
+    const handleLogout = async () => {
+        await logoutCustomer(); // token verwijderen
+        await refreshAuth();
+
+        Toast.show({
+            type: "success",
+            text1: "Logged out",
+        });
+
+        // Navigatie resetten naar login
+        handleBack();
+    };
 
     return (
         <View style={styles.container}>
@@ -27,6 +44,11 @@ export default function AppPreferencesScreen() {
                 <Text style={styles.preferenceText}>Dark Mode</Text>
                 <Switch value={mode === "dark"} onValueChange={toggleTheme} />
             </View>
+
+            {/* Log out button */}
+            <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+                <Text style={styles.logoutText}>Log Out</Text>
+            </TouchableOpacity>
 
         </View>
     );
@@ -75,4 +97,17 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontSize: 16,
         color: theme.colors.text
     },
+    logoutButton: {
+        marginTop: 30,
+        paddingVertical: 12,
+        backgroundColor: "#ff4d4d",
+        borderRadius: 8,
+        justifyContent: "center",
+        alignItems: "center"
+    },
+    logoutText: {
+        color: "#fff",
+        fontSize: 16,
+        fontWeight: "bold"
+    }
 });
