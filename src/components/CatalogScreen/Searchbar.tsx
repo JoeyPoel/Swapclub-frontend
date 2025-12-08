@@ -13,7 +13,7 @@ interface SearchBarProps<T> {
 export default function SearchBar<T extends Record<string, any>>({
   data,
   keys,
-  placeholder = 'ZOEKEN',
+  placeholder = 'Search Name or Brand',
   onSearchResults,
 }: SearchBarProps<T>) {
   const { theme } = useTheme();

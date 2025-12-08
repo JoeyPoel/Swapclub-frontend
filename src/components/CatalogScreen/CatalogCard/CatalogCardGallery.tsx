@@ -7,9 +7,8 @@ const styles = StyleSheet.create({
 });
 
 export const CatalogCardGallery = ({
-    thumbnail,
-    cardWidth
-}: { thumbnail: any, cardWidth: number }) => (
+    thumbnail
+}: { thumbnail: any }) => (
     <View style={[styles.imageContainer, { width: '100%', height: '100%' }]}>
         <Image style={styles.thumbnail} source={thumbnail} resizeMode="cover" />
     </View>

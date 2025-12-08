@@ -98,7 +98,7 @@ export default function CatalogScreen() {
                     <SearchBar
                         data={byCategory}
                         keys={['name', 'brand']}
-                        placeholder="ZOEKEN"
+                        placeholder="Search Name or Brand"
                         onSearchResults={setSearchResults}
                     />
                 </View>

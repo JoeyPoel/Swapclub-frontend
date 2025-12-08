@@ -69,7 +69,7 @@ export default function CatalogCard({
             ]}>
                 {/* Image Logic */}
                 {isGallery ? (
-                    <CatalogCardGallery thumbnail={thumbnail} cardWidth={cardWidth || 0} />
+                    <CatalogCardGallery thumbnail={thumbnail} />
                 ) : (
                     <View style={[
                         styles.imageContainer,
