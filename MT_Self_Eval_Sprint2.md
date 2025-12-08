@@ -14,10 +14,10 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 | Name               | Sprint # | User Stories Worked On | M&T Topic                                                        |
 |--------------------|-----------|--------------------------|------------------------------------------------------------------|
 | Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=poelj5 | Testing & CI/CD                                                  |
-| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3 | Testing & CI/CD                                                  |
-| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2 |                                                                  |
-| Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=dasara | Events Front-end + Back-end, Prisma model Events, Events Testing | 
-| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 | Wallet points back-end + hook, Login System Back-end + Front-end |
+| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=arslanb3 | Testing & CI/CD                                                  |
+| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=zaalr2 |                                                                  |
+| Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=dasara | Events Front-end + Back-end, Prisma model Events, Events Testing | 
+| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=yildizk1 | Wallet points back-end + hook, Login System Back-end + Front-end |
 
 
 ### Individual Evaluation Feedback
