@@ -3,10 +3,10 @@ export const lightTheme = {
     colors: {
         primary: '#1A5D7A',
         secondary: '#717182',
-        pointsBackground: '#FFA500',
-        pointsText: '#FFFFFF',
+        points: '#FFA500',
         background: '#F8F9FA', // Slightly off-white background
         text: '#1F2937', // Soft black (Gray 800)
+        accent: '#1F2937', // Soft black (Gray 800)
         cardBackground: '#FFFFFF',
         buttonSeeThrough: 'rgba(26, 93, 122, 0.15)',
         lightText: '#6B7280', // Gray 500
@@ -28,10 +28,10 @@ export const darkTheme = {
     colors: {
         primary: '#4DA8DA', // Lighter, brighter blue for dark mode
         secondary: '#94A3B8', // Slate 400
-        pointsBackground: '#FFA500',
-        pointsText: '#FFFFFF',
+        points: '#FFA500',
         background: '#18181B', // Zinc 950 (Softer than pure black)
         text: '#F4F4F5', // Zinc 100 (Softer than pure white)
+        accent: '#d7d7dbff', // Zinc 100 (Softer than pure white)
         cardBackground: '#27272A', // Zinc 900
         buttonSeeThrough: 'rgba(77, 168, 218, 0.2)', // Adjusted for new primary
         lightText: '#A1A1AA', // Zinc 400

@@ -32,8 +32,8 @@ export default function Header(): JSX.Element {
                 onPress={(): void => router.push(Routes.PROFILE)}
             >
                 <View style={styles.points}>
-                    <CoinsIcon color={theme.colors.pointsText} width={16} height={16} />
-                    <Text style={styles.pointsText}>{points !== null ? points.toString() : "..."}</Text>
+                    <CoinsIcon color={theme.colors.points} width={16} height={16} />
+                    <Text style={styles.pointsBackground}>{points !== null ? points.toString() : "..."}</Text>
                 </View>
             </Pressable>
         </View>
@@ -59,14 +59,15 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     points: {
         flexDirection: 'row',
-        backgroundColor: theme.colors.pointsBackground,
+        borderColor: theme.colors.points,
+        borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 10,
         borderRadius: 20,
         gap: 10,
     },
-    pointsText: {
-        color: theme.colors.pointsText,
+    pointsBackground: {
+        color: theme.colors.points,
         fontWeight: '600',
     },
 });

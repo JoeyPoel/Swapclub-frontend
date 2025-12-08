@@ -46,7 +46,7 @@ export default function CategoryFilter({
         showsHorizontalScrollIndicator={false}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-        contentContainerStyle={{ paddingHorizontal: 10 }}
+        ItemSeparatorComponent={() => <View style={{ width: 16 }} />}
       />
     </View>
   );
@@ -55,11 +55,9 @@ export default function CategoryFilter({
 const styles = StyleSheet.create({
   container: {
     paddingTop: 10,
-    paddingBottom: 20
   },
   itemContainer: {
     alignItems: 'center',
-    marginHorizontal: 8,
   },
   image: {
     width: 80,

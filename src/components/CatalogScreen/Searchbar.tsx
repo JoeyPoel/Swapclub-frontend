@@ -1,5 +1,4 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import { FontAwesome } from '@expo/vector-icons';
 import levenshtein from 'fast-levenshtein';
 import React, { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -14,7 +13,7 @@ interface SearchBarProps<T> {
 export default function SearchBar<T extends Record<string, any>>({
   data,
   keys,
-  placeholder = 'Search...',
+  placeholder = 'ZOEKEN',
   onSearchResults,
 }: SearchBarProps<T>) {
   const { theme } = useTheme();
@@ -44,7 +43,6 @@ export default function SearchBar<T extends Record<string, any>>({
 
   return (
     <View style={styles.container}>
-      <FontAwesome name="search" size={20} color={theme.colors.secondary} style={styles.icon} />
       <TextInput
         style={styles.input}
         placeholder={placeholder}
@@ -60,25 +58,16 @@ export default function SearchBar<T extends Record<string, any>>({
 
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: theme.colors.cardBackground,
-    borderRadius: 25,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    minHeight: 50,
-  },
-  icon: {
-    marginRight: 12,
-    color: theme.colors.primary,
+    paddingBottom: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.text,
+    minHeight: 40,
+    justifyContent: 'flex-end',
   },
   input: {
-    flex: 1,
     fontSize: 16,
     color: theme.colors.text,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
   },
 });

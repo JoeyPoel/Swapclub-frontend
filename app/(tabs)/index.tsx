@@ -1,13 +1,13 @@
-import CatalogCard from "@/src/components/CatalogCard";
-import { CatalogHeader } from "@/src/components/CatalogHeader";
-import { FilterSidebar } from "@/src/components/FilterSidebar";
-import SearchBar from "@/src/components/Searchbar";
+import CatalogCard from "@/src/components/CatalogScreen/CatalogCard/CatalogCard";
+import CategoryFilter from "@/src/components/CatalogScreen/CategoryFilter";
+import { FilterSidebar } from "@/src/components/CatalogScreen/FilterSidebar";
+import SearchBar from "@/src/components/CatalogScreen/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
-import { LayoutGrid, SlidersHorizontal } from 'lucide-react-native';
+import { Grid3x3, LayoutGrid, Rows, SlidersHorizontal } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
@@ -16,15 +16,24 @@ export default function CatalogScreen() {
     const styles = createStyles(theme);
     const { width } = useWindowDimensions();
 
-    const [viewMode, setViewMode] = React.useState<'grid' | 'gallery'>('grid');
+    const [viewMode, setViewMode] = React.useState<'grid' | 'gallery' | 'list'>('grid');
     const [isFilterVisible, setIsFilterVisible] = useState(false);
 
     // Derived layout values
-    const numColumns = viewMode === 'grid' ? 2 : 3;
+    const numColumns = viewMode === 'gallery' ? 3 : (viewMode === 'list' ? 1 : 2);
     const spacing = viewMode === 'gallery' ? 2 : 5;
-    const itemWidth = viewMode === 'grid'
-        ? (width - 40 - spacing) / 2
-        : (width - 40 - spacing * 2) / 3;
+
+    // Calculate item width based on mode
+    let itemWidth: number;
+    if (viewMode === 'list') {
+        // Use Math.floor to ensure integer values avoiding sub-pixel overflow
+        itemWidth = Math.floor(width - 40);
+    } else if (viewMode === 'gallery') {
+        itemWidth = Math.floor((width - 40 - spacing * 2) / 3);
+    } else {
+        // Grid default
+        itemWidth = Math.floor((width - 40 - spacing) / 2);
+    }
 
     const {
         loading,
@@ -51,6 +60,18 @@ export default function CatalogScreen() {
         });
     };
 
+    const toggleViewMode = () => {
+        if (viewMode === 'grid') setViewMode('gallery');
+        else if (viewMode === 'gallery') setViewMode('list');
+        else setViewMode('grid');
+    };
+
+    const renderViewIcon = () => {
+        if (viewMode === 'grid') return <LayoutGrid size={24} color={theme.colors.text} />;
+        if (viewMode === 'gallery') return <Grid3x3 size={24} color={theme.colors.text} />;
+        return <Rows size={24} color={theme.colors.text} />;
+    };
+
     if (initialLoading) {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
@@ -61,32 +82,41 @@ export default function CatalogScreen() {
 
     return (
         <View style={styles.container}>
-            <View style={styles.searchOverlay}>
+            {/* Categories Top (Fixed) */}
+            <View style={{ marginBottom: 10, paddingTop: 10 }}>
+                <CategoryFilter
+                    categories={dummyCategories}
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                />
+            </View>
+
+            {/* Search Row: [Search] [Filter] [ViewToggle] */}
+            <View style={styles.headerControlRow}>
+                {/* Search Bar (flex) */}
                 <View style={{ flex: 1, marginRight: 10 }}>
                     <SearchBar
                         data={byCategory}
                         keys={['name', 'brand']}
-                        placeholder="Search by name or brand"
+                        placeholder="ZOEKEN"
                         onSearchResults={setSearchResults}
                     />
                 </View>
 
+                {/* Filter Button */}
                 <TouchableOpacity
-                    style={[styles.iconButton, { marginRight: 8 }]}
+                    style={[styles.iconButton, { marginRight: 10 }]}
                     onPress={() => setIsFilterVisible(true)}
                 >
                     <SlidersHorizontal size={24} color={theme.colors.text} />
                 </TouchableOpacity>
 
+                {/* View Toggle (Right) */}
                 <TouchableOpacity
                     style={styles.iconButton}
-                    onPress={() => setViewMode(viewMode === 'grid' ? 'gallery' : 'grid')}
+                    onPress={toggleViewMode}
                 >
-                    {viewMode === 'grid' ? (
-                        <LayoutGrid size={24} color={theme.colors.text} />
-                    ) : (
-                        <LayoutGrid size={24} color={theme.colors.text} style={{ opacity: 0.5 }} />
-                    )}
+                    {renderViewIcon()}
                 </TouchableOpacity>
             </View>
 
@@ -96,15 +126,7 @@ export default function CatalogScreen() {
                 keyExtractor={(item) => item.licensePlate}
                 numColumns={numColumns}
                 contentContainerStyle={{ paddingBottom: 30 }}
-                ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
-
-                ListHeaderComponent={
-                    <CatalogHeader
-                        categories={dummyCategories}
-                        selectedCategory={selectedCategory}
-                        onSelectCategory={setSelectedCategory}
-                    />
-                }
+                // removed ListHeaderComponent
 
                 renderItem={({ item, index }) => (
                     <View
@@ -112,7 +134,7 @@ export default function CatalogScreen() {
                             marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
                             marginRight: index % numColumns === numColumns - 1 ? 0 : spacing / 2,
                             marginBottom: spacing,
-                            zIndex: 1, // Ensure cards are below filters
+                            zIndex: 1,
                         }}
                     >
                         <CatalogCard
@@ -134,7 +156,12 @@ export default function CatalogScreen() {
             <FilterSidebar
                 visible={isFilterVisible}
                 onClose={() => setIsFilterVisible(false)}
-                currentFilters={specFilters}
+                currentFilters={{
+                    gender: specFilters?.gender ?? 'All',
+                    size: specFilters?.size ?? 'All',
+                    condition: specFilters?.condition ?? 'All',
+                    ...specFilters
+                }}
                 onApply={handleApplyFilters}
                 onClear={handleClearFilters}
             />
@@ -148,15 +175,11 @@ const createStyles = (theme: any) => StyleSheet.create({
         paddingHorizontal: 20,
         backgroundColor: theme.colors.background
     },
-    searchOverlay: {
-        position: 'absolute',
-        top: 20,
-        left: 20,
-        right: 20,
-        zIndex: 1000, // Highest
-        elevation: 20, // For Android
+    headerControlRow: {
         flexDirection: 'row',
         alignItems: 'center',
+        marginBottom: 10,
+        zIndex: 10,
     },
     iconButton: {
         backgroundColor: theme.colors.cardBackground,
