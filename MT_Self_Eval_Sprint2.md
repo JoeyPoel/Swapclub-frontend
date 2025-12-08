@@ -13,11 +13,11 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 ---
 | Name               | Sprint # | User Stories Worked On | M&T Topic                                                        |
 |--------------------|-----------|--------------------------|------------------------------------------------------------------|
-| Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=poelj5 | Testing & CI/CD                                                  |
-| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=arslanb3 | Testing & CI/CD                                                  |
-| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=zaalr2 |                                                                  |
-| Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=dasara | Events Front-end + Back-end, Prisma model Events, Events Testing | 
-| Kerim Yildizely   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards?assignee_username=yildizk1 | Wallet points back-end + hook, Login System Back-end + Front-end |
+| Joey van der Poel | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=poelj5 | Testing & CI/CD                                                  |
+| Batuhan Arslan    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=arslanb3 | Testing & CI/CD                                                  |
+| Rowen Zaal        | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=zaalr2 |                                                                  |
+| Abdullah Dasar    | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=dasara | Events Front-end + Back-end, Prisma model Events, Events Testing | 
+| Kerim Yildizeli   | 2         | https://gitlab.fdmci.hva.nl/se-specialization-25-26-semester-1/tse1/se-strijders-swap-club/-/boards/39337?assignee_username=yildizk1 | Wallet points back-end + hook, Login System Back-end + Front-end |
 
 
 ### Individual Evaluation Feedback
@@ -58,15 +58,20 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
  - Database schema was not in line with the admin team, needed refactor
 
  ---
-|  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
-|---------|-------------|----------|---------|---------|
-| Rowen Zaal |   | | | |      
+|  Name       | Focus 1                   | Focus 2                  | Focus 3           | Focus 4                 |
+|---------|---------------------------|--------------------------|-------------------|-------------------------|
+| Rowen Zaal | Activity History (points) | Project Structural Setup | API Configuration | Technical Documentation |      
 
 #### Tops:
- - 
+ - Did the initial setup of the project, including navigation.
+ - Made sure to communicate with Admin team for current status or new developments.
+ - Created Controller > Service > Repository structure in the backend with classes.
+ - Looked at merge requests very carefully to spot potential bugs.
+ - Made sure the sprint board was up to date.
 
 #### Tips:
- -
+ - Could have spent more time writing tests, to make sure the code does what it is supposed to do.
+ - Could have asked other team members more to contribute to the technical documentation.
 
   ---
 |  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
@@ -74,10 +79,15 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 | Abdullah Dasar | Events Front-end  | Events Back-End| Prisma model Events | Events Testing |      
 
 #### Tops:
- - 
+ - Completed the first page of Events (front-end + back-end)
+ - Communication with Swapclub
+ - Structured and scheduled all Scrum meetings
+ - Tests written for events app
+ - Initiative taken to START and get the Events database (prisma) up and running
+ - Took initiative to help others
 
 #### Tips:
- -
+ - More documentation
 
   ---
 | Name            | Focus 1                | Focus 2                       | Focus 3                        | Focus 4        |
