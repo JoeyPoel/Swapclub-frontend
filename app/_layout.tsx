@@ -6,17 +6,21 @@ import * as NavigationBar from 'expo-navigation-bar';
 import {SafeAreaView} from "react-native-safe-area-context";
 import Header from "@/src/components/Header";
 import Toast from "react-native-toast-message";
+import {AuthProvider} from "@/src/components/AuthProvider";
 
 export default function RootLayout() {
     return (
-        <ThemeProvider>
-            <RootLayoutInner />
-        </ThemeProvider>
+        <AuthProvider>
+            <ThemeProvider>
+                <RootLayoutInner />
+            </ThemeProvider>
+        </AuthProvider>
     );
 }
 
 function RootLayoutInner() {
     const { theme, mode } = useTheme();
+
 
     useEffect(() => {
         // Android nav bar button color

@@ -1,4 +1,3 @@
-import { initDevToken } from "@/src/services/api";
 import { getAllProducts } from "@/src/services/catalog";
 import { Category, Condition, Gender, Size } from "@/src/types/enums";
 import { IProduct } from "@/src/types/product";
@@ -20,9 +19,6 @@ export const useCatalog = () => {
     const [searchResults, setSearchResults] = useState<IProduct[]>([]);
     const [specFilters, setSpecFilters] = useState<SpecFilters>({});
 
-    useEffect(() => {
-        initDevToken().then();
-    }, []);
 
     useEffect(() => {
         const loadProducts = async () => {

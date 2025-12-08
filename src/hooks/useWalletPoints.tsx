@@ -1,24 +1,33 @@
 import { useEffect, useState } from "react";
-import { getWalletPointsById } from "@/src/services/wallet";
+import { getTokenFromStorage } from '@/src/services/api';
+import { getWalletPointsForLoggedInCustomer } from "@/src/services/wallet";
+import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
 
-export function useWalletPoints(walletId: string) {
+
+
+export const useWalletPoints = () => {
+    const { token } = useAuthForProvider();
     const [points, setPoints] = useState<number | null>(null);
-    const [error, setError] = useState<Error | null>(null);
-
-    const loadPoints = async () => {
-        try {
-
-            const value = await getWalletPointsById(walletId);
-            setPoints(value);
-            setError(null);
-        } catch (err: any) {
-            setError(err);
-        }
-    };
 
     useEffect(() => {
-        loadPoints();
-    }, [walletId]);
 
-    return { points, error, refresh: loadPoints };
-}
+
+        const fetchPoints = async () => {
+            try {
+                const response = await getWalletPointsForLoggedInCustomer();
+                setPoints(response);
+            } catch (err) {
+                setPoints(null);
+            }
+        };
+
+        // Direct fetch
+        fetchPoints();
+
+        const interval = setInterval(fetchPoints, 5000);
+
+        return () => clearInterval(interval);
+    }, [token]);
+
+    return { points };
+};

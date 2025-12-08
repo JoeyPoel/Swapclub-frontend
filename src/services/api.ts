@@ -30,7 +30,7 @@ const api: AxiosInstance = axios.create({
  * @author Rowen Zaal.
  */
 api.interceptors.request.use(async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
-    console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
+    // console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
     const token: string | null = await getTokenFromStorage();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -65,7 +65,7 @@ api.interceptors.response.use(
  * Retrieves the stored auth token from Expo SecureStore.
  * @author Rowen Zaal.
  */
-async function getTokenFromStorage(): Promise<string | null> {
+export async function getTokenFromStorage(): Promise<string | null> {
     if (Platform.OS === 'web') {
         return localStorage.getItem('authToken');
     } else {
@@ -86,12 +86,5 @@ export async function setTokenManually(token: string): Promise<void> {
     }
 }
 
-//TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
-// It works by pasting your JWT token in the .env.
-// This token setter should be called when login functionality is created.
-export async function initDevToken(): Promise<void> {
-    const token: string | undefined = process.env.EXPO_PUBLIC_DEV_TOKEN
-    if (token) await setTokenManually(token);
-}
 
 export default api;
