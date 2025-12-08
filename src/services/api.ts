@@ -30,7 +30,7 @@ const api: AxiosInstance = axios.create({
  * @author Rowen Zaal.
  */
 api.interceptors.request.use(async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
-    console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
+    // console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
     const token: string | null = await getTokenFromStorage();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;

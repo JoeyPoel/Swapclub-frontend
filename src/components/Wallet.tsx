@@ -14,7 +14,6 @@ const MyWallet = () => {
     const { points } = useWalletPoints();
 
 
-    console.log("Wallet render, token:", token, "points:", points);
 
 
     return (

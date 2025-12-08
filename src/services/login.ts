@@ -31,3 +31,14 @@ export const logoutCustomer = async () => {
         await SecureStore.deleteItemAsync("authToken");
     }
 }
+
+export const getCustomer = async () => {
+    console.log("getCustomer() called!");
+
+    const response = await api.get("/auth/customer");
+
+    console.log("Response received:", response);
+    console.log("Response data:", response.data);
+
+    return response.data;
+};

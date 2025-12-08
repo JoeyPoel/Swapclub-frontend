@@ -10,19 +10,13 @@ export const useWalletPoints = () => {
     const [points, setPoints] = useState<number | null>(null);
 
     useEffect(() => {
-        // Als niet ingelogd: punten op null zetten en interval niet starten
-        if (!token) {
-            setPoints(null);
-            return;
-        }
+
 
         const fetchPoints = async () => {
             try {
                 const response = await getWalletPointsForLoggedInCustomer();
                 setPoints(response);
-                console.log("Fetched points:", response);
             } catch (err) {
-                console.error("Failed to fetch points:", err);
                 setPoints(null);
             }
         };
@@ -30,10 +24,8 @@ export const useWalletPoints = () => {
         // Direct fetch
         fetchPoints();
 
-        // Interval starten
-        const interval = setInterval(fetchPoints, 2000);
+        const interval = setInterval(fetchPoints, 5000);
 
-        // Cleanup: stopt interval bij unmount of als token verandert (bijv. uitloggen)
         return () => clearInterval(interval);
     }, [token]);
 

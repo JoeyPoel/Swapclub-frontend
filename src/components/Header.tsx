@@ -22,7 +22,6 @@ export default function Header(): JSX.Element {
 
 
     const { points } = useWalletPoints();
-    console.log("Header render, token:", token, "points:", points);
 
 
     return (
@@ -81,7 +80,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontWeight: '600',
     },
     loginBox: {
-        backgroundColor: theme.colors.primary,
+        backgroundColor: '#1E90FF',
         paddingVertical: 6,
         paddingHorizontal: 14,
         borderRadius: 20,

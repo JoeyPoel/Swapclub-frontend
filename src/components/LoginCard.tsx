@@ -7,7 +7,7 @@
     import Toast from "react-native-toast-message";
     import {StackNavigationProp} from "@react-navigation/stack";
     import {Icon, LockIcon, MailIcon} from "lucide-react-native";
-    import {loginCustomer} from "@/src/services/login";
+    import {getCustomer, loginCustomer} from "@/src/services/login";
     import { useAuth } from "@/src/components/AuthProvider";
 
 
@@ -32,6 +32,8 @@
                 // Voer login uit
                 await loginCustomer(values.email, values.password);
                 await refreshAuth();
+
+
 
                 // Toon succesbericht
                 Toast.show({

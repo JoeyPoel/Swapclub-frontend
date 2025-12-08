@@ -41,7 +41,8 @@ export default function ActivityHistory(): JSX.Element {
                 const data: IActivityItem[] = await getPointActivityByWalletId(pageNumber, PAGE_SIZE);
                 setItems(prev => [...prev, ...data]);
             } catch (err: any) {
-                console.error(err.message);
+                /* Tijdelijk uit voor demo */
+                // console.error(err.message);
             }
         } else {
             setItems([]);
