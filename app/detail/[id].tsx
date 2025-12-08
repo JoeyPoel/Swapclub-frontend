@@ -5,6 +5,7 @@ import ItemInformation from "@/src/components/ItemInformation";
 import { getProductById } from "@/src/services/catalog";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { IProductDetail } from "@/src/types/productDetail";
+import { formatBrandTier, formatCondition, formatDefectLevel, formatFabricTier, formatGender, formatProductState, formatSize, formatStatus } from "@/src/utils/formatters";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ArrowLeft, Car, CheckCircle, Clock, CoinsIcon, MapPin, Palette, Ruler, User } from "lucide-react-native";
 import React, { useEffect, useState } from 'react';
@@ -65,15 +66,15 @@ export default function DetailScreen() {
 
     const gradingEntries = [
         [
-            { label: 'Defect Level', value: product.grade?.defectLevel || 'N/A' },
-            { label: 'Condition', value: product.grade?.condition || 'N/A' },
+            { label: 'Defect Level', value: formatDefectLevel(product.grade?.defectLevel) },
+            { label: 'Condition', value: formatCondition(product.grade?.condition) },
         ],
         [
-            { label: 'Fabric Tier', value: product.grade?.fabricTier || 'N/A' },
-            { label: 'Brand Tier', value: product.grade?.brandTier || 'N/A' },
+            { label: 'Fabric Tier', value: formatFabricTier(product.grade?.fabricTier) },
+            { label: 'Brand Tier', value: formatBrandTier(product.grade?.brandTier) },
         ],
         [
-            { label: 'Product State', value: product.grade?.productState || 'N/A' },
+            { label: 'Product State', value: formatProductState(product.grade?.productState) },
         ]
     ];
 
@@ -95,10 +96,10 @@ export default function DetailScreen() {
 
                 <View style={styles.titleRow}>
                     <Text style={styles.title}>{product.name}</Text>
-                    <Text style={styles.condition}>{product.grade?.condition || 'Ungraded'}</Text>
+                    <Text style={styles.condition}>{formatCondition(product.grade?.condition) || 'Ungraded'}</Text>
                 </View>
 
-                <Text style={styles.brand}>by {product.brand}</Text>
+                <Text style={styles.brand}>by {product.brand} • {formatBrandTier(product.grade?.brandTier)}</Text>
 
                 <View style={styles.pointsRow}>
                     <CoinsIcon size={20} color={theme.colors.primary} />
@@ -107,12 +108,12 @@ export default function DetailScreen() {
 
                 <AttributeBox
                     entries={[
-                        { icon: Ruler, label: 'Size', value: product.size },
-                        { icon: Palette, label: 'Gender', value: product.gender },
+                        { icon: Ruler, label: 'Size', value: formatSize(product.size) },
+                        { icon: Palette, label: 'Gender', value: formatGender(product.gender) },
                     ]}
                 />
 
-                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${product.grade?.condition || 'ungraded'} item.`} />
+                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${formatCondition(product.grade?.condition) || 'ungraded'} item.`} />
 
                 <Text style={styles.itemInformationTitle}>Grading Information</Text>
                 <GradingInformation entries={gradingEntries} />
@@ -124,7 +125,7 @@ export default function DetailScreen() {
                         { icon: MapPin, label: 'Address', value: product.address },
                         { icon: User, label: 'Brought in by', value: product.wallet?.customer?.userName || product.wallet?.customer?.customerName || 'Unknown' },
                         { icon: Clock, label: 'Graded On', value: product.grade?.gradeDate ? new Date(product.grade.gradeDate).toLocaleDateString() : 'N/A' },
-                        { icon: CheckCircle, label: 'Status', value: product.status },
+                        { icon: CheckCircle, label: 'Status', value: formatStatus(product.status) },
                     ]}
                 />
 

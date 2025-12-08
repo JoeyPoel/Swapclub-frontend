@@ -8,6 +8,8 @@ export interface SpecFilters {
     gender?: Gender | 'All';
     size?: Size | 'All';
     condition?: Condition | 'All';
+    color?: string | 'All'; // Placeholder for now
+    price?: string | 'All'; // Placeholder for now
 }
 
 export const useCatalog = () => {
@@ -30,7 +32,7 @@ export const useCatalog = () => {
                 const data = await getAllProducts(
                     categoryParam,
                     specFilters.size === 'All' ? undefined : specFilters.size,
-                    undefined, 
+                    specFilters.condition === 'All' ? undefined : specFilters.condition,
                     specFilters.gender === 'All' ? undefined : specFilters.gender
                 );
                 setProducts(data);
@@ -44,7 +46,7 @@ export const useCatalog = () => {
         };
 
         loadProducts();
-    }, [selectedCategory, specFilters]);
+    }, [selectedCategory, specFilters.condition, specFilters.gender, specFilters.size]);
 
     const byCategory = products;
 
@@ -52,19 +54,7 @@ export const useCatalog = () => {
         byCategory.some((c) => c.licensePlate === i.licensePlate)
     );
 
-    const displayedProducts = bySearch.filter((item) => {
-        return Object.entries(specFilters).every(([key, value]) => {
-            if (value === 'All' || !value) return true;
-
-            let itemValue = (item as any)[key];
-
-            if (key === 'condition') {
-                itemValue = item.grade?.condition;
-            }
-
-            return itemValue === value;
-        });
-    });
+    const displayedProducts = bySearch;
 
     return {
         initialLoading,

@@ -1,0 +1,245 @@
+import { useTheme } from '@/src/theme/ThemeContext';
+import { Condition, Gender, Size } from "@/src/types/enums";
+import { formatCondition, formatGender, formatSize } from '@/src/utils/formatters';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Dimensions, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+const { width } = Dimensions.get('window');
+const SIDEBAR_WIDTH = width * 0.75;
+
+interface FilterSidebarProps {
+    visible: boolean;
+    onClose: () => void;
+    currentFilters: {
+        gender: Gender | 'All';
+        size: Size | 'All';
+        condition: Condition | 'All';
+        color?: string | 'All';
+        price?: string | 'All';
+    };
+    onApply: (filters: any) => void;
+    onClear: () => void;
+}
+
+interface AccordionSectionProps {
+    title: string;
+    expanded: boolean;
+    onToggle: () => void;
+    children: React.ReactNode;
+    selectedValue?: string;
+}
+
+const AccordionSection: React.FC<AccordionSectionProps> = ({ title, expanded, onToggle, children, selectedValue }) => {
+    const { theme } = useTheme();
+    return (
+        <View style={{ borderBottomWidth: 1, borderBottomColor: theme.colors.dropdownBorder }}>
+            <TouchableOpacity onPress={onToggle} style={styles.accordionHeader}>
+                <Text style={[styles.accordionTitle, { color: theme.colors.text }]}>{title.toUpperCase()}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    {selectedValue && (
+                        <Text style={[styles.optionText, { color: theme.colors.lightText, marginRight: 8 }]}>
+                            {selectedValue !== 'All' ? selectedValue : 'All'}
+                        </Text>
+                    )}
+                    <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={20} color={theme.colors.text} />
+                </View>
+            </TouchableOpacity>
+            {expanded && <View style={styles.accordionContent}>{children}</View>}
+        </View>
+    );
+};
+
+export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, currentFilters, onApply, onClear }) => {
+    const { theme } = useTheme();
+    const slideAnim = useRef(new Animated.Value(width)).current;
+
+    // Local state for filters before applying
+    const [localFilters, setLocalFilters] = useState(currentFilters);
+    const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
+        color: false,
+        gender: false, // Collapsed by default
+        size: false,
+        price: false,
+        condition: false,
+        sort: false
+    });
+
+    useEffect(() => {
+        if (visible) {
+            setLocalFilters(currentFilters); // Reset local state
+            setExpandedSections({
+                color: false,
+                gender: false,
+                size: false,
+                price: false,
+                condition: false,
+                sort: false
+            });
+            Animated.timing(slideAnim, {
+                toValue: 0, // Fully visible (no shift relative to right: 0)
+                duration: 300,
+                useNativeDriver: true,
+            }).start();
+        } else {
+            Animated.timing(slideAnim, {
+                toValue: width, // Fully hidden (shifted off screen)
+                duration: 300,
+                useNativeDriver: true,
+            }).start();
+        }
+    }, [visible, currentFilters]);
+
+    const handleClose = () => {
+        Animated.timing(slideAnim, {
+            toValue: width,
+            duration: 300,
+            useNativeDriver: true,
+        }).start(() => onClose());
+    };
+
+    const toggleSection = (section: string) => {
+        setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
+    };
+
+    const updateFilter = (key: string, value: any) => {
+        setLocalFilters(prev => ({ ...prev, [key]: value }));
+    };
+
+    const FilterOption = ({ label, selected, onPress }: { label: string, selected: boolean, onPress: () => void }) => (
+        <TouchableOpacity style={styles.optionRow} onPress={onPress}>
+            <Text style={[styles.optionText, { color: theme.colors.text, fontWeight: selected ? 'bold' : 'normal' }]}>{label}</Text>
+            {selected && <Ionicons name="checkmark" size={20} color={theme.colors.text} />}
+        </TouchableOpacity>
+    );
+
+    return (
+        <Modal transparent visible={visible} onRequestClose={handleClose} animationType="none">
+            <View style={styles.overlay}>
+                <TouchableOpacity style={styles.backdrop} onPress={handleClose} activeOpacity={1} />
+
+                <Animated.View style={[
+                    styles.sidebar,
+                    {
+                        backgroundColor: theme.colors.background,
+                        transform: [{ translateX: slideAnim }]
+                    }
+                ]}>
+                    <View style={styles.header}>
+                        <Text style={[styles.headerTitle, { color: theme.colors.text }]}>Filters</Text>
+                        <TouchableOpacity onPress={handleClose}>
+                            <Ionicons name="close" size={24} color={theme.colors.text} />
+                        </TouchableOpacity>
+                    </View>
+
+                    <ScrollView style={styles.content}>
+                        {/* KLEUR */}
+                        <AccordionSection
+                            title="Color"
+                            expanded={expandedSections.color}
+                            onToggle={() => toggleSection('color')}
+                        >
+                            <Text style={{ padding: 20, color: theme.colors.lightText }}>No colors available</Text>
+                        </AccordionSection>
+
+                        {/* GESLACHT */}
+                        <AccordionSection
+                            title="Gender"
+                            expanded={expandedSections.gender}
+                            onToggle={() => toggleSection('gender')}
+                            selectedValue={localFilters.gender === 'All' ? 'All' : formatGender(localFilters.gender as Gender)}
+                        >
+                            <FilterOption label="All" selected={localFilters.gender === 'All'} onPress={() => updateFilter('gender', 'All')} />
+                            <FilterOption label={formatGender(Gender.MALE)} selected={localFilters.gender === Gender.MALE} onPress={() => updateFilter('gender', Gender.MALE)} />
+                            <FilterOption label={formatGender(Gender.FEMALE)} selected={localFilters.gender === Gender.FEMALE} onPress={() => updateFilter('gender', Gender.FEMALE)} />
+                            <FilterOption label={formatGender(Gender.UNISEX)} selected={localFilters.gender === Gender.UNISEX} onPress={() => updateFilter('gender', Gender.UNISEX)} />
+                        </AccordionSection>
+
+                        {/* MAAT */}
+                        <AccordionSection
+                            title="Size"
+                            expanded={expandedSections.size}
+                            onToggle={() => toggleSection('size')}
+                            selectedValue={localFilters.size === 'All' ? 'All' : formatSize(localFilters.size as Size)}
+                        >
+                            <FilterOption label="All" selected={localFilters.size === 'All'} onPress={() => updateFilter('size', 'All')} />
+                            <FilterOption label={formatSize(Size.S)} selected={localFilters.size === Size.S} onPress={() => updateFilter('size', Size.S)} />
+                            <FilterOption label={formatSize(Size.M)} selected={localFilters.size === Size.M} onPress={() => updateFilter('size', Size.M)} />
+                            <FilterOption label={formatSize(Size.L)} selected={localFilters.size === Size.L} onPress={() => updateFilter('size', Size.L)} />
+                        </AccordionSection>
+
+                        {/* PRIJS */}
+                        <AccordionSection
+                            title="Price"
+                            expanded={expandedSections.price}
+                            onToggle={() => toggleSection('price')}
+                            selectedValue={localFilters.price as string}
+                        >
+                            <FilterOption label="All" selected={localFilters.price === 'All'} onPress={() => updateFilter('price', 'All')} />
+                            <FilterOption label="0 - 50" selected={localFilters.price === '0-50'} onPress={() => updateFilter('price', '0-50')} />
+                            <FilterOption label="50 - 100" selected={localFilters.price === '50-100'} onPress={() => updateFilter('price', '50-100')} />
+                            <FilterOption label="100+" selected={localFilters.price === '100+'} onPress={() => updateFilter('price', '100+')} />
+                        </AccordionSection>
+
+                        {/* CONDITIE */}
+                        <AccordionSection
+                            title="Condition"
+                            expanded={expandedSections.condition}
+                            onToggle={() => toggleSection('condition')}
+                            selectedValue={localFilters.condition === 'All' ? 'All' : formatCondition(localFilters.condition as Condition)}
+                        >
+                            <FilterOption label="All" selected={localFilters.condition === 'All'} onPress={() => updateFilter('condition', 'All')} />
+                            <FilterOption label={formatCondition(Condition.NEW)} selected={localFilters.condition === Condition.NEW} onPress={() => updateFilter('condition', Condition.NEW)} />
+                            <FilterOption label={formatCondition(Condition.LIKE_NEW)} selected={localFilters.condition === Condition.LIKE_NEW} onPress={() => updateFilter('condition', Condition.LIKE_NEW)} />
+                            <FilterOption label={formatCondition(Condition.USED)} selected={localFilters.condition === Condition.USED} onPress={() => updateFilter('condition', Condition.USED)} />
+                        </AccordionSection>
+
+                        {/* SORT (Placeholder) */}
+                        <AccordionSection
+                            title="Sort By"
+                            expanded={expandedSections.sort}
+                            onToggle={() => toggleSection('sort')}
+                        >
+                            <Text style={{ padding: 20, color: theme.colors.lightText }}>Sorting options coming soon...</Text>
+                        </AccordionSection>
+                    </ScrollView>
+
+                    <View style={[styles.footer, { borderTopColor: theme.colors.dropdownBorder }]}>
+                        <TouchableOpacity
+                            style={[styles.applyButton, { backgroundColor: theme.colors.text }]}
+                            onPress={() => {
+                                onApply(localFilters);
+                                handleClose();
+                            }}
+                        >
+                            <Text style={[styles.applyButtonText, { color: theme.colors.background }]}>Show Articles</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity style={styles.clearButton} onPress={onClear}>
+                            <Text style={[styles.clearButtonText, { color: theme.colors.lightText }]}>Clear Filters</Text>
+                        </TouchableOpacity>
+                    </View>
+                </Animated.View>
+            </View>
+        </Modal >
+    );
+};
+
+const styles = StyleSheet.create({
+    overlay: { flex: 1, flexDirection: 'row' },
+    backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
+    sidebar: { width: SIDEBAR_WIDTH, height: '100%', position: 'absolute', right: 0, top: 0, bottom: 0, shadowColor: "#000", shadowOffset: { width: -2, height: 0 }, shadowOpacity: 0.25, shadowRadius: 3.84, elevation: 5 },
+    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, paddingTop: 50 },
+    headerTitle: { fontSize: 16, fontWeight: 'bold' },
+    content: { flex: 1 },
+    accordionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 15, paddingHorizontal: 20 },
+    accordionTitle: { fontSize: 14, fontWeight: '600' },
+    accordionContent: { paddingBottom: 10 },
+    optionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 20 },
+    optionText: { fontSize: 14 },
+    footer: { padding: 20, borderTopWidth: 1 },
+    applyButton: { padding: 15, alignItems: 'center', marginBottom: 10 },
+    applyButtonText: { fontWeight: 'bold', fontSize: 14 },
+    clearButton: { padding: 15, alignItems: 'center', borderWidth: 1, borderColor: '#ccc' },
+    clearButtonText: { fontSize: 12, fontWeight: '600' }
+});

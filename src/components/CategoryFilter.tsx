@@ -62,14 +62,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
   },
   image: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     borderWidth: 2,
   },
   name: {
     marginTop: 6,
-    fontSize: 12,
+    fontSize: 10,
     textAlign: 'center',
   },
 });
