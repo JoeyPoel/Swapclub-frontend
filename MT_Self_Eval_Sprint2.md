@@ -58,15 +58,20 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
  - Database schema was not in line with the admin team, needed refactor
 
  ---
-|  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
-|---------|-------------|----------|---------|---------|
-| Rowen Zaal |   | | | |      
+|  Name       | Focus 1                   | Focus 2                  | Focus 3           | Focus 4                 |
+|---------|---------------------------|--------------------------|-------------------|-------------------------|
+| Rowen Zaal | Activity History (points) | Project Structural Setup | API Configuration | Technical Documentation |      
 
 #### Tops:
- - 
+ - Did the initial setup of the project, including navigation.
+ - Made sure to communicate with Admin team for current status or new developments.
+ - Created Controller > Service > Repository structure in the backend with classes.
+ - Looked at merge requests very carefully to spot potential bugs.
+ - Made sure the sprint board was up to date.
 
 #### Tips:
- -
+ - Could have spent more time writing tests, to make sure the code does what it is supposed to do.
+ - Could have asked other team members more to contribute to the technical documentation.
 
   ---
 |  Name       | Focus 1     | Focus 2  | Focus 3 | Focus 4 |
