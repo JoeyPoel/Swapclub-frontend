@@ -74,7 +74,7 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 | Abdullah Dasar | Events Front-end  | Events Back-End| Prisma model Events | Events Testing |      
 
 #### Tops:
- - Completed the firdt page of Events (front-end + back-end)
+ - Completed the first page of Events (front-end + back-end)
  - Communication with Swapclub
  - Structured and scheduled all Scrum meetings
  - Tests written for events app
