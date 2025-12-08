@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import {getTokenFromStorage} from "@/src/services/api";
-export const useAuth = () => {
+export const useAuthForProvider = () => {
     const [token, setToken] = useState<string | null>(null);
     const [loaded, setLoaded] = useState(false);
 

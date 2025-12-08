@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { getTokenFromStorage } from '@/src/services/api';
 import { getWalletPointsForLoggedInCustomer } from "@/src/services/wallet";
-import {useAuth} from "@/src/hooks/useAuth";
+import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
 
 
 
 export const useWalletPoints = () => {
-    const { token } = useAuth();
+    const { token } = useAuthForProvider();
     const [points, setPoints] = useState<number | null>(null);
 
     useEffect(() => {

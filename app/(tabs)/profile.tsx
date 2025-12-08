@@ -10,12 +10,12 @@ import { JSX } from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import Login from "@/src/components/LoginCard";
-import { useAuth } from "@/src/hooks/useAuth";
+import { useAuthForProvider } from "@/src/hooks/useAuthForProvider";
 
 export default function ProfileScreen(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { isLoggedIn } = useAuth();
+    const { isLoggedIn } = useAuthForProvider();
 
     return (
         <View style={styles.container}>

@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { useAuth as useAuthHook } from "@/src/hooks/useAuth";
+import { useAuthForProvider as useAuthHook } from "@/src/hooks/useAuthForProvider";
 import { AuthContextType } from "@/src/types/authContext"
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -11,6 +11,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
 export const useAuth = (): AuthContextType => {
     const ctx = useContext(AuthContext);
-    if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
+    if (!ctx) throw new Error("useAuthForProvider must be used inside AuthProvider");
     return ctx;
 };

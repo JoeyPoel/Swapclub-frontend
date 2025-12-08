@@ -7,7 +7,6 @@ import {SafeAreaView} from "react-native-safe-area-context";
 import Header from "@/src/components/Header";
 import Toast from "react-native-toast-message";
 import {AuthProvider} from "@/src/components/AuthProvider";
-// import {initDevToken} from "@/src/services/api";
 
 export default function RootLayout() {
     return (

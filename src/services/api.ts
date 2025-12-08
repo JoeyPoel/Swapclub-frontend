@@ -86,12 +86,5 @@ export async function setTokenManually(token: string): Promise<void> {
     }
 }
 
-//TODO: REMOVE LATER - DEVELOPMENT TESTING ONLY!
-// It works by pasting your JWT token in the .env.
-// This token setter should be called when login functionality is created.
-// export async function initDevToken(): Promise<void> {
-//     const token: string | undefined = process.env.EXPO_PUBLIC_DEV_TOKEN
-//     if (token) await setTokenManually(token);
-// }
 
 export default api;
