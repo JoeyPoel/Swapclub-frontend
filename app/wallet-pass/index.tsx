@@ -1,8 +1,8 @@
 import {JSX} from "react/jsx-runtime";
-import {StyleSheet, View, Text, Button} from "react-native";
+import {StyleSheet, View, Text} from "react-native";
 import {useTheme} from "@/src/theme/ThemeContext";
 import QRCode from "react-native-qrcode-svg";
-import {router} from "expo-router";
+import BackButton from "@/src/components/BackButton";
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
@@ -21,21 +21,25 @@ export default function WalletPassScreen(): JSX.Element {
 
     return (
         <View style={styles.container}>
-            <Button
-                title={"back"}
-                onPress={() => router.back()}
-            />
+            <BackButton />
             <Text style={styles.title}>TheSwapClub</Text>
             <Text style={styles.subtitle}>Member Pass</Text>
 
-            <View style={styles.section}>
-                <View style={styles.nameCredentials}>
-                    <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
-                </View>
+            <View style={styles.nameCredentials}>
+                <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
             </View>
 
             <View style={styles.section}>
                 <Text style={styles.name}>{name}</Text>
+            </View>
+
+            <View style={styles.qrWrapper}>
+                <QRCode
+                    value="https://github.com/rowen-z"
+                    size={220}
+                    backgroundColor="transparent"
+                    color={theme.colors.text}
+                />
             </View>
 
             <View style={styles.infoRow}>
@@ -49,15 +53,6 @@ export default function WalletPassScreen(): JSX.Element {
                     <Text style={styles.value}>January</Text>
                 </View>
             </View>
-
-            <View style={styles.qrWrapper}>
-                <QRCode
-                    value="https://github.com/rowen-z"
-                    size={220}
-                    backgroundColor="transparent"
-                    color={theme.colors.text}
-                />
-            </View>
         </View>
     );
 }
@@ -65,8 +60,7 @@ export default function WalletPassScreen(): JSX.Element {
 const createStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
-        paddingHorizontal: 20,
-        paddingVertical: 40,
+        padding: 16,
         backgroundColor: theme.colors.background,
         alignItems: "center",
         gap: 12,
@@ -98,7 +92,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         justifyContent: "center",
     },
     credText: {
-        color: theme.colors.text,
+        color: theme.colors.background,
         fontWeight: "600",
         fontSize: 18,
     },

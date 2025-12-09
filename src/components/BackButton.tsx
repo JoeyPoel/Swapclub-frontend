@@ -26,5 +26,6 @@ export default function BackButton() {
 const styles = StyleSheet.create({
     button: {
         alignSelf: "flex-start",
+        marginBottom: 12,
     },
 });
