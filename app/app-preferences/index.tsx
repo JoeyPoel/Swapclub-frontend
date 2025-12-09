@@ -6,14 +6,14 @@ import { useTheme} from "@/src/theme/ThemeContext";
 import {logoutCustomer} from "@/src/services/login";
 import Toast from "react-native-toast-message";
 import {useAuth} from "@/src/components/AuthProvider";
+import {router} from "expo-router";
 
 export default function AppPreferencesScreen() {
     const { theme, toggleTheme, mode } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation();
     const { refreshAuth } = useAuth();
 
-    const handleBack = () => navigation.goBack();
+    const handleBack = () => router.back();
 
     const handleLogout = async () => {
         await logoutCustomer(); // token verwijderen

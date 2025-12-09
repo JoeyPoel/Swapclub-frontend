@@ -1,19 +1,41 @@
 import {JSX} from "react/jsx-runtime";
-import {StyleSheet, View, Text} from "react-native";
+import {StyleSheet, View, Text, Button} from "react-native";
 import {useTheme} from "@/src/theme/ThemeContext";
 import QRCode from "react-native-qrcode-svg";
+import {router} from "expo-router";
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
     const styles = createStyles(theme);
+    const name = "Alex Johnson";
+
+    function formatNameCredentials(name: string): string {
+        const names: string[] = name.trim().split(/\s+/);
+
+        if (names.length === 0) return "";
+
+        const firstLetter: string = names[0][0] ?? "";
+        const lastLetter: string = names.length > 1 ? names[names.length - 1][0] : "";
+        return (firstLetter + lastLetter).toUpperCase();
+    }
 
     return (
         <View style={styles.container}>
+            <Button
+                title={"back"}
+                onPress={() => router.back()}
+            />
             <Text style={styles.title}>TheSwapClub</Text>
             <Text style={styles.subtitle}>Member Pass</Text>
 
             <View style={styles.section}>
-                <Text style={styles.name}>Alex Johnson</Text>
+                <View style={styles.nameCredentials}>
+                    <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
+                </View>
+            </View>
+
+            <View style={styles.section}>
+                <Text style={styles.name}>{name}</Text>
             </View>
 
             <View style={styles.infoRow}>
@@ -63,6 +85,19 @@ const createStyles = (theme: any) => StyleSheet.create({
         marginBottom: 20,
     },
     name: {
+        color: theme.colors.text,
+        fontWeight: "600",
+        fontSize: 18,
+    },
+    nameCredentials: {
+        backgroundColor: theme.colors.primary,
+        aspectRatio: 1,
+        height: 68,
+        borderRadius: 50,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    credText: {
         color: theme.colors.text,
         fontWeight: "600",
         fontSize: 18,
