@@ -1,6 +1,6 @@
 import {ThemeProvider, useTheme} from '@/src/theme/ThemeContext';
 import { Slot } from 'expo-router';
-import React, {useEffect} from 'react';
+import React, {StrictMode, useEffect} from 'react';
 import {Platform, StatusBar} from "react-native";
 import * as NavigationBar from 'expo-navigation-bar';
 import {SafeAreaView} from "react-native-safe-area-context";
@@ -10,11 +10,13 @@ import {AuthProvider} from "@/src/components/AuthProvider";
 
 export default function RootLayout() {
     return (
-        <AuthProvider>
-            <ThemeProvider>
-                <RootLayoutInner />
-            </ThemeProvider>
-        </AuthProvider>
+        <StrictMode>
+            <AuthProvider>
+                <ThemeProvider>
+                    <RootLayoutInner />
+                </ThemeProvider>
+            </AuthProvider>
+        </StrictMode>
     );
 }
 
