@@ -24,9 +24,9 @@ export const useWalletPoints = () => {
         // Direct fetch
         fetchPoints();
 
-        const interval = setInterval(fetchPoints, 5000);
+        // const interval = setInterval(fetchPoints, 5000);
 
-        return () => clearInterval(interval);
+        // return () => clearInterval(interval);
     }, [token]);
 
     return { points };

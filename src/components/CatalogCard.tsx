@@ -16,7 +16,9 @@ interface CatalogCardProps {
   grade?: string;
   onCardPress?: () => void;
   onActionPress?: () => void;
-  onLikePress?: (liked: boolean) => void;
+  onLikePress?: (id: string, liked: boolean) => void;
+  isLiked?: boolean;
+  productId?: string;
 }
 
 export default function CatalogCard({
@@ -30,14 +32,22 @@ export default function CatalogCard({
   grade,
   onActionPress,
   onLikePress,
+  isLiked = false,
+  productId,
 }: CatalogCardProps): JSX.Element {
   const { theme } = useTheme();
-  const [liked, setLiked] = useState(false);
+  // Initialize state from prop, but also update it if prop changes (optional, but good for sync)
+  const [liked, setLiked] = useState(isLiked);
+
+  // Sync internal state if prop changes
+  React.useEffect(() => {
+    setLiked(isLiked);
+  }, [isLiked]);
 
   const handleLikePress = () => {
     const newLiked = !liked;
     setLiked(newLiked);
-    if (onLikePress) onLikePress(newLiked);
+    if (onLikePress && productId) onLikePress(productId, newLiked);
   };
 
   return (
@@ -51,8 +61,8 @@ export default function CatalogCard({
           </View>
           <TouchableOpacity
             style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
-            activeOpacity={1}
             onPress={handleLikePress}
+            activeOpacity={1}
           >
             <FontAwesome name={liked ? 'heart' : 'heart-o'} size={20} color={liked ? 'red' : theme.colors.text} />
           </TouchableOpacity>

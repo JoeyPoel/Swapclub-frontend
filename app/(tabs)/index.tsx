@@ -4,7 +4,6 @@ import SearchBar from "@/src/components/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
-import { getAllProducts } from "@/src/services/catalog";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
 import React from 'react';
@@ -28,6 +27,7 @@ export default function CatalogScreen() {
         setSearchResults,
         setSpecFilters,
         byCategory,
+        handleLikeToggle,
     } = useCatalog();
 
     if (initialLoading) {
@@ -84,6 +84,9 @@ export default function CatalogScreen() {
                             grade={item.grade?.condition || 'Unknown'} // Mapped nested condition
                             thumbnail={item.pictures && item.pictures.length > 0 ? { uri: item.pictures[0] } : require('../../assets/images/productExample.png')}
                             onActionPress={() => router.push(Routes.DETAIL(item.licensePlate))}
+                            isLiked={item.isLiked}
+                            productId={item.licensePlate}
+                            onLikePress={(id, liked) => handleLikeToggle(id, liked)}
                         />
                     </View>
                 )}
