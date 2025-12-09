@@ -39,8 +39,8 @@ function RootLayoutInner() {
             <Header />
             <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="(tabs)" />
-                <Stack.Screen name="wallet-pass" />
-                <Stack.Screen name="app-preferences" />
+                <Stack.Screen name="wallet-pass/index" />
+                <Stack.Screen name="app-preferences/index" />
             </Stack>
             <Toast topOffset={50} />
         </SafeAreaView>
