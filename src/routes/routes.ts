@@ -1,5 +1,6 @@
 export const Routes = {
     CATALOG: "/",
+    LOGIN_CUSTOMER: "/login",
     DETAIL: (id: string) => `/detail/${id}` as "/detail/[id]",
     EVENTS: "/events",
     INFO: "/info",

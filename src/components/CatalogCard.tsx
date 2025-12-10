@@ -1,7 +1,7 @@
 import { useTheme } from '@/src/theme/ThemeContext';
 import { FontAwesome } from '@expo/vector-icons';
 import { CoinsIcon } from "lucide-react-native";
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { JSX } from 'react/jsx-runtime';
 
@@ -16,7 +16,9 @@ interface CatalogCardProps {
   grade?: string;
   onCardPress?: () => void;
   onActionPress?: () => void;
-  onLikePress?: (liked: boolean) => void;
+  onLikePress?: (id: string) => void;
+  isLiked?: boolean;
+  productId?: string;
 }
 
 export default function CatalogCard({
@@ -30,14 +32,14 @@ export default function CatalogCard({
   grade,
   onActionPress,
   onLikePress,
+  isLiked = false,
+  productId,
 }: CatalogCardProps): JSX.Element {
   const { theme } = useTheme();
-  const [liked, setLiked] = useState(false);
 
   const handleLikePress = () => {
-    const newLiked = !liked;
-    setLiked(newLiked);
-    if (onLikePress) onLikePress(newLiked);
+    // Pass the productId if available
+    if (onLikePress && productId) onLikePress(productId);
   };
 
   return (
@@ -51,10 +53,10 @@ export default function CatalogCard({
           </View>
           <TouchableOpacity
             style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
-            activeOpacity={1}
             onPress={handleLikePress}
+            activeOpacity={1}
           >
-            <FontAwesome name={liked ? 'heart' : 'heart-o'} size={20} color={liked ? 'red' : theme.colors.text} />
+            <FontAwesome name={isLiked ? 'heart' : 'heart-o'} size={20} color={isLiked ? 'red' : theme.colors.text} />
           </TouchableOpacity>
           <View style={[styles.banner, { backgroundColor: theme.colors.primary }]}>
             <Text style={[styles.bannerText, { color: theme.colors.background }]}>{grade}</Text>
