@@ -1,20 +1,18 @@
 import * as React from 'react';
-import {StyleSheet, View} from "react-native";
+import {Button, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
+import {router} from "expo-router";
+import {Routes} from "@/src/routes/routes";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { token } = useAuthForProvider();
-
-    const { points } = useWalletPoints();
-
-
-
+    const  points  = useWalletPoints();
 
     return (
     <Card style={styles.card}>
@@ -32,8 +30,11 @@ const MyWallet = () => {
                 subtitleStyle={styles.subTitle}
 
             />
-
         </View>
+        <Button
+            title={"View Wallet Pass"}
+            onPress={() => router.push(Routes.WALLET_PASS)}
+        />
     </Card>
     );
 };
