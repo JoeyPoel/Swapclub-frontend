@@ -1,19 +1,18 @@
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import { ArrowLeft } from 'lucide-react-native';
 import React from 'react';
-import {Pressable, StyleSheet, Switch, Text, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, Switch, Text, TouchableOpacity, View} from 'react-native';
 import { useTheme} from "@/src/theme/ThemeContext";
 import {logoutCustomer} from "@/src/services/login";
 import Toast from "react-native-toast-message";
 import {useAuth} from "@/src/components/AuthProvider";
+import {router} from "expo-router";
+import BackButton from "@/src/components/BackButton";
 
 export default function AppPreferencesScreen() {
     const { theme, toggleTheme, mode } = useTheme();
     const styles = createStyles(theme);
-    const navigation = useNavigation();
     const { refreshAuth } = useAuth();
 
-    const handleBack = () => navigation.goBack();
+    const handleBack = () => router.back();
 
     const handleLogout = async () => {
         await logoutCustomer(); // token verwijderen
@@ -30,12 +29,7 @@ export default function AppPreferencesScreen() {
 
     return (
         <View style={styles.container}>
-            <Pressable onPress={handleBack} style={styles.backButton}>
-                <View style={styles.rowCenter}>
-                    <ArrowLeft size={16} color={theme.colors.background} />
-                    <Text style={styles.backButtonText}>Back</Text>
-                </View>
-            </Pressable>
+            <BackButton />
 
             <Text style={styles.header}>App Preferences</Text>
 

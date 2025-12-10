@@ -1,20 +1,25 @@
-import {ThemeProvider, useTheme} from '@/src/theme/ThemeContext';
-import { Slot } from 'expo-router';
-import React, {useEffect} from 'react';
-import {Platform, StatusBar} from "react-native";
-import * as NavigationBar from 'expo-navigation-bar';
-import {SafeAreaView} from "react-native-safe-area-context";
+import { AuthProvider } from "@/src/components/AuthProvider";
 import Header from "@/src/components/Header";
+import { ModalProvider } from "@/src/components/ModalProvider";
+import { ThemeProvider, useTheme } from '@/src/theme/ThemeContext';
+import * as NavigationBar from 'expo-navigation-bar';
+import { Stack } from 'expo-router';
+import React, { StrictMode, useEffect } from 'react';
+import { Platform, StatusBar } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import {AuthProvider} from "@/src/components/AuthProvider";
 
 export default function RootLayout() {
     return (
-        <AuthProvider>
-            <ThemeProvider>
-                <RootLayoutInner />
-            </ThemeProvider>
-        </AuthProvider>
+        <StrictMode>
+            <AuthProvider>
+                <ThemeProvider>
+                    <ModalProvider>
+                        <RootLayoutInner />
+                    </ModalProvider>
+                </ThemeProvider>
+            </AuthProvider>
+        </StrictMode>
     );
 }
 
@@ -35,7 +40,12 @@ function RootLayoutInner() {
         <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
             <StatusBar barStyle={mode === 'light' ? 'dark-content' : 'light-content'} />
             <Header />
-            <Slot />
+            <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="wallet-pass/index" />
+                <Stack.Screen name="app-preferences/index" />
+                <Stack.Screen name="login/index" />
+            </Stack>
             <Toast topOffset={50} />
         </SafeAreaView>
     );
