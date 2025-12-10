@@ -8,7 +8,8 @@ export interface SpecFilters {
     size?: Size | 'All';
     condition?: Condition | 'All';
     color?: string | 'All'; // Placeholder for now
-    price?: string | 'All'; // Placeholder for now
+    minPrice?: string;
+    maxPrice?: string;
 }
 
 export const useCatalog = () => {

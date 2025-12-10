@@ -5,7 +5,6 @@ import SearchBar from "@/src/components/CatalogScreen/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
-import { getAllProducts } from "@/src/services/catalog";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
 import { Grid3x3, LayoutGrid, Rows, SlidersHorizontal } from 'lucide-react-native';
@@ -58,7 +57,9 @@ export default function CatalogScreen() {
         setSpecFilters({
             gender: 'All',
             size: 'All',
-            condition: 'All'
+            condition: 'All',
+            minPrice: '',
+            maxPrice: ''
         });
     };
 
@@ -162,6 +163,8 @@ export default function CatalogScreen() {
                     gender: specFilters?.gender ?? 'All',
                     size: specFilters?.size ?? 'All',
                     condition: specFilters?.condition ?? 'All',
+                    minPrice: specFilters?.minPrice ?? '',
+                    maxPrice: specFilters?.maxPrice ?? '',
                     ...specFilters
                 }}
                 onApply={handleApplyFilters}

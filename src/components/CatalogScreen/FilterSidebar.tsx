@@ -2,8 +2,8 @@ import { useTheme } from '@/src/theme/ThemeContext';
 import { Condition, Gender, Size } from "@/src/types/enums";
 import { formatCondition, formatGender, formatSize } from '@/src/utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Dimensions, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+import { Animated, Dimensions, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width } = Dimensions.get('window');
 const SIDEBAR_WIDTH = width * 0.75;
@@ -16,7 +16,8 @@ interface FilterSidebarProps {
         size: Size | 'All';
         condition: Condition | 'All';
         color?: string | 'All';
-        price?: string | 'All';
+        minPrice?: string;
+        maxPrice?: string;
     };
     onApply: (filters: any) => void;
     onClear: () => void;
@@ -50,61 +51,19 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({ title, expanded, on
     );
 };
 
+import { useFilterSidebar } from '@/src/hooks/useFilterSidebar';
+
 export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, currentFilters, onApply, onClear }) => {
     const { theme } = useTheme();
-    const slideAnim = useRef(new Animated.Value(width)).current;
 
-    // Local state for filters before applying
-    const [localFilters, setLocalFilters] = useState(currentFilters);
-    const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
-        color: false,
-        gender: false, // Collapsed by default
-        size: false,
-        price: false,
-        condition: false,
-        sort: false
-    });
-
-    useEffect(() => {
-        if (visible) {
-            setLocalFilters(currentFilters); // Reset local state
-            setExpandedSections({
-                color: false,
-                gender: false,
-                size: false,
-                price: false,
-                condition: false,
-                sort: false
-            });
-            Animated.timing(slideAnim, {
-                toValue: 0, // Fully visible (no shift relative to right: 0)
-                duration: 300,
-                useNativeDriver: true,
-            }).start();
-        } else {
-            Animated.timing(slideAnim, {
-                toValue: width, // Fully hidden (shifted off screen)
-                duration: 300,
-                useNativeDriver: true,
-            }).start();
-        }
-    }, [visible, currentFilters]);
-
-    const handleClose = () => {
-        Animated.timing(slideAnim, {
-            toValue: width,
-            duration: 300,
-            useNativeDriver: true,
-        }).start(() => onClose());
-    };
-
-    const toggleSection = (section: string) => {
-        setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
-    };
-
-    const updateFilter = (key: string, value: any) => {
-        setLocalFilters(prev => ({ ...prev, [key]: value }));
-    };
+    const {
+        slideAnim,
+        localFilters,
+        expandedSections,
+        handleClose,
+        toggleSection,
+        updateFilter
+    } = useFilterSidebar({ visible, onClose, currentFilters });
 
     const FilterOption = ({ label, selected, onPress }: { label: string, selected: boolean, onPress: () => void }) => (
         <TouchableOpacity style={styles.optionRow} onPress={onPress}>
@@ -133,7 +92,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                     </View>
 
                     <ScrollView style={styles.content}>
-                        {/* KLEUR */}
+                        {/* COLOR */}
                         <AccordionSection
                             title="Color"
                             expanded={expandedSections.color}
@@ -142,7 +101,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             <Text style={{ padding: 20, color: theme.colors.lightText }}>No colors available</Text>
                         </AccordionSection>
 
-                        {/* GESLACHT */}
+                        {/* GENDER */}
                         <AccordionSection
                             title="Gender"
                             expanded={expandedSections.gender}
@@ -155,7 +114,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             <FilterOption label={formatGender(Gender.UNISEX)} selected={localFilters.gender === Gender.UNISEX} onPress={() => updateFilter('gender', Gender.UNISEX)} />
                         </AccordionSection>
 
-                        {/* MAAT */}
+                        {/* SIZE */}
                         <AccordionSection
                             title="Size"
                             expanded={expandedSections.size}
@@ -168,20 +127,62 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             <FilterOption label={formatSize(Size.L)} selected={localFilters.size === Size.L} onPress={() => updateFilter('size', Size.L)} />
                         </AccordionSection>
 
-                        {/* PRIJS */}
+                        {/* PRICE */}
                         <AccordionSection
                             title="Price"
                             expanded={expandedSections.price}
                             onToggle={() => toggleSection('price')}
-                            selectedValue={localFilters.price as string}
+                            selectedValue={
+                                localFilters.minPrice && localFilters.maxPrice
+                                    ? `${localFilters.minPrice} - ${localFilters.maxPrice}`
+                                    : localFilters.minPrice
+                                        ? `Min ${localFilters.minPrice}`
+                                        : localFilters.maxPrice
+                                            ? `Max ${localFilters.maxPrice}`
+                                            : 'All'
+                            }
                         >
-                            <FilterOption label="All" selected={localFilters.price === 'All'} onPress={() => updateFilter('price', 'All')} />
-                            <FilterOption label="0 - 50" selected={localFilters.price === '0-50'} onPress={() => updateFilter('price', '0-50')} />
-                            <FilterOption label="50 - 100" selected={localFilters.price === '50-100'} onPress={() => updateFilter('price', '50-100')} />
-                            <FilterOption label="100+" selected={localFilters.price === '100+'} onPress={() => updateFilter('price', '100+')} />
+                            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 10 }}>
+                                <View style={{ flex: 1, marginRight: 10 }}>
+                                    <Text style={{ marginBottom: 5, color: theme.colors.text }}>Min Points</Text>
+                                    <TextInput
+                                        style={{
+                                            borderWidth: 1,
+                                            borderColor: theme.colors.dropdownBorder,
+                                            borderRadius: 8,
+                                            padding: 10,
+                                            color: theme.colors.text,
+                                            backgroundColor: theme.colors.cardBackground
+                                        }}
+                                        placeholder="Min"
+                                        placeholderTextColor={theme.colors.lightText}
+                                        keyboardType="numeric"
+                                        value={localFilters.minPrice}
+                                        onChangeText={(text) => updateFilter('minPrice', text)}
+                                    />
+                                </View>
+                                <View style={{ flex: 1, marginLeft: 10 }}>
+                                    <Text style={{ marginBottom: 5, color: theme.colors.text }}>Max Points</Text>
+                                    <TextInput
+                                        style={{
+                                            borderWidth: 1,
+                                            borderColor: theme.colors.dropdownBorder,
+                                            borderRadius: 8,
+                                            padding: 10,
+                                            color: theme.colors.text,
+                                            backgroundColor: theme.colors.cardBackground
+                                        }}
+                                        placeholder="Max"
+                                        placeholderTextColor={theme.colors.lightText}
+                                        keyboardType="numeric"
+                                        value={localFilters.maxPrice}
+                                        onChangeText={(text) => updateFilter('maxPrice', text)}
+                                    />
+                                </View>
+                            </View>
                         </AccordionSection>
 
-                        {/* CONDITIE */}
+                        {/* CONDITION */}
                         <AccordionSection
                             title="Condition"
                             expanded={expandedSections.condition}
