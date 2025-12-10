@@ -38,7 +38,6 @@ export default function WalletPassScreen(): JSX.Element {
                     <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
                 </View>
 
-
                 <Text style={styles.name}>{name}</Text>
 
                 <View style={styles.qrWrapper}>
@@ -48,6 +47,10 @@ export default function WalletPassScreen(): JSX.Element {
                         backgroundColor="transparent"
                         ecl="H"
                         color={theme.colors.text}
+                        logo={theme.mode == "light" ? require("@/assets/images/logo_light.svg") : require("@/assets/images/logo_dark.svg")}
+                        logoSize={35}
+                        logoBackgroundColor={theme.colors.background}
+                        logoBorderRadius={30}
                     />
                 </View>
 
