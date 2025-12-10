@@ -1,13 +1,13 @@
     import * as React from 'react';
-    import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
+    import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
     import { useTheme } from '@/src/theme/ThemeContext';
     import {Formik} from "formik";
     import * as yup from 'yup';
     import {CommonActions, useNavigation} from "@react-navigation/native";
     import Toast from "react-native-toast-message";
     import {StackNavigationProp} from "@react-navigation/stack";
-    import {Icon, LockIcon, MailIcon} from "lucide-react-native";
-    import {getCustomer, loginCustomer} from "@/src/services/login";
+    import {LockIcon, MailIcon} from "lucide-react-native";
+    import {loginCustomer} from "@/src/services/login";
     import { useAuth } from "@/src/components/AuthProvider";
 
 
@@ -114,7 +114,7 @@
                             </TouchableOpacity>
                             <TouchableOpacity >
                                 <Text style={styles.signUp}>
-                                    Don't have an account? <Text style={styles.signUpLink}>Sign Up</Text>
+                                    Don&apos;t have an account? <Text style={styles.signUpLink}>Sign Up</Text>
                                 </Text>
                             </TouchableOpacity>
                         </>
