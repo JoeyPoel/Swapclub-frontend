@@ -1,3 +1,4 @@
+import { getBrands, getColors, getSubCategories } from "@/src/services/catalog";
 import { Condition, Gender, Size } from "@/src/types/enums";
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Dimensions } from 'react-native';
@@ -11,17 +12,22 @@ interface UseFilterSidebarProps {
         gender: Gender | 'All';
         size: Size | 'All';
         condition: Condition | 'All';
-        color?: string | 'All';
+        colors?: string[];
+        brands?: string[];
+        subCategories?: string[];
         minPrice?: string;
         maxPrice?: string;
     };
+    selectedCategory?: string;
 }
 
-export const useFilterSidebar = ({ visible, onClose, currentFilters }: UseFilterSidebarProps) => {
+export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCategory }: UseFilterSidebarProps) => {
     const slideAnim = useRef(new Animated.Value(width)).current;
     const [localFilters, setLocalFilters] = useState(currentFilters);
     const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
         color: false,
+        brand: false,
+        subCategory: false,
         gender: false,
         size: false,
         price: false,
@@ -29,17 +35,43 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters }: UseFilter
         sort: false
     });
 
+    const [availableColors, setAvailableColors] = useState<string[]>([]);
+    const [availableBrands, setAvailableBrands] = useState<string[]>([]);
+    const [availableSubCategories, setAvailableSubCategories] = useState<string[]>([]);
+
     useEffect(() => {
         if (visible) {
             setLocalFilters(currentFilters);
             setExpandedSections({
                 color: false,
+                brand: false,
+                subCategory: false,
                 gender: false,
                 size: false,
                 price: false,
                 condition: false,
                 sort: false
             });
+
+            // Fetch available options
+            const fetchOptions = async () => {
+                try {
+                    const [colors, brands] = await Promise.all([getColors(), getBrands()]);
+                    setAvailableColors(colors);
+                    setAvailableBrands(brands); // Assuming brands are also strings
+
+                    if (selectedCategory && selectedCategory !== 'all') {
+                        const subs = await getSubCategories(selectedCategory);
+                        setAvailableSubCategories(subs);
+                    } else {
+                        setAvailableSubCategories([]);
+                    }
+                } catch (error) {
+                    console.error("Failed to fetch filter options", error);
+                }
+            };
+            fetchOptions();
+
             Animated.timing(slideAnim, {
                 toValue: 0,
                 duration: 300,
@@ -52,7 +84,7 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters }: UseFilter
                 useNativeDriver: true,
             }).start();
         }
-    }, [visible, currentFilters]);
+    }, [visible, currentFilters, selectedCategory]);
 
     const handleClose = () => {
         Animated.timing(slideAnim, {
@@ -70,12 +102,27 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters }: UseFilter
         setLocalFilters(prev => ({ ...prev, [key]: value }));
     };
 
+    const toggleFilterItem = (key: 'colors' | 'brands' | 'subCategories', value: string) => {
+        setLocalFilters(prev => {
+            const list = prev[key] || [];
+            if (list.includes(value)) {
+                return { ...prev, [key]: list.filter(item => item !== value) };
+            } else {
+                return { ...prev, [key]: [...list, value] };
+            }
+        });
+    };
+
     return {
         slideAnim,
         localFilters,
         expandedSections,
         handleClose,
         toggleSection,
-        updateFilter
+        updateFilter,
+        toggleFilterItem,
+        availableColors,
+        availableBrands,
+        availableSubCategories
     };
 };

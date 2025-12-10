@@ -7,7 +7,9 @@ export interface SpecFilters {
     gender?: Gender | 'All';
     size?: Size | 'All';
     condition?: Condition | 'All';
-    color?: string | 'All'; // Placeholder for now
+    colors?: string[];
+    brands?: string[];
+    subCategories?: string[];
     minPrice?: string;
     maxPrice?: string;
 }
@@ -26,12 +28,20 @@ export const useCatalog = () => {
             try {
                 setLoading(true);
                 const categoryParam = selectedCategory === 'all' ? undefined : selectedCategory;
-                const data = await getAllProducts(
-                    categoryParam,
-                    specFilters.size === 'All' ? undefined : specFilters.size,
-                    specFilters.condition === 'All' ? undefined : specFilters.condition,
-                    specFilters.gender === 'All' ? undefined : specFilters.gender
-                );
+
+                const filters = {
+                    category: categoryParam,
+                    size: specFilters.size === 'All' ? undefined : specFilters.size,
+                    condition: specFilters.condition === 'All' ? undefined : specFilters.condition,
+                    gender: specFilters.gender === 'All' ? undefined : specFilters.gender,
+                    colors: specFilters.colors?.length ? specFilters.colors : undefined,
+                    brands: specFilters.brands?.length ? specFilters.brands : undefined,
+                    subCategories: specFilters.subCategories?.length ? specFilters.subCategories : undefined,
+                    minPrice: specFilters.minPrice ? Number(specFilters.minPrice) : undefined,
+                    maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
+                };
+
+                const data = await getAllProducts(filters);
                 setProducts(data);
                 setSearchResults(data);
             } catch (error) {
@@ -43,7 +53,7 @@ export const useCatalog = () => {
         };
 
         loadProducts();
-    }, [selectedCategory, specFilters.condition, specFilters.gender, specFilters.size]);
+    }, [selectedCategory, specFilters]);
 
     const byCategory = products;
 

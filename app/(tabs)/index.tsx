@@ -58,6 +58,9 @@ export default function CatalogScreen() {
             gender: 'All',
             size: 'All',
             condition: 'All',
+            colors: [],
+            brands: [],
+            subCategories: [],
             minPrice: '',
             maxPrice: ''
         });
@@ -163,12 +166,15 @@ export default function CatalogScreen() {
                     gender: specFilters?.gender ?? 'All',
                     size: specFilters?.size ?? 'All',
                     condition: specFilters?.condition ?? 'All',
+                    colors: specFilters?.colors ?? [],
+                    brands: specFilters?.brands ?? [],
+                    subCategories: specFilters?.subCategories ?? [],
                     minPrice: specFilters?.minPrice ?? '',
                     maxPrice: specFilters?.maxPrice ?? '',
-                    ...specFilters
                 }}
                 onApply={handleApplyFilters}
                 onClear={handleClearFilters}
+                selectedCategory={selectedCategory === 'all' ? undefined : selectedCategory}
             />
         </View>
     );

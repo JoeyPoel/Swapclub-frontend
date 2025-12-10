@@ -8,6 +8,8 @@ import { Animated, Dimensions, Modal, ScrollView, StyleSheet, Text, TextInput, T
 const { width } = Dimensions.get('window');
 const SIDEBAR_WIDTH = width * 0.75;
 
+// ... imports
+
 interface FilterSidebarProps {
     visible: boolean;
     onClose: () => void;
@@ -15,12 +17,15 @@ interface FilterSidebarProps {
         gender: Gender | 'All';
         size: Size | 'All';
         condition: Condition | 'All';
-        color?: string | 'All';
+        colors?: string[];
+        brands?: string[];
+        subCategories?: string[];
         minPrice?: string;
         maxPrice?: string;
     };
     onApply: (filters: any) => void;
     onClear: () => void;
+    selectedCategory?: string;
 }
 
 interface AccordionSectionProps {
@@ -53,7 +58,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({ title, expanded, on
 
 import { useFilterSidebar } from '@/src/hooks/useFilterSidebar';
 
-export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, currentFilters, onApply, onClear }) => {
+export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, currentFilters, onApply, onClear, selectedCategory }) => {
     const { theme } = useTheme();
 
     const {
@@ -62,10 +67,22 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
         expandedSections,
         handleClose,
         toggleSection,
-        updateFilter
-    } = useFilterSidebar({ visible, onClose, currentFilters });
+        updateFilter,
+        toggleFilterItem,
+        availableColors,
+        availableBrands,
+        availableSubCategories
+    } = useFilterSidebar({ visible, onClose, currentFilters, selectedCategory });
 
     const FilterOption = ({ label, selected, onPress }: { label: string, selected: boolean, onPress: () => void }) => (
+        <TouchableOpacity style={styles.optionRow} onPress={onPress}>
+            <Text style={[styles.optionText, { color: theme.colors.text, fontWeight: selected ? 'bold' : 'normal' }]}>{label}</Text>
+            {selected && <Ionicons name="checkbox" size={20} color={theme.colors.text} />}
+            {!selected && <Ionicons name="square-outline" size={20} color={theme.colors.text} />}
+        </TouchableOpacity>
+    );
+
+    const RadioOption = ({ label, selected, onPress }: { label: string, selected: boolean, onPress: () => void }) => (
         <TouchableOpacity style={styles.optionRow} onPress={onPress}>
             <Text style={[styles.optionText, { color: theme.colors.text, fontWeight: selected ? 'bold' : 'normal' }]}>{label}</Text>
             {selected && <Ionicons name="checkmark" size={20} color={theme.colors.text} />}
@@ -92,13 +109,65 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                     </View>
 
                     <ScrollView style={styles.content}>
+                        {/* SUB CATEGORY */}
+                        {availableSubCategories.length > 0 && (
+                            <AccordionSection
+                                title="Sub Categories"
+                                expanded={expandedSections.subCategory}
+                                onToggle={() => toggleSection('subCategory')}
+                                selectedValue={localFilters.subCategories?.length ? `${localFilters.subCategories.length} selected` : 'All'}
+                            >
+                                {availableSubCategories.map(sub => (
+                                    <FilterOption
+                                        key={sub}
+                                        label={sub}
+                                        selected={localFilters.subCategories?.includes(sub) || false}
+                                        onPress={() => toggleFilterItem('subCategories', sub)}
+                                    />
+                                ))}
+                            </AccordionSection>
+                        )}
+
+                        {/* BRAND */}
+                        <AccordionSection
+                            title="Brand"
+                            expanded={expandedSections.brand}
+                            onToggle={() => toggleSection('brand')}
+                            selectedValue={localFilters.brands?.length ? `${localFilters.brands.length} selected` : 'All'}
+                        >
+                            {availableBrands.length === 0 ? (
+                                <Text style={{ padding: 20, color: theme.colors.lightText }}>Loading brands...</Text>
+                            ) : (
+                                availableBrands.map(brand => (
+                                    <FilterOption
+                                        key={brand}
+                                        label={brand}
+                                        selected={localFilters.brands?.includes(brand) || false}
+                                        onPress={() => toggleFilterItem('brands', brand)}
+                                    />
+                                ))
+                            )}
+                        </AccordionSection>
+
                         {/* COLOR */}
                         <AccordionSection
                             title="Color"
                             expanded={expandedSections.color}
                             onToggle={() => toggleSection('color')}
+                            selectedValue={localFilters.colors?.length ? `${localFilters.colors.length} selected` : 'All'}
                         >
-                            <Text style={{ padding: 20, color: theme.colors.lightText }}>No colors available</Text>
+                            {availableColors.length === 0 ? (
+                                <Text style={{ padding: 20, color: theme.colors.lightText }}>Loading colors...</Text>
+                            ) : (
+                                availableColors.map(color => (
+                                    <FilterOption
+                                        key={color}
+                                        label={color}
+                                        selected={localFilters.colors?.includes(color) || false}
+                                        onPress={() => toggleFilterItem('colors', color)}
+                                    />
+                                ))
+                            )}
                         </AccordionSection>
 
                         {/* GENDER */}
@@ -108,10 +177,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             onToggle={() => toggleSection('gender')}
                             selectedValue={localFilters.gender === 'All' ? 'All' : formatGender(localFilters.gender as Gender)}
                         >
-                            <FilterOption label="All" selected={localFilters.gender === 'All'} onPress={() => updateFilter('gender', 'All')} />
-                            <FilterOption label={formatGender(Gender.MALE)} selected={localFilters.gender === Gender.MALE} onPress={() => updateFilter('gender', Gender.MALE)} />
-                            <FilterOption label={formatGender(Gender.FEMALE)} selected={localFilters.gender === Gender.FEMALE} onPress={() => updateFilter('gender', Gender.FEMALE)} />
-                            <FilterOption label={formatGender(Gender.UNISEX)} selected={localFilters.gender === Gender.UNISEX} onPress={() => updateFilter('gender', Gender.UNISEX)} />
+                            <RadioOption label="All" selected={localFilters.gender === 'All'} onPress={() => updateFilter('gender', 'All')} />
+                            <RadioOption label={formatGender(Gender.MALE)} selected={localFilters.gender === Gender.MALE} onPress={() => updateFilter('gender', Gender.MALE)} />
+                            <RadioOption label={formatGender(Gender.FEMALE)} selected={localFilters.gender === Gender.FEMALE} onPress={() => updateFilter('gender', Gender.FEMALE)} />
+                            <RadioOption label={formatGender(Gender.UNISEX)} selected={localFilters.gender === Gender.UNISEX} onPress={() => updateFilter('gender', Gender.UNISEX)} />
                         </AccordionSection>
 
                         {/* SIZE */}
@@ -121,10 +190,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             onToggle={() => toggleSection('size')}
                             selectedValue={localFilters.size === 'All' ? 'All' : formatSize(localFilters.size as Size)}
                         >
-                            <FilterOption label="All" selected={localFilters.size === 'All'} onPress={() => updateFilter('size', 'All')} />
-                            <FilterOption label={formatSize(Size.S)} selected={localFilters.size === Size.S} onPress={() => updateFilter('size', Size.S)} />
-                            <FilterOption label={formatSize(Size.M)} selected={localFilters.size === Size.M} onPress={() => updateFilter('size', Size.M)} />
-                            <FilterOption label={formatSize(Size.L)} selected={localFilters.size === Size.L} onPress={() => updateFilter('size', Size.L)} />
+                            <RadioOption label="All" selected={localFilters.size === 'All'} onPress={() => updateFilter('size', 'All')} />
+                            <RadioOption label={formatSize(Size.S)} selected={localFilters.size === Size.S} onPress={() => updateFilter('size', Size.S)} />
+                            <RadioOption label={formatSize(Size.M)} selected={localFilters.size === Size.M} onPress={() => updateFilter('size', Size.M)} />
+                            <RadioOption label={formatSize(Size.L)} selected={localFilters.size === Size.L} onPress={() => updateFilter('size', Size.L)} />
                         </AccordionSection>
 
                         {/* PRICE */}
@@ -189,10 +258,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             onToggle={() => toggleSection('condition')}
                             selectedValue={localFilters.condition === 'All' ? 'All' : formatCondition(localFilters.condition as Condition)}
                         >
-                            <FilterOption label="All" selected={localFilters.condition === 'All'} onPress={() => updateFilter('condition', 'All')} />
-                            <FilterOption label={formatCondition(Condition.NEW)} selected={localFilters.condition === Condition.NEW} onPress={() => updateFilter('condition', Condition.NEW)} />
-                            <FilterOption label={formatCondition(Condition.LIKE_NEW)} selected={localFilters.condition === Condition.LIKE_NEW} onPress={() => updateFilter('condition', Condition.LIKE_NEW)} />
-                            <FilterOption label={formatCondition(Condition.USED)} selected={localFilters.condition === Condition.USED} onPress={() => updateFilter('condition', Condition.USED)} />
+                            <RadioOption label="All" selected={localFilters.condition === 'All'} onPress={() => updateFilter('condition', 'All')} />
+                            <RadioOption label={formatCondition(Condition.NEW)} selected={localFilters.condition === Condition.NEW} onPress={() => updateFilter('condition', Condition.NEW)} />
+                            <RadioOption label={formatCondition(Condition.LIKE_NEW)} selected={localFilters.condition === Condition.LIKE_NEW} onPress={() => updateFilter('condition', Condition.LIKE_NEW)} />
+                            <RadioOption label={formatCondition(Condition.USED)} selected={localFilters.condition === Condition.USED} onPress={() => updateFilter('condition', Condition.USED)} />
                         </AccordionSection>
 
                         {/* SORT (Placeholder) */}

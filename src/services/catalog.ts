@@ -9,16 +9,73 @@ import { IProductDetail } from "../types/productDetail";
  * @returns an array of products.
  * @author Batuhan Arslan & Joey van der Poel.
  */
-export async function getAllProducts(category?: Category, size?: Size, condition?: Condition, gender?: Gender): Promise<IProduct[]> {
+export interface ProductFilters {
+    category?: Category;
+    size?: Size;
+    condition?: Condition;
+    gender?: Gender;
+    colors?: string[];
+    brands?: string[];
+    subCategories?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+}
+
+/**
+ * * Retrieves all products.
+ * @returns an array of products.
+ * @author Batuhan Arslan & Joey van der Poel.
+ */
+export async function getAllProducts(filters: ProductFilters = {}): Promise<IProduct[]> {
     const response: AxiosResponse<IProduct[]> = await api.get<IProduct[]>(`/products`, {
-        params: {
-            category,
-            size,
-            condition,
-            gender
+        params: filters,
+        paramsSerializer: (params) => {
+            const searchParams = new URLSearchParams();
+            Object.entries(params).forEach(([key, value]) => {
+                let paramKey = key;
+                // Map plural keys to singular API keys
+                if (key === 'colors') paramKey = 'color';
+                if (key === 'brands') paramKey = 'brand';
+                if (key === 'subCategories') paramKey = 'subcategory'; // checks spelling from user url 'subcategory'
+
+                if (Array.isArray(value)) {
+                    value.forEach(val => searchParams.append(paramKey, val));
+                } else if (value !== undefined && value !== null && value !== '') {
+                    searchParams.append(paramKey, String(value));
+                }
+            });
+            return searchParams.toString();
         }
     });
     return response.data;
+}
+
+// Define types based on error messages observed
+interface ColorResponse { id: string; name: string; colorCode: string; }
+interface BrandResponse { id: string; name: string; }
+interface SubCategoryResponse { id: string; name: string; Category: string; }
+
+export async function getColors(): Promise<string[]> {
+    const response: AxiosResponse<ColorResponse[]> = await api.get<ColorResponse[]>('/colors');
+    // Map to just names effectively, unique, and sorted
+    const names = response.data.map(c => c.name);
+    return Array.from(new Set(names)).sort();
+}
+
+export async function getBrands(): Promise<string[]> {
+    const response: AxiosResponse<BrandResponse[]> = await api.get<BrandResponse[]>('/brands');
+    // Map to just names, unique and sorted
+    const names = response.data.map(b => b.name);
+    return Array.from(new Set(names)).sort();
+}
+
+export async function getSubCategories(category: string): Promise<string[]> {
+    // Api likely expects a category query param to filter subcategories.
+    const response: AxiosResponse<SubCategoryResponse[]> = await api.get<SubCategoryResponse[]>('/subcategories', {
+        params: { category }
+    });
+    const names = response.data.map(s => s.name);
+    return Array.from(new Set(names)).sort();
 }
 
 /**
