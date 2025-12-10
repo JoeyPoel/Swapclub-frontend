@@ -1,14 +1,14 @@
-import { LoginRequiredModal } from "@/app/modals/LoginRequiredModal";
 import { useAuth } from "@/src/components/AuthProvider";
 import CatalogCard from "@/src/components/CatalogCard";
 import { CatalogHeader } from "@/src/components/CatalogHeader";
+import { useModal } from "@/src/components/ModalProvider";
 import SearchBar from "@/src/components/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
-import React, { useState } from 'react';
+import React from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
@@ -33,11 +33,11 @@ export default function CatalogScreen() {
     } = useCatalog();
 
     const { isLoggedIn } = useAuth();
-    const [loginModalVisible, setLoginModalVisible] = useState(false);
+    const { showLoginModal } = useModal();
 
     const onLikePress = (id: string, currentIsLiked: boolean) => {
         if (!isLoggedIn) {
-            setLoginModalVisible(true);
+            showLoginModal();
             return;
         }
         handleLikeToggle(id, currentIsLiked);
@@ -106,11 +106,7 @@ export default function CatalogScreen() {
 
                 )}
             />
-            <LoginRequiredModal
-                visible={loginModalVisible}
-                onClose={() => setLoginModalVisible(false)}
-                onLoginPress={() => router.push((Routes.LOGIN_CUSTOMER) as any)}
-            />
+
         </View>
     );
 }

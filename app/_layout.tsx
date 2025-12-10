@@ -1,5 +1,6 @@
 import { AuthProvider } from "@/src/components/AuthProvider";
 import Header from "@/src/components/Header";
+import { ModalProvider } from "@/src/components/ModalProvider";
 import { ThemeProvider, useTheme } from '@/src/theme/ThemeContext';
 import * as NavigationBar from 'expo-navigation-bar';
 import { Stack } from 'expo-router';
@@ -13,7 +14,9 @@ export default function RootLayout() {
         <StrictMode>
             <AuthProvider>
                 <ThemeProvider>
-                    <RootLayoutInner />
+                    <ModalProvider>
+                        <RootLayoutInner />
+                    </ModalProvider>
                 </ThemeProvider>
             </AuthProvider>
         </StrictMode>
