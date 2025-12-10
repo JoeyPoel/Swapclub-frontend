@@ -12,7 +12,7 @@ export const useProductLikes = () => {
             const customerData = await getCustomer().catch(() => null);
             if (customerData && customerData.customerId) {
                 const likedProducts = await getLikedProducts(customerData.customerId);
-                return new Set(likedProducts.map(p => p.licensePlate));
+                return new Set(likedProducts.map(p => p.productLicensePlate));
             }
         } catch (e) {
             console.error("Failed to load likes", e);

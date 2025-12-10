@@ -1,5 +1,5 @@
 import { AxiosResponse } from "axios";
-import { IProduct } from "../types/product";
+import { ILikedProduct } from "../types/like";
 import api from "./api";
 
 /**
@@ -15,7 +15,7 @@ export async function toggleLike(productId: string): Promise<void> {
  * @param customerId The ID of the customer.
  * @returns An array of liked products.
  */
-export async function getLikedProducts(customerId: string): Promise<IProduct[]> {
-    const response: AxiosResponse<IProduct[]> = await api.get(`/likes/customers/${customerId}/likes`);
+export async function getLikedProducts(customerId: string): Promise<ILikedProduct[]> {
+    const response: AxiosResponse<ILikedProduct[]> = await api.get(`/likes/customers/${customerId}/likes`);
     return response.data;
 }

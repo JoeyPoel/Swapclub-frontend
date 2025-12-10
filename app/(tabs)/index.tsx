@@ -1,12 +1,14 @@
+import { useAuth } from "@/src/components/AuthProvider";
 import CatalogCard from "@/src/components/CatalogCard";
 import { CatalogHeader } from "@/src/components/CatalogHeader";
+import { LoginRequiredModal } from "@/app/modals/LoginRequiredModal";
 import SearchBar from "@/src/components/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
@@ -29,6 +31,17 @@ export default function CatalogScreen() {
         byCategory,
         handleLikeToggle,
     } = useCatalog();
+
+    const { isLoggedIn } = useAuth();
+    const [loginModalVisible, setLoginModalVisible] = useState(false);
+
+    const onLikePress = (id: string, currentIsLiked: boolean) => {
+        if (!isLoggedIn) {
+            setLoginModalVisible(true);
+            return;
+        }
+        handleLikeToggle(id, currentIsLiked);
+    };
 
     if (initialLoading) {
         return (
@@ -86,10 +99,17 @@ export default function CatalogScreen() {
                             onActionPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                             isLiked={item.isLiked}
                             productId={item.licensePlate}
-                            onLikePress={(id, liked) => handleLikeToggle(id, liked)}
+                            // Pass current item.isLiked (or false) to handleLikeToggle which requires current state
+                            onLikePress={(id) => onLikePress(id, item.isLiked || false)}
                         />
                     </View>
+
                 )}
+            />
+            <LoginRequiredModal
+                visible={loginModalVisible}
+                onClose={() => setLoginModalVisible(false)}
+                onLoginPress={() => router.push((Routes.LOGIN_CUSTOMER) as any)}
             />
         </View>
     );
