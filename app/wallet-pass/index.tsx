@@ -3,13 +3,15 @@ import {StyleSheet, View, Text} from "react-native";
 import {useTheme} from "@/src/theme/ThemeContext";
 import QRCode from "react-native-qrcode-svg";
 import BackButton from "@/src/components/BackButton";
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
     const styles = createStyles(theme);
-    const name = "Alex Johnson";
+    const name = "Joey van de Poel";
 
     function formatNameCredentials(name: string): string {
+        // Regex used for trimming spaces, tabs and other characters.
         const names: string[] = name.trim().split(/\s+/);
 
         if (names.length === 0) return "";
@@ -20,40 +22,48 @@ export default function WalletPassScreen(): JSX.Element {
     }
 
     return (
-        <View style={styles.container}>
-            <BackButton />
-            <Text style={styles.title}>TheSwapClub</Text>
-            <Text style={styles.subtitle}>Member Pass</Text>
+        <LinearGradient
+            colors={[theme.colors.primaryGradient, theme.colors.secondaryGradient]}
+            style={styles.container}
+        >
+            <BackButton color={theme.colors.onGradientBackground}/>
 
-            <View style={styles.nameCredentials}>
-                <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
+            <View style={styles.sectionTop}>
+                <Text style={styles.title}>TheSwapClub</Text>
+                <Text style={styles.subtitle}>Member Pass</Text>
             </View>
 
-            <View style={styles.section}>
+            <View style={styles.sectionMain}>
+                <View style={styles.nameCredentials}>
+                    <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
+                </View>
+
+
                 <Text style={styles.name}>{name}</Text>
-            </View>
 
-            <View style={styles.qrWrapper}>
-                <QRCode
-                    value="https://github.com/rowen-z"
-                    size={220}
-                    backgroundColor="transparent"
-                    color={theme.colors.text}
-                />
-            </View>
-
-            <View style={styles.infoRow}>
-                <View style={styles.infoColumn}>
-                    <Text style={styles.label}>Points Balance</Text>
-                    <Text style={styles.value}>285</Text>
+                <View style={styles.qrWrapper}>
+                    <QRCode
+                        value="z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4"
+                        size={220}
+                        backgroundColor="transparent"
+                        ecl="H"
+                        color={theme.colors.text}
+                    />
                 </View>
 
-                <View style={styles.infoColumn}>
-                    <Text style={styles.label}>Member Since</Text>
-                    <Text style={styles.value}>January</Text>
+                <View style={styles.infoRow}>
+                    <View style={styles.infoColumn}>
+                        <Text style={styles.label}>Points Balance</Text>
+                        <Text style={styles.value}>285</Text>
+                    </View>
+
+                    <View style={styles.infoColumn}>
+                        <Text style={styles.label}>Member Since</Text>
+                        <Text style={styles.value}>January</Text>
+                    </View>
                 </View>
             </View>
-        </View>
+        </LinearGradient>
     );
 }
 
@@ -61,22 +71,27 @@ const createStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
         padding: 16,
-        backgroundColor: theme.colors.background,
-        alignItems: "center",
-        gap: 12,
     },
     title: {
         color: theme.colors.text,
         fontWeight: "700",
         fontSize: 22,
     },
-    subtitle: {
-        color: theme.colors.lightText,
-        fontSize: 16,
+    sectionTop: {
+        marginBottom: 10,
+        alignItems: "center",
+        gap: 5
     },
-    section: {
-        marginTop: 10,
-        marginBottom: 20,
+    sectionMain: {
+        marginTop: 30,
+        alignItems: "center",
+        backgroundColor: theme.colors.background,
+        borderRadius: 20,
+        padding: 30
+    },
+    subtitle: {
+        color: theme.colors.text,
+        fontSize: 16,
     },
     name: {
         color: theme.colors.text,
@@ -84,15 +99,19 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontSize: 18,
     },
     nameCredentials: {
-        backgroundColor: theme.colors.primary,
+        position: "absolute",
+        top: -35,
+        backgroundColor: theme.colors.profilePicture,
         aspectRatio: 1,
         height: 68,
         borderRadius: 50,
         alignItems: "center",
         justifyContent: "center",
+        borderWidth: 2,
+        borderColor: theme.colors.background,
     },
     credText: {
-        color: theme.colors.background,
+        color: theme.colors.profilePictureText,
         fontWeight: "600",
         fontSize: 18,
     },
@@ -100,7 +119,6 @@ const createStyles = (theme: any) => StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-around",
         width: "100%",
-        marginBottom: 30,
     },
     infoColumn: {
         alignItems: "center",
@@ -117,6 +135,6 @@ const createStyles = (theme: any) => StyleSheet.create({
         marginTop: 4,
     },
     qrWrapper: {
-        marginTop: 10,
+        margin: 20,
     }
 });

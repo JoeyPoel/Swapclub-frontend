@@ -4,7 +4,11 @@ import { useTheme } from "@/src/theme/ThemeContext";
 import { router } from "expo-router";
 import {ArrowLeft} from "lucide-react-native";
 
-export default function BackButton() {
+type BackButtonProps = {
+    color?: string
+}
+
+export default function BackButton(props: BackButtonProps) {
     const { theme } = useTheme();
 
     return (
@@ -18,7 +22,7 @@ export default function BackButton() {
                 },
             ]}
         >
-            <ArrowLeft size={25} color={theme.colors.primary} />
+            <ArrowLeft size={25} color={props.color ? props.color : theme.colors.primary} />
         </Pressable>
     );
 }
