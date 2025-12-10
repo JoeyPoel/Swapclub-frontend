@@ -61,6 +61,8 @@ export const LoginRequiredModal = ({ visible, onClose, onLoginPress }: LoginRequ
     );
 };
 
+export default LoginRequiredModal;
+
 const styles = StyleSheet.create({
     centeredView: {
         flex: 1,

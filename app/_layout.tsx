@@ -1,12 +1,12 @@
-import {ThemeProvider, useTheme} from '@/src/theme/ThemeContext';
-import {Stack} from 'expo-router';
-import React, {StrictMode, useEffect} from 'react';
-import {Platform, StatusBar} from "react-native";
-import * as NavigationBar from 'expo-navigation-bar';
-import {SafeAreaView} from "react-native-safe-area-context";
+import { AuthProvider } from "@/src/components/AuthProvider";
 import Header from "@/src/components/Header";
+import { ThemeProvider, useTheme } from '@/src/theme/ThemeContext';
+import * as NavigationBar from 'expo-navigation-bar';
+import { Stack } from 'expo-router';
+import React, { StrictMode, useEffect } from 'react';
+import { Platform, StatusBar } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import {AuthProvider} from "@/src/components/AuthProvider";
 
 export default function RootLayout() {
     return (
@@ -41,6 +41,7 @@ function RootLayoutInner() {
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="wallet-pass/index" />
                 <Stack.Screen name="app-preferences/index" />
+                <Stack.Screen name="login/index" />
             </Stack>
             <Toast topOffset={50} />
         </SafeAreaView>

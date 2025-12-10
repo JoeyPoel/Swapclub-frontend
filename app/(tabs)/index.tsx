@@ -1,7 +1,7 @@
+import { LoginRequiredModal } from "@/app/modals/LoginRequiredModal";
 import { useAuth } from "@/src/components/AuthProvider";
 import CatalogCard from "@/src/components/CatalogCard";
 import { CatalogHeader } from "@/src/components/CatalogHeader";
-import { LoginRequiredModal } from "@/app/modals/LoginRequiredModal";
 import SearchBar from "@/src/components/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
