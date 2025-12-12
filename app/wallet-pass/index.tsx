@@ -49,19 +49,19 @@ export default function WalletPassScreen(): JSX.Element {
                         color={theme.colors.text}
                         logo={theme.mode == "light" ? require("@/assets/images/logo_light.svg") : require("@/assets/images/logo_dark.svg")}
                         logoSize={35}
-                        logoBackgroundColor={theme.colors.background}
+                        logoBackgroundColor={"#fff"}
                         logoBorderRadius={30}
                     />
                 </View>
 
                 <View style={styles.infoRow}>
                     <View style={styles.infoColumn}>
-                        <Text style={styles.label}>Points Balance</Text>
+                        <Text style={[styles.label, {color: theme.colors.pointsBackground}]}>Points Balance</Text>
                         <Text style={styles.value}>285</Text>
                     </View>
 
                     <View style={styles.infoColumn}>
-                        <Text style={styles.label}>Member Since</Text>
+                        <Text style={[styles.label, {color: theme.colors.primary}]}>Member Since</Text>
                         <Text style={styles.value}>January</Text>
                     </View>
                 </View>
@@ -81,16 +81,23 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontSize: 22,
     },
     sectionTop: {
-        marginBottom: 10,
+        marginBottom: 20,
         alignItems: "center",
         gap: 5
     },
     sectionMain: {
         marginTop: 30,
         alignItems: "center",
-        backgroundColor: theme.colors.background,
+        borderColor: theme.colors.primary,
+        backgroundColor: theme.colors.cardBackground,
+        borderWidth: theme.mode == "light" ? 0 : 1,
         borderRadius: 20,
-        padding: 30
+        padding: 30,
+        shadowColor: theme.mode == "light" ? "#000" : "#fff",
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+        elevation: 6,
     },
     subtitle: {
         color: theme.colors.text,
@@ -100,6 +107,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         color: theme.colors.text,
         fontWeight: "600",
         fontSize: 18,
+        marginTop: 15
     },
     nameCredentials: {
         position: "absolute",
@@ -111,7 +119,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         borderWidth: 2,
-        borderColor: theme.colors.background,
+        borderColor: theme.colors.primary,
     },
     credText: {
         color: theme.colors.profilePictureText,
@@ -139,5 +147,10 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     qrWrapper: {
         margin: 20,
+        shadowColor: theme.mode == "light" ? "#F8F9FA" : "#000",
+        shadowOffset: { width: 5, height: 3 },
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 3,
     }
 });

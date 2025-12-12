@@ -23,8 +23,8 @@ export const lightTheme = {
 
         onBackground: '#18181B',
         onGradientBackground: '#1A5D7A',
-        primaryGradient: 'rgba(55,164,239,0.2)',
-        secondaryGradient: 'rgba(12,113,179,0.7)',
+        primaryGradient: 'rgb(248,249,250)',
+        secondaryGradient: 'rgba(230,239,255, 0.8)',
 
         profilePicture: '#e1e1e1',
         profilePictureText: '#1F2937',
@@ -56,8 +56,8 @@ export const darkTheme = {
 
         onBackground: '#fff',
         onGradientBackground: '#fff',
-        primaryGradient: 'rgba(8,64,99,0.8)',
-        secondaryGradient: 'rgba(27,117,175,0.8)',
+        primaryGradient: 'rgb(24,24,27)',
+        secondaryGradient: 'rgb(13,29,32)',
 
         profilePicture: '#e1e1e1',
         profilePictureText: '#1F2937',
