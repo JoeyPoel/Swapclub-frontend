@@ -1,8 +1,8 @@
 import { useTheme } from '@/src/theme/ThemeContext';
+import { CategoryItem } from '@/src/types/category';
 import React from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { CategoryItem } from '../types/category';
-import { Category } from '../types/enums';
+import { Category } from '@/src/types/enums';
 
 interface CategoryFilterProps {
   categories: CategoryItem[];

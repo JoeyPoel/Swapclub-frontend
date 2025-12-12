@@ -2,7 +2,7 @@ import { useTheme } from '@/src/theme/ThemeContext';
 import { Condition, Gender, Size } from "@/src/types/enums";
 import { formatCondition, formatGender, formatSize } from '@/src/utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useState } from 'react';
 import { Animated, Dimensions, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -58,6 +58,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({ title, expanded, on
 
 import { useFilterSidebar } from '@/src/hooks/useFilterSidebar';
 
+
 export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, currentFilters, onApply, onClear, selectedCategory }) => {
     const { theme } = useTheme();
 
@@ -74,9 +75,28 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
         availableSubCategories
     } = useFilterSidebar({ visible, onClose, currentFilters, selectedCategory });
 
-    const FilterOption = ({ label, selected, onPress }: { label: string, selected: boolean, onPress: () => void }) => (
+    const [brandSearchQuery, setBrandSearchQuery] = useState('');
+
+    const filteredBrands = availableBrands.filter(brand =>
+        brand.toLowerCase().includes(brandSearchQuery.toLowerCase())
+    );
+
+    const FilterOption = ({ label, selected, onPress, colorCode }: { label: string, selected: boolean, onPress: () => void, colorCode?: string }) => (
         <TouchableOpacity style={styles.optionRow} onPress={onPress}>
-            <Text style={[styles.optionText, { color: theme.colors.text, fontWeight: selected ? 'bold' : 'normal' }]}>{label}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {colorCode && (
+                    <View style={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: 10,
+                        backgroundColor: colorCode,
+                        marginRight: 10,
+                        borderWidth: 1,
+                        borderColor: theme.colors.dropdownBorder
+                    }} />
+                )}
+                <Text style={[styles.optionText, { color: theme.colors.text, fontWeight: selected ? 'bold' : 'normal' }]}>{label}</Text>
+            </View>
             {selected && <Ionicons name="checkbox" size={20} color={theme.colors.text} />}
             {!selected && <Ionicons name="square-outline" size={20} color={theme.colors.text} />}
         </TouchableOpacity>
@@ -135,10 +155,29 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             onToggle={() => toggleSection('brand')}
                             selectedValue={localFilters.brands?.length ? `${localFilters.brands.length} selected` : 'All'}
                         >
+                            <View style={{ paddingHorizontal: 20, paddingVertical: 10 }}>
+                                <TextInput
+                                    style={{
+                                        borderWidth: 1,
+                                        borderColor: theme.colors.dropdownBorder,
+                                        borderRadius: 8,
+                                        padding: 10,
+                                        color: theme.colors.text,
+                                        backgroundColor: theme.colors.cardBackground
+                                    }}
+                                    placeholder="Search brands..."
+                                    placeholderTextColor={theme.colors.lightText}
+                                    value={brandSearchQuery}
+                                    onChangeText={setBrandSearchQuery}
+                                />
+                            </View>
+
                             {availableBrands.length === 0 ? (
                                 <Text style={{ padding: 20, color: theme.colors.lightText }}>Loading brands...</Text>
+                            ) : filteredBrands.length === 0 ? (
+                                <Text style={{ padding: 20, color: theme.colors.lightText }}>No brands found</Text>
                             ) : (
-                                availableBrands.map(brand => (
+                                filteredBrands.map(brand => (
                                     <FilterOption
                                         key={brand}
                                         label={brand}
@@ -161,10 +200,11 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             ) : (
                                 availableColors.map(color => (
                                     <FilterOption
-                                        key={color}
-                                        label={color}
-                                        selected={localFilters.colors?.includes(color) || false}
-                                        onPress={() => toggleFilterItem('colors', color)}
+                                        key={color.name}
+                                        label={color.name}
+                                        colorCode={color.colorCode}
+                                        selected={localFilters.colors?.includes(color.name) || false}
+                                        onPress={() => toggleFilterItem('colors', color.name)}
                                     />
                                 ))
                             )}

@@ -33,14 +33,14 @@ export const CatalogCardGrid = ({
                     </View>
 
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
-                        <CoinsIcon color={theme.colors.accent} width={14} height={14} />
-                        <Text style={[styles.pointsText, { color: theme.colors.accent, marginLeft: 4 }]}>{points}</Text>
+                        <CoinsIcon color={theme.colors.points} width={14} height={14} />
+                        <Text style={[styles.pointsText, { color: theme.colors.points, marginLeft: 4 }]}>{points}</Text>
                     </View>
                 </View>
 
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
                     <>
-                        <View style={[styles.gradeBadge, { backgroundColor: theme.colors.accent }]}>
+                        <View style={[styles.gradeBadge, { backgroundColor: theme.colors.primary }]}>
                             <Text style={[styles.gradeText, { color: theme.colors.background }]}>{displayGrade}</Text>
                         </View>
                         <Text style={[styles.size, { color: theme.colors.lightText }]}>Size: {size}</Text>

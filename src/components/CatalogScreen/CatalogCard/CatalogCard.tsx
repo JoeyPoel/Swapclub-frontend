@@ -95,6 +95,7 @@ export default function CatalogCard({
                     isList ? (
                         <CatalogCardList
                             name={name}
+                            brand={brand}
                             points={points}
                             thumbnail={thumbnail}
                             liked={liked}

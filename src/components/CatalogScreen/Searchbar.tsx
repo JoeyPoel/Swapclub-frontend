@@ -30,7 +30,10 @@ export default function SearchBar<T extends Record<string, any>>({
 
     const results = data.filter((item) =>
       keys.some((key) => {
-        const value = item[key];
+        let value = item[key];
+        if (value && typeof value === 'object' && 'name' in value) {
+          value = (value as any).name;
+        }
         if (!value || typeof value !== 'string') return false;
         const distance = levenshtein.get(text.toLowerCase(), value.toLowerCase());
         const maxDistance = Math.floor(value.length * 0.4);

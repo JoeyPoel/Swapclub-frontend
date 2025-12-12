@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
 
 export const CatalogCardList = ({
     name,
+    brand,
     points,
     thumbnail,
     liked,
@@ -28,9 +29,13 @@ export const CatalogCardList = ({
                     </TouchableOpacity>
                 </View>
 
+                {brand && (
+                    <Text style={{ fontSize: 14, color: theme.colors.lightText, marginBottom: 8 }}>{brand}</Text>
+                )}
+
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 15 }}>
-                    <CoinsIcon color={theme.colors.accent} width={16} height={16} />
-                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.colors.accent, marginLeft: 6 }}>{points}</Text>
+                    <CoinsIcon color={theme.colors.points} width={16} height={16} />
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.colors.points, marginLeft: 6 }}>{points}</Text>
                 </View>
 
                 <TouchableOpacity
@@ -45,6 +50,7 @@ export const CatalogCardList = ({
                     <Text style={{ color: theme.colors.background, fontWeight: 'bold', fontSize: 14 }}>View</Text>
                 </TouchableOpacity>
             </View>
+
         </View>
     );
 };

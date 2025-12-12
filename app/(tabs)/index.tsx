@@ -147,7 +147,7 @@ export default function CatalogScreen() {
                             variant={viewMode}
                             cardWidth={itemWidth}
                             name={item.name}
-                            brand={item.brand}
+                            brand={typeof item.brand === 'object' ? item.brand.name : item.brand}
                             size={item.size}
                             gender={item.gender}
                             points={item.price || item.points}

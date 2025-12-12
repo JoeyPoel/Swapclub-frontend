@@ -1,4 +1,4 @@
-import { getBrands, getColors, getSubCategories } from "@/src/services/catalog";
+import { ColorOption, getBrands, getColors, getSubCategories } from "@/src/services/catalog";
 import { Condition, Gender, Size } from "@/src/types/enums";
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Dimensions } from 'react-native';
@@ -35,7 +35,7 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
         sort: false
     });
 
-    const [availableColors, setAvailableColors] = useState<string[]>([]);
+    const [availableColors, setAvailableColors] = useState<ColorOption[]>([]);
     const [availableBrands, setAvailableBrands] = useState<string[]>([]);
     const [availableSubCategories, setAvailableSubCategories] = useState<string[]>([]);
 
@@ -58,7 +58,7 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
                 try {
                     const [colors, brands] = await Promise.all([getColors(), getBrands()]);
                     setAvailableColors(colors);
-                    setAvailableBrands(brands); // Assuming brands are also strings
+                    setAvailableBrands(brands.sort((a, b) => a.localeCompare(b)));
 
                     if (selectedCategory && selectedCategory !== 'all') {
                         const subs = await getSubCategories(selectedCategory);

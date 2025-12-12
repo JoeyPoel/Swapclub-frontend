@@ -55,11 +55,21 @@ interface ColorResponse { id: string; name: string; colorCode: string; }
 interface BrandResponse { id: string; name: string; }
 interface SubCategoryResponse { id: string; name: string; Category: string; }
 
-export async function getColors(): Promise<string[]> {
+export interface ColorOption {
+    name: string;
+    colorCode: string;
+}
+
+export async function getColors(): Promise<ColorOption[]> {
     const response: AxiosResponse<ColorResponse[]> = await api.get<ColorResponse[]>('/colors');
-    // Map to just names effectively, unique, and sorted
-    const names = response.data.map(c => c.name);
-    return Array.from(new Set(names)).sort();
+    // Map to objects, unique by name
+    const colorMap = new Map<string, ColorOption>();
+    response.data.forEach(c => {
+        if (!colorMap.has(c.name)) {
+            colorMap.set(c.name, { name: c.name, colorCode: c.colorCode });
+        }
+    });
+    return Array.from(colorMap.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export async function getBrands(): Promise<string[]> {
