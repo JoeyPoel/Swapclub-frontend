@@ -10,7 +10,7 @@ import {Routes} from "@/src/routes/routes";
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const points  = useWalletPoints();
+    const { points }  = useWalletPoints();
 
     return (
     <Card style={styles.card}>
