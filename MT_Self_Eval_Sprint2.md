@@ -49,8 +49,11 @@ After the form is complete please upload this (as a '*.PDF' file ) to your sprin
 #### Tops:
  - Completed CI/CD pipeline with the help of Joey van der Poel
  - Completed on design patterns (Seperation of concen pattern) for product detail
+ - Completed Like logic with using hooks
+ - Complex business logic was successfully segregated into reusable Custom Hooks
  - Tests written for every part of the product detail logic 
  - Tests written for every part of the product like logic 
+ - Applied SOLID Principles
  - Took initiative to fix issues caused by others
  - Took initiative to help others
 

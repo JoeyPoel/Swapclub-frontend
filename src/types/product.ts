@@ -12,4 +12,5 @@ export interface IProduct {
   points: number;
   grade?: IGrade | null;
   price?: number;
+  isLiked?: boolean;
 }

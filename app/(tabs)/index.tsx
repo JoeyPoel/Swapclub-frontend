@@ -1,14 +1,16 @@
+import { useAuth } from "@/src/components/AuthProvider";
 import CatalogCard from "@/src/components/CatalogScreen/CatalogCard/CatalogCard";
 import CategoryFilter from "@/src/components/CatalogScreen/CategoryFilter";
 import { FilterSidebar } from "@/src/components/CatalogScreen/FilterSidebar";
 import SearchBar from "@/src/components/CatalogScreen/Searchbar";
+import { useModal } from "@/src/components/ModalProvider";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
 import { Grid3x3, LayoutGrid, Rows, SlidersHorizontal } from 'lucide-react-native';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
@@ -46,7 +48,19 @@ export default function CatalogScreen() {
         specFilters,
         setSpecFilters,
         byCategory,
+        handleLikeToggle,
     } = useCatalog();
+
+    const { isLoggedIn } = useAuth();
+    const { showLoginModal } = useModal();
+
+    const onLikePress = (id: string, currentIsLiked: boolean) => {
+        if (!isLoggedIn) {
+            showLoginModal();
+            return;
+        }
+        handleLikeToggle(id, currentIsLiked);
+    };
 
     const handleApplyFilters = (newFilters: any) => {
         setSpecFilters(newFilters);
@@ -153,16 +167,21 @@ export default function CatalogScreen() {
                             points={item.price || item.points}
                             grade={item.grade?.condition || 'Unknown'} // Mapped nested condition
                             thumbnail={item.pictures && item.pictures.length > 0 ? { uri: item.pictures[0] } : require('../../assets/images/productExample.png')}
+                            isLiked={item.isLiked}
+                            productId={item.licensePlate}
+                            // Pass current item.isLiked (or false) to handleLikeToggle which requires current state
+                            onLikePress={(id) => onLikePress(id, item.isLiked || false)}
                             onCardPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                         />
                     </View>
+
                 )}
             />
 
             <FilterSidebar
                 visible={isFilterVisible}
                 onClose={() => setIsFilterVisible(false)}
-                currentFilters={{
+                currentFilters={useMemo(() => ({
                     gender: specFilters?.gender ?? 'All',
                     size: specFilters?.size ?? 'All',
                     condition: specFilters?.condition ?? 'All',
@@ -171,7 +190,7 @@ export default function CatalogScreen() {
                     subCategories: specFilters?.subCategories ?? [],
                     minPrice: specFilters?.minPrice ?? '',
                     maxPrice: specFilters?.maxPrice ?? '',
-                }}
+                }), [specFilters])}
                 onApply={handleApplyFilters}
                 onClear={handleClearFilters}
                 selectedCategory={selectedCategory === 'all' ? undefined : selectedCategory}

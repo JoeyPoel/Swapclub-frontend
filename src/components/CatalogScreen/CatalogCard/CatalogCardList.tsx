@@ -14,7 +14,7 @@ export const CatalogCardList = ({
     brand,
     points,
     thumbnail,
-    liked,
+    isLiked,
     onLikePress,
     onCardPress,
 }: any) => {
@@ -24,8 +24,8 @@ export const CatalogCardList = ({
             <View>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
                     <Text numberOfLines={2} style={[styles.text, { color: theme.colors.accent, fontSize: 18, flex: 1, marginRight: 10 }]}>{name}</Text>
-                    <TouchableOpacity onPress={onLikePress}>
-                        <FontAwesome name={liked ? 'heart' : 'heart-o'} size={20} color={liked ? 'red' : theme.colors.accent} />
+                    <TouchableOpacity onPress={() => onLikePress && onLikePress()}>
+                        <FontAwesome name={isLiked ? 'heart' : 'heart-o'} size={20} color={isLiked ? 'red' : theme.colors.accent} />
                     </TouchableOpacity>
                 </View>
 

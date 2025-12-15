@@ -1,52 +1,50 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import { CoinsIcon } from "lucide-react-native";
+import { CoinsIcon } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 const styles = StyleSheet.create({
-    info: { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 12 },
-    text: { marginBottom: 2, fontSize: 15, fontWeight: '600' },
-    subText: { fontSize: 13, marginBottom: 8 },
-    pointsText: { fontSize: 12, fontWeight: 'bold' },
-    gradeBadge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 4 },
-    gradeText: { fontSize: 12, fontWeight: '600' },
-    size: { fontSize: 14, fontWeight: '600' },
-    gender: { fontSize: 14, fontWeight: '600' },
+    info: { paddingHorizontal: 12, paddingTop: 12 },
+    text: { marginBottom: 6, fontSize: 16 },
+    sizeGenderContainer: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
+    size: { fontSize: 16, fontWeight: '600' },
+    gender: { fontSize: 16, fontWeight: '600' },
 });
 
 export const CatalogCardGrid = ({
     name,
     brand,
     size,
-    displayGrade,
     displayGender,
     points,
+    grade,
 }: any) => {
     const { theme } = useTheme();
     return (
         <View style={styles.info}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <View style={{ flex: 1, marginRight: 8, justifyContent: 'space-between' }}>
-                    <View>
-                        <Text numberOfLines={1} style={[styles.text, { color: theme.colors.accent }]}>{name}</Text>
-                        <Text style={[styles.subText, { color: theme.colors.lightText }]}>{brand}</Text>
+            {/* Row 1: Name and Grade (Top Right) */}
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
+                <Text numberOfLines={1} style={[styles.text, { color: theme.colors.text, flex: 1, marginRight: 8, marginBottom: 0 }]}>{name}</Text>
+                {grade && (
+                    <View style={{ backgroundColor: theme.colors.primary, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
+                        <Text style={{ fontSize: 10, color: theme.colors.background, fontWeight: 'bold' }}>{grade}</Text>
                     </View>
+                )}
+            </View>
 
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
-                        <CoinsIcon color={theme.colors.points} width={14} height={14} />
-                        <Text style={[styles.pointsText, { color: theme.colors.points, marginLeft: 4 }]}>{points}</Text>
-                    </View>
-                </View>
+            {/* Row 2: Brand and Size (Right Middle) */}
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <Text numberOfLines={1} style={[styles.text, { color: theme.colors.lightText, fontSize: 14, marginBottom: 0, flex: 1 }]}>{brand}</Text>
+                <Text style={{ fontSize: 14, fontWeight: '600', color: theme.colors.text }}>{size}</Text>
+            </View>
 
-                <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                    <>
-                        <View style={[styles.gradeBadge, { backgroundColor: theme.colors.primary }]}>
-                            <Text style={[styles.gradeText, { color: theme.colors.background }]}>{displayGrade}</Text>
-                        </View>
-                        <Text style={[styles.size, { color: theme.colors.lightText }]}>Size: {size}</Text>
-                        <Text style={[styles.gender, { color: theme.colors.lightText }]}>{displayGender}</Text>
-                    </>
+            {/* Row 3: Points (Left Bottom) */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <CoinsIcon color={theme.colors.points} width={14} height={14} />
+                    <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.points, marginLeft: 4 }}>{points}</Text>
                 </View>
+                <Text style={[styles.gender, { color: theme.colors.lightText, fontSize: 12 }]}>{displayGender}</Text>
             </View>
         </View>
     );

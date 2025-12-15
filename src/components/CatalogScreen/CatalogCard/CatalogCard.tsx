@@ -1,7 +1,7 @@
 import { useTheme } from '@/src/theme/ThemeContext';
 import { formatCondition, formatGender } from '@/src/utils/formatters';
 import { FontAwesome } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { JSX } from 'react/jsx-runtime';
 import { CatalogCardGallery } from './CatalogCardGallery';
@@ -18,8 +18,10 @@ interface CatalogCardProps {
     thumbnail?: any;
     grade?: string;
     onCardPress?: () => void;
-    onLikePress?: (liked: boolean) => void;
+    onLikePress?: (id: string) => void;
+    productId?: string;
     variant?: 'grid' | 'gallery' | 'list';
+    isLiked?: boolean;
 }
 
 export default function CatalogCard({
@@ -34,17 +36,17 @@ export default function CatalogCard({
     onCardPress,
     onLikePress,
     variant = 'grid',
+    isLiked = false,
+    productId,
 }: CatalogCardProps): JSX.Element {
     const { theme } = useTheme();
-    const [liked, setLiked] = useState(false);
 
     const displayGender = formatGender(gender);
     const displayGrade = formatCondition(grade);
 
     const handleLikePress = () => {
-        const newLiked = !liked;
-        setLiked(newLiked);
-        if (onLikePress) onLikePress(newLiked);
+        // Pass the productId if available
+        if (onLikePress && productId) onLikePress(productId);
     };
 
     const isGallery = variant === 'gallery';
@@ -69,7 +71,11 @@ export default function CatalogCard({
             ]}>
                 {/* Image Logic */}
                 {isGallery ? (
-                    <CatalogCardGallery thumbnail={thumbnail} />
+                    <CatalogCardGallery
+                        thumbnail={thumbnail}
+                        isLiked={isLiked}
+                        onLikePress={handleLikePress}
+                    />
                 ) : (
                     <View style={[
                         styles.imageContainer,
@@ -77,15 +83,18 @@ export default function CatalogCard({
                     ]}>
                         <Image style={styles.thumbnail} source={thumbnail} resizeMode="cover" />
 
-                        {/* Overlay Heart for Grid only */}
+                        {/* Overlays for Grid View Only */}
                         {!isList && (
-                            <TouchableOpacity
-                                style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
-                                activeOpacity={1}
-                                onPress={handleLikePress}
-                            >
-                                <FontAwesome name={liked ? 'heart' : 'heart-o'} size={18} color={liked ? 'red' : theme.colors.accent} />
-                            </TouchableOpacity>
+                            <>
+                                {/* Heart Button - Top Top Left */}
+                                <TouchableOpacity
+                                    style={[styles.heartButton, { backgroundColor: theme.colors.background }]}
+                                    activeOpacity={1}
+                                    onPress={handleLikePress}
+                                >
+                                    <FontAwesome name={isLiked ? 'heart' : 'heart-o'} size={20} color={isLiked ? 'red' : theme.colors.text} />
+                                </TouchableOpacity>
+                            </>
                         )}
                     </View>
                 )}
@@ -98,7 +107,7 @@ export default function CatalogCard({
                             brand={brand}
                             points={points}
                             thumbnail={thumbnail}
-                            liked={liked}
+                            isLiked={isLiked}
                             onLikePress={handleLikePress}
                             onCardPress={onCardPress}
                         />
@@ -107,9 +116,9 @@ export default function CatalogCard({
                             name={name}
                             brand={brand}
                             size={size}
-                            displayGrade={displayGrade}
                             displayGender={displayGender}
                             points={points}
+                            grade={displayGrade}
                         />
                     )
                 )}
@@ -120,7 +129,12 @@ export default function CatalogCard({
 
 const styles = StyleSheet.create({
     card: { overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 3.84, elevation: 5 },
-    imageContainer: { position: 'relative', overflow: 'hidden' },
+    imageContainer: { width: '100%', position: 'relative', overflow: 'hidden' },
     thumbnail: { width: '100%', height: '100%' },
-    heartButton: { position: 'absolute', top: 8, right: 8, padding: 6, borderRadius: 20, opacity: 0.8 },
+    heartButton: { position: 'absolute', top: 8, left: 8, padding: 6, borderRadius: 20, zIndex: 10 },
+    gradeBadge: { position: 'absolute', top: 8, right: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+    sizeBadge: { position: 'absolute', top: '50%', right: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, transform: [{ translateY: -12 }] },
+    pointsBadge: { position: 'absolute', bottom: 8, left: 8, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
+    overlayText: { fontSize: 12, fontWeight: 'bold' },
+    pointsText: { fontSize: 12, fontWeight: 'bold', marginLeft: 4 },
 });

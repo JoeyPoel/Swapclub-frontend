@@ -1,7 +1,9 @@
 import { getAllProducts } from "@/src/services/catalog";
 import { Category, Condition, Gender, Size } from "@/src/types/enums";
 import { IProduct } from "@/src/types/product";
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { useProductLikes } from "./useProductLikes";
 
 export interface SpecFilters {
     gender?: Gender | 'All';
@@ -22,6 +24,29 @@ export const useCatalog = () => {
     const [searchResults, setSearchResults] = useState<IProduct[]>([]);
     const [specFilters, setSpecFilters] = useState<SpecFilters>({});
 
+    const {
+        likedProductIds,
+        fetchCustomerLikesIds,
+        refreshLikes,
+        toggleLikeStatus,
+        mergeLikesInProducts
+    } = useProductLikes();
+
+    useFocusEffect(
+        useCallback(() => {
+            if (products.length > 0) {
+                refreshLikes();
+            }
+        }, [products.length, refreshLikes])
+    );
+
+    // Update products with likes when likedProductIds changes
+    useEffect(() => {
+        if (products.length > 0) {
+            setProducts(prev => mergeLikesInProducts(prev, likedProductIds));
+            setSearchResults(prev => mergeLikesInProducts(prev, likedProductIds));
+        }
+    }, [likedProductIds]);
 
     useEffect(() => {
         const loadProducts = async () => {
@@ -41,9 +66,23 @@ export const useCatalog = () => {
                     maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
                 };
 
-                const data = await getAllProducts(filters);
-                setProducts(data);
-                setSearchResults(data);
+                const productData = await getAllProducts(filters);
+
+                const fetchedLikedIds = await fetchCustomerLikesIds();
+
+                // Initial merge
+                const productsWithLikes = mergeLikesInProducts(productData, fetchedLikedIds);
+
+                setProducts(productsWithLikes);
+                setSearchResults(productsWithLikes);
+
+                // Refresh likes if we fetched IDs here
+                if (fetchedLikedIds) {
+                    refreshLikes(); 
+                }
+
+                setProducts(productData);
+                setSearchResults(productData);
             } catch (error) {
                 console.error("Failed to load products:", error);
             } finally {
@@ -54,6 +93,17 @@ export const useCatalog = () => {
 
         loadProducts();
     }, [selectedCategory, specFilters]);
+
+    const handleLikeToggle = (productId: string, isLiked: boolean) => {
+        toggleLikeStatus(productId, isLiked, (pid: string, newStatus: boolean) => {
+            // Optimistic callback to update local lists
+            const updateList = (list: IProduct[]) => list.map(p =>
+                p.licensePlate === pid ? { ...p, isLiked: newStatus } : p
+            );
+            setProducts(prev => updateList(prev));
+            setSearchResults(prev => updateList(prev));
+        });
+    };
 
     const byCategory = products;
 
@@ -73,5 +123,6 @@ export const useCatalog = () => {
         specFilters,
         setSpecFilters,
         byCategory,
+        handleLikeToggle,
     };
 };

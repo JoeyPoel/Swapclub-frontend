@@ -39,6 +39,16 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
     const [availableBrands, setAvailableBrands] = useState<string[]>([]);
     const [availableSubCategories, setAvailableSubCategories] = useState<string[]>([]);
 
+    // Animation Effect
+    useEffect(() => {
+        Animated.timing(slideAnim, {
+            toValue: visible ? 0 : width,
+            duration: 300,
+            useNativeDriver: true,
+        }).start();
+    }, [visible]);
+
+    // Initialization & Data Fetching Effect
     useEffect(() => {
         if (visible) {
             setLocalFilters(currentFilters);
@@ -71,20 +81,8 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
                 }
             };
             fetchOptions();
-
-            Animated.timing(slideAnim, {
-                toValue: 0,
-                duration: 300,
-                useNativeDriver: true,
-            }).start();
-        } else {
-            Animated.timing(slideAnim, {
-                toValue: width,
-                duration: 300,
-                useNativeDriver: true,
-            }).start();
         }
-    }, [visible, currentFilters, selectedCategory]);
+    }, [visible, selectedCategory]);
 
     const handleClose = () => {
         Animated.timing(slideAnim, {
