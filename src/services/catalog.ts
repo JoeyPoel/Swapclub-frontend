@@ -37,4 +37,4 @@ export async function getProductById(id: string): Promise<IProductDetail | null>
         }
         throw error;
     }
-} 2
+}
