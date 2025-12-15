@@ -50,6 +50,7 @@ export const useCatalog = () => {
 
     useEffect(() => {
         const loadProducts = async () => {
+            let currentProducts: IProduct[] = [];
             try {
                 setLoading(true);
                 const categoryParam = selectedCategory === 'all' ? undefined : selectedCategory;
@@ -65,27 +66,32 @@ export const useCatalog = () => {
                     minPrice: specFilters.minPrice ? Number(specFilters.minPrice) : undefined,
                     maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
                 };
+                console.error("[DEBUG] Loading products with filters:", JSON.stringify(filters));
 
+                // 1. Fetch products primarily
                 const productData = await getAllProducts(filters);
+                currentProducts = productData;
 
-                const fetchedLikedIds = await fetchCustomerLikesIds();
-
-                // Initial merge
-                const productsWithLikes = mergeLikesInProducts(productData, fetchedLikedIds);
-
-                setProducts(productsWithLikes);
-                setSearchResults(productsWithLikes);
-
-                // Refresh likes if we fetched IDs here
-                if (fetchedLikedIds) {
-                    refreshLikes(); 
-                }
-
+                // 2. Set products immediately so user sees them
                 setProducts(productData);
                 setSearchResults(productData);
+                setLoading(false); // Stop generic loading indicator
+                setInitialLoading(false);
+
+                // 3. Fetch likes in background
+                fetchCustomerLikesIds().then((fetchedLikedIds) => {
+                    if (fetchedLikedIds && fetchedLikedIds.size > 0) {
+                        const productsWithLikes = mergeLikesInProducts(currentProducts, fetchedLikedIds);
+                        setProducts(productsWithLikes);
+                        setSearchResults(productsWithLikes);
+                        refreshLikes();
+                    }
+                }).catch(err => {
+                    console.error("Background like fetch failed", err);
+                });
+
             } catch (error) {
                 console.error("Failed to load products:", error);
-            } finally {
                 setLoading(false);
                 setInitialLoading(false);
             }

@@ -44,7 +44,7 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
         Animated.timing(slideAnim, {
             toValue: visible ? 0 : width,
             duration: 300,
-            useNativeDriver: true,
+            useNativeDriver: false,
         }).start();
     }, [visible]);
 
@@ -82,13 +82,13 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
             };
             fetchOptions();
         }
-    }, [visible, selectedCategory]);
+    }, [visible, selectedCategory, currentFilters]);
 
     const handleClose = () => {
         Animated.timing(slideAnim, {
             toValue: width,
             duration: 300,
-            useNativeDriver: true,
+            useNativeDriver: false,
         }).start(() => onClose());
     };
 
