@@ -35,12 +35,6 @@ export const logoutCustomer = async () => {
 }
 
 export const getCustomer = async () => {
-    console.log("getCustomer() called!");
-
     const response: AxiosResponse<Customer> = await api.get<Customer>("/auth/customers/me");
-
-    console.log("Response received:", response);
-    console.log("Response data:", response.data);
-
     return response.data;
 };

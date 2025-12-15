@@ -1,5 +1,4 @@
-import {Customer} from "@/src/types/enums";
-import {Me} from "@/src/types/customer";
+import {Me, Customer} from "@/src/types/customer";
 
 export type AuthContextType = {
     token: string | null;

@@ -5,7 +5,7 @@ import { AuthContextType } from "@/src/types/authContext"
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-    const auth = useAuthHook();
+    const auth: AuthContextType = useAuthHook();
     return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
 };
 

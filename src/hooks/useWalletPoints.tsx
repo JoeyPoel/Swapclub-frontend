@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
-import { getTokenFromStorage } from '@/src/services/api';
 import { getWalletPointsForLoggedInCustomer } from "@/src/services/wallet";
-import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
-
-
+import {useAuth} from "@/src/components/AuthProvider";
 
 export const useWalletPoints = () => {
-    const { token } = useAuthForProvider();
+    const { token } = useAuth();
     const [points, setPoints] = useState<number | null>(null);
 
     useEffect(() => {
-
-
         const fetchPoints = async () => {
             try {
                 const response = await getWalletPointsForLoggedInCustomer();
@@ -22,7 +17,7 @@ export const useWalletPoints = () => {
         };
 
         // Direct fetch
-        fetchPoints();
+        //fetchPoints();
 
         // const interval = setInterval(fetchPoints, 5000);
 
