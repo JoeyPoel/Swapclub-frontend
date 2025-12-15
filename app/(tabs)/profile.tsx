@@ -1,21 +1,20 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import Wallet from "@/src/components/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
 import { useTheme } from '@/src/theme/ThemeContext';
 import SettingsItem from '@/src/components/SettingsItem';
 import { Ionicons } from '@expo/vector-icons';
-
 import { JSX } from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import Login from "@/src/components/LoginCard";
-import { useAuthForProvider } from "@/src/hooks/useAuthForProvider";
+import {useAuth} from "@/src/components/AuthProvider";
 
 export default function ProfileScreen(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { isLoggedIn } = useAuthForProvider();
+    const { isLoggedIn } = useAuth();
 
     return (
         <View style={styles.container}>
