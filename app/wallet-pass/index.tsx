@@ -1,12 +1,13 @@
 import {JSX} from "react/jsx-runtime";
-import {StyleSheet, View, Text} from "react-native";
+import {StyleSheet, View, Text, ActivityIndicator} from "react-native";
 import {useTheme} from "@/src/theme/ThemeContext";
 import QRCode from "react-native-qrcode-svg";
 import BackButton from "@/src/components/BackButton";
 import { LinearGradient } from 'expo-linear-gradient';
 import {useAuth} from "@/src/components/AuthProvider";
 import {useWalletPoints} from "@/src/hooks/useWalletPoints";
-import {formatTimeAgo} from "@/src/utils/date";
+import {formatMemberSince} from "@/src/utils/date";
+import React from "react";
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
@@ -27,8 +28,8 @@ export default function WalletPassScreen(): JSX.Element {
 
     if (!loaded) {
         return (
-            <View style={styles.center}>
-                <Text>Loading...</Text>
+            <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <ActivityIndicator size="large" color={theme.colors.primary} />
             </View>
         );
     }
@@ -43,6 +44,7 @@ export default function WalletPassScreen(): JSX.Element {
 
     const name: string = customer.customerName;
 
+    console.log(customer.dateCreated);
 
     return (
         <LinearGradient
@@ -58,7 +60,7 @@ export default function WalletPassScreen(): JSX.Element {
 
             <View style={styles.sectionMain}>
                 <View style={styles.nameCredentials}>
-                    <Text style={styles.credText}>{formatNameCredentials(customer?.customerName)}</Text>
+                    <Text style={styles.credText}>{formatNameCredentials(customer.customerName)}</Text>
                 </View>
 
                 <Text style={styles.name}>{name}</Text>
@@ -85,7 +87,7 @@ export default function WalletPassScreen(): JSX.Element {
 
                     <View style={styles.infoColumn}>
                         <Text style={[styles.label, {color: theme.colors.primary}]}>Member Since</Text>
-                        <Text style={styles.value}>{}</Text>
+                        <Text style={styles.value}>{formatMemberSince(customer.dateCreated)}</Text>
                     </View>
                 </View>
             </View>
