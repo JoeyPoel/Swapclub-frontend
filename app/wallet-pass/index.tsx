@@ -4,11 +4,15 @@ import {useTheme} from "@/src/theme/ThemeContext";
 import QRCode from "react-native-qrcode-svg";
 import BackButton from "@/src/components/BackButton";
 import { LinearGradient } from 'expo-linear-gradient';
+import {useAuth} from "@/src/components/AuthProvider";
+import {useWalletPoints} from "@/src/hooks/useWalletPoints";
+import {formatTimeAgo} from "@/src/utils/date";
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
     const styles = createStyles(theme);
-    const name = "Joey van de Poel";
+    const { customer, loaded, isLoggedIn } = useAuth();
+    const { points } = useWalletPoints()
 
     function formatNameCredentials(name: string): string {
         // Regex used for trimming spaces, tabs and other characters.
@@ -20,6 +24,25 @@ export default function WalletPassScreen(): JSX.Element {
         const lastLetter: string = names.length > 1 ? names[names.length - 1][0] : "";
         return (firstLetter + lastLetter).toUpperCase();
     }
+
+    if (!loaded) {
+        return (
+            <View style={styles.center}>
+                <Text>Loading...</Text>
+            </View>
+        );
+    }
+
+    if (!isLoggedIn || !customer) {
+        return (
+            <View style={styles.center}>
+                <Text>You must be logged in</Text>
+            </View>
+        );
+    }
+
+    const name: string = customer.customerName;
+
 
     return (
         <LinearGradient
@@ -35,7 +58,7 @@ export default function WalletPassScreen(): JSX.Element {
 
             <View style={styles.sectionMain}>
                 <View style={styles.nameCredentials}>
-                    <Text style={styles.credText}>{formatNameCredentials(name)}</Text>
+                    <Text style={styles.credText}>{formatNameCredentials(customer?.customerName)}</Text>
                 </View>
 
                 <Text style={styles.name}>{name}</Text>
@@ -57,12 +80,12 @@ export default function WalletPassScreen(): JSX.Element {
                 <View style={styles.infoRow}>
                     <View style={styles.infoColumn}>
                         <Text style={[styles.label, {color: theme.colors.pointsBackground}]}>Points Balance</Text>
-                        <Text style={styles.value}>285</Text>
+                        <Text style={styles.value}>{points}</Text>
                     </View>
 
                     <View style={styles.infoColumn}>
                         <Text style={[styles.label, {color: theme.colors.primary}]}>Member Since</Text>
-                        <Text style={styles.value}>January</Text>
+                        <Text style={styles.value}>{}</Text>
                     </View>
                 </View>
             </View>
@@ -74,6 +97,11 @@ const createStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
         padding: 16,
+    },
+    center: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
     },
     title: {
         color: theme.colors.text,
