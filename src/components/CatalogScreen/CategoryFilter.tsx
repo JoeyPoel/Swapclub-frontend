@@ -1,8 +1,8 @@
 import { useTheme } from '@/src/theme/ThemeContext';
+import { CategoryItem } from '@/src/types/category';
 import React from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { CategoryItem } from '../types/category';
-import { Category } from '../types/enums';
+import { Category } from '@/src/types/enums';
 
 interface CategoryFilterProps {
   categories: CategoryItem[];
@@ -46,7 +46,7 @@ export default function CategoryFilter({
         showsHorizontalScrollIndicator={false}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-        contentContainerStyle={{ paddingHorizontal: 10 }}
+        ItemSeparatorComponent={() => <View style={{ width: 16 }} />}
       />
     </View>
   );
@@ -55,21 +55,19 @@ export default function CategoryFilter({
 const styles = StyleSheet.create({
   container: {
     paddingTop: 10,
-    paddingBottom: 20
   },
   itemContainer: {
     alignItems: 'center',
-    marginHorizontal: 8,
   },
   image: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     borderWidth: 2,
   },
   name: {
     marginTop: 6,
-    fontSize: 12,
+    fontSize: 10,
     textAlign: 'center',
   },
 });

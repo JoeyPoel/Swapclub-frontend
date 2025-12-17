@@ -27,13 +27,13 @@
         const styles = createStyles(theme);
         const navigation = useNavigation<StackNavigationProp<any>>();
         const { refreshAuth } = useAuth();
-
+        const { token } = useAuth();
         const submit = async (values: any) => {
             try {
                 // Voer login uit
                 await loginCustomer(values.email, values.password);
                 await refreshAuth();
-
+                console.log(token);
 
 
                 // Toon succesbericht

@@ -20,7 +20,7 @@ const MyWallet = () => {
         </View>
 
         <View style={styles.background}>
-            <CoinsIcon color={theme.colors.pointsBackground} size={30}/>
+            <CoinsIcon color={theme.colors.points} size={30}/>
             <Card.Title
                 title= {points !== null ? points.toString() : "Loading..."}
                 subtitle= "Available Points"

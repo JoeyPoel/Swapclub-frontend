@@ -3,7 +3,7 @@ import { IGrade } from './productDetail';
 export interface IProduct {
   licensePlate: string;
   name: string;
-  brand: string;
+  brand: string | { name: string;[key: string]: any };
   gender: string;
   size: string;
   pictures: string[];

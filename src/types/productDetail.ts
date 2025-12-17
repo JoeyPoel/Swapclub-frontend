@@ -32,11 +32,17 @@ export interface IWallet {
   customer?: ICustomer;
 }
 
+export interface IBrand {
+  id: string;
+  name: string;
+  brandTier: string;
+}
+
 export interface IProductDetail {
   licensePlate: string;
   name: string;
   description: string;
-  brand: string;
+  brand: string | IBrand;
   gender: string;
   size: string;
   price: number;

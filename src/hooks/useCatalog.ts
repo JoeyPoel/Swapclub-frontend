@@ -9,6 +9,11 @@ export interface SpecFilters {
     gender?: Gender | 'All';
     size?: Size | 'All';
     condition?: Condition | 'All';
+    colors?: string[];
+    brands?: string[];
+    subCategories?: string[];
+    minPrice?: string;
+    maxPrice?: string;
 }
 
 export const useCatalog = () => {
@@ -45,34 +50,48 @@ export const useCatalog = () => {
 
     useEffect(() => {
         const loadProducts = async () => {
+            let currentProducts: IProduct[] = [];
             try {
                 setLoading(true);
                 const categoryParam = selectedCategory === 'all' ? undefined : selectedCategory;
 
-                const [productData, fetchedLikedIds] = await Promise.all([
-                    getAllProducts(
-                        categoryParam,
-                        specFilters.size === 'All' ? undefined : specFilters.size,
-                        undefined,
-                        specFilters.gender === 'All' ? undefined : specFilters.gender
-                    ),
-                    fetchCustomerLikesIds()
-                ]);
+                const filters = {
+                    category: categoryParam,
+                    size: specFilters.size === 'All' ? undefined : specFilters.size,
+                    condition: specFilters.condition === 'All' ? undefined : specFilters.condition,
+                    gender: specFilters.gender === 'All' ? undefined : specFilters.gender,
+                    colors: specFilters.colors?.length ? specFilters.colors : undefined,
+                    brands: specFilters.brands?.length ? specFilters.brands : undefined,
+                    subCategories: specFilters.subCategories?.length ? specFilters.subCategories : undefined,
+                    minPrice: specFilters.minPrice ? Number(specFilters.minPrice) : undefined,
+                    maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
+                };
 
-                // Initial merge
-                const productsWithLikes = mergeLikesInProducts(productData, fetchedLikedIds);
 
-                setProducts(productsWithLikes);
-                setSearchResults(productsWithLikes);
+                // 1. Fetch products primarily
+                const productData = await getAllProducts(filters);
+                currentProducts = productData;
 
-                // Refresh likes if we fetched IDs here
-                if (fetchedLikedIds) {
-                    refreshLikes(); 
-                }
+                // 2. Set products immediately so user sees them
+                setProducts(productData);
+                setSearchResults(productData);
+                setLoading(false); // Stop generic loading indicator
+                setInitialLoading(false);
+
+                // 3. Fetch likes in background
+                fetchCustomerLikesIds().then((fetchedLikedIds) => {
+                    if (fetchedLikedIds && fetchedLikedIds.size > 0) {
+                        const productsWithLikes = mergeLikesInProducts(currentProducts, fetchedLikedIds);
+                        setProducts(productsWithLikes);
+                        setSearchResults(productsWithLikes);
+                        refreshLikes();
+                    }
+                }).catch(err => {
+                    console.error("Background like fetch failed", err);
+                });
 
             } catch (error) {
                 console.error("Failed to load products:", error);
-            } finally {
                 setLoading(false);
                 setInitialLoading(false);
             }
@@ -98,19 +117,7 @@ export const useCatalog = () => {
         byCategory.some((c) => c.licensePlate === i.licensePlate)
     );
 
-    const displayedProducts = bySearch.filter((item) => {
-        return Object.entries(specFilters).every(([key, value]) => {
-            if (value === 'All' || !value) return true;
-
-            let itemValue = (item as any)[key];
-
-            if (key === 'condition') {
-                itemValue = item.grade?.condition;
-            }
-
-            return itemValue === value;
-        });
-    });
+    const displayedProducts = bySearch;
 
     return {
         initialLoading,
