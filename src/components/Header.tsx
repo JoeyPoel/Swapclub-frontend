@@ -1,5 +1,5 @@
 import { useTheme } from '@/src/theme/ThemeContext';
-import React, {useState} from 'react';
+import React from 'react';
 import {View, Text, Image, StyleSheet, Pressable} from 'react-native';
 import { CoinsIcon } from "lucide-react-native";
 import {JSX} from "react/jsx-runtime";
@@ -17,12 +17,8 @@ import { useAuth } from "@/src/components/AuthProvider";
 export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { isLoggedIn, token } = useAuth();
-
-
-
+    const { isLoggedIn } = useAuth();
     const { points } = useWalletPoints();
-
 
     return (
         <View style={[styles.container]} >
@@ -35,8 +31,8 @@ export default function Header(): JSX.Element {
             <Pressable onPress={() => router.push(Routes.PROFILE)}>
                 {isLoggedIn ? (
                     <View style={styles.points}>
-                        <CoinsIcon color={theme.colors.points} width={16} height={16} />
-                        <Text style={styles.points}>
+                        <CoinsIcon color={theme.colors.points} width={18} height={18} />
+                        <Text style={styles.pointsText}>
                             {points !== null ? points.toString() : "..."}
                         </Text>
                     </View>
@@ -77,8 +73,8 @@ const createStyles = (theme: any) => StyleSheet.create({
         gap: 10,
     },
     pointsText: {
-        color: theme.colors.pointsText,
-        fontWeight: '600',
+        color: theme.colors.points,
+        fontWeight: '700',
     },
     loginBox: {
         backgroundColor: '#1E90FF',

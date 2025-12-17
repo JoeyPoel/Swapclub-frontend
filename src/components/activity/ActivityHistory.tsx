@@ -122,7 +122,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontWeight: "500",
     },
     activeTabText: {
-        color: theme.colors.background,
+        color: theme.colors.onButtonText,
     },
     emptyActivityContainer: {
         padding: 18,

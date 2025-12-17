@@ -28,6 +28,8 @@ export const lightTheme = {
 
         profilePicture: '#e1e1e1',
         profilePictureText: '#1F2937',
+
+        onButtonText: '#FFFFFF',
     },
 };
 
@@ -61,5 +63,7 @@ export const darkTheme = {
 
         profilePicture: '#e1e1e1',
         profilePictureText: '#1F2937',
+
+        onButtonText: '#FFFFFF',
     },
 };

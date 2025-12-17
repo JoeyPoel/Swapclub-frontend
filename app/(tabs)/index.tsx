@@ -62,6 +62,17 @@ export default function CatalogScreen() {
         handleLikeToggle(id, currentIsLiked);
     };
 
+    const memoizedFilters = useMemo(() => ({
+        gender: specFilters?.gender ?? 'All',
+        size: specFilters?.size ?? 'All',
+        condition: specFilters?.condition ?? 'All',
+        colors: specFilters?.colors ?? [],
+        brands: specFilters?.brands ?? [],
+        subCategories: specFilters?.subCategories ?? [],
+        minPrice: specFilters?.minPrice ?? '',
+        maxPrice: specFilters?.maxPrice ?? '',
+    }), [specFilters]);
+
     const handleApplyFilters = (newFilters: any) => {
         setSpecFilters(newFilters);
         // useCatalog's useEffect will define reloading
@@ -181,16 +192,7 @@ export default function CatalogScreen() {
             <FilterSidebar
                 visible={isFilterVisible}
                 onClose={() => setIsFilterVisible(false)}
-                currentFilters={useMemo(() => ({
-                    gender: specFilters?.gender ?? 'All',
-                    size: specFilters?.size ?? 'All',
-                    condition: specFilters?.condition ?? 'All',
-                    colors: specFilters?.colors ?? [],
-                    brands: specFilters?.brands ?? [],
-                    subCategories: specFilters?.subCategories ?? [],
-                    minPrice: specFilters?.minPrice ?? '',
-                    maxPrice: specFilters?.maxPrice ?? '',
-                }), [specFilters])}
+                currentFilters={memoizedFilters}
                 onApply={handleApplyFilters}
                 onClear={handleClearFilters}
                 selectedCategory={selectedCategory === 'all' ? undefined : selectedCategory}
