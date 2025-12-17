@@ -90,7 +90,7 @@ export default function CatalogScreen() {
                         <CatalogCard
                             cardWidth={cardWidth}
                             name={item.name}
-                            brand={item.brand}
+                            brand={item.brand.name}
                             size={item.size}
                             gender={item.gender}
                             points={item.price || item.points}

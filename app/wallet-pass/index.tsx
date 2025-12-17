@@ -8,23 +8,14 @@ import {useAuth} from "@/src/components/AuthProvider";
 import {useWalletPoints} from "@/src/hooks/useWalletPoints";
 import {formatMemberSince} from "@/src/utils/date";
 import React from "react";
+import {formatNameCredentials} from "@/src/utils/name";
+import {router} from "expo-router";
 
 export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
     const styles = createStyles(theme);
     const { customer, loaded, isLoggedIn } = useAuth();
     const { points } = useWalletPoints()
-
-    function formatNameCredentials(name: string): string {
-        // Regex used for trimming spaces, tabs and other characters.
-        const names: string[] = name.trim().split(/\s+/);
-
-        if (names.length === 0) return "";
-
-        const firstLetter: string = names[0][0] ?? "";
-        const lastLetter: string = names.length > 1 ? names[names.length - 1][0] : "";
-        return (firstLetter + lastLetter).toUpperCase();
-    }
 
     if (!loaded) {
         return (
@@ -35,6 +26,7 @@ export default function WalletPassScreen(): JSX.Element {
     }
 
     if (!isLoggedIn || !customer) {
+        router.push("/login");
         return (
             <View style={styles.center}>
                 <Text>You must be logged in</Text>
@@ -43,8 +35,6 @@ export default function WalletPassScreen(): JSX.Element {
     }
 
     const name: string = customer.customerName;
-
-    console.log(customer.dateCreated);
 
     return (
         <LinearGradient
@@ -67,7 +57,7 @@ export default function WalletPassScreen(): JSX.Element {
 
                 <View style={styles.qrWrapper}>
                     <QRCode
-                        value="z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4"
+                        value={customer.walletNumber}
                         size={220}
                         backgroundColor="transparent"
                         ecl="H"
