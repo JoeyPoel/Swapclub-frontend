@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {Button, StyleSheet, View} from "react-native";
+import {Pressable, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
@@ -29,10 +29,16 @@ const MyWallet = () => {
 
             />
         </View>
-        <Button
-            title={"View Wallet Pass"}
+        <Pressable
+            style={({ pressed }) => [
+                styles.walletPassButton,
+                pressed && { opacity: 0.7 }
+            ]}
             onPress={() => router.push(Routes.WALLET_PASS)}
-        />
+        >
+            <WalletIcon size={15} color={theme.colors.onButtonText}/>
+            <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
+        </Pressable>
     </Card>
     );
 };
@@ -79,7 +85,24 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontSize: 16,
         fontWeight: "bold",
         color: theme.colors.text
-    }
+    },
+    walletPassButton: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: theme.colors.primary,
+        borderRadius: 8,
+        marginTop: 5,
+        marginBottom: 15,
+        paddingHorizontal: 20,
+        paddingVertical: 10,
+        gap: 10,
+        borderWidth: 1,
+        borderColor: theme.colors.dropdownBorder,
+    },
+    walletPassButtonText: {
+        fontWeight: "500",
+        color: theme.colors.onButtonText
+    },
 })
 
 export default MyWallet;
