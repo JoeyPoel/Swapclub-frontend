@@ -12,7 +12,6 @@ import React from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
-
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { width } = useWindowDimensions();
