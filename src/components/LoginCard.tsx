@@ -9,6 +9,7 @@
     import {LockIcon, MailIcon} from "lucide-react-native";
     import {loginCustomer} from "@/src/services/login";
     import { useAuth } from "@/src/components/AuthProvider";
+    import {router} from "expo-router";
 
 
     const loginValidationSchema = yup.object().shape({
@@ -26,6 +27,7 @@
         const styles = createStyles(theme);
         const navigation = useNavigation<StackNavigationProp<any>>();
         const { refreshAuth } = useAuth();
+
 
         const submit = async (values: any) => {
             try {
@@ -112,7 +114,7 @@
                             <TouchableOpacity style={styles.button} onPress={() => handleSubmit()}>
                                 <Text style={styles.buttonText}>Login</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity >
+                            <TouchableOpacity onPress={() => router.push('/login/signup')} >
                                 <Text style={styles.signUp}>
                                     Don&apos;t have an account? <Text style={styles.signUpLink}>Sign Up</Text>
                                 </Text>

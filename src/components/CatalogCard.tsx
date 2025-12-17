@@ -65,7 +65,7 @@ export default function CatalogCard({
 
         <View style={styles.info}>
           <Text style={[styles.text, { color: theme.colors.text }]}>{name}</Text>
-          <Text style={[styles.text, { color: theme.colors.lightText, marginBottom: 30 }]}>{brand}</Text>
+          <Text style={[styles.text, { color: theme.colors.lightText, marginBottom: 30 }]}>{brand?.name}</Text>
           <View style={styles.sizeGenderContainer}>
             <Text style={[styles.size, { color: theme.colors.lightText }]}>Size: {size}</Text>
             <Text style={[styles.gender, { color: theme.colors.lightText }]}>{gender}</Text>
