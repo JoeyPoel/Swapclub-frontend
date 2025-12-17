@@ -4,16 +4,13 @@ import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
-//import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    // Disabled for causing ESLint error, was not being used.
-    //const { token } = useAuthForProvider();
-    const  points  = useWalletPoints();
+    const { points }  = useWalletPoints();
 
     return (
     <Card style={styles.card}>

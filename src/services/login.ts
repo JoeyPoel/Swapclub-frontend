@@ -1,6 +1,8 @@
 import api, {setTokenManually} from '@/src/services/api'
 import {Platform} from "react-native";
 import * as SecureStore from "expo-secure-store";
+import {Customer} from "@/src/types/customer";
+import {AxiosResponse} from "axios";
 
 
 export async function loginCustomer(email: string, password: string) {
@@ -33,12 +35,6 @@ export const logoutCustomer = async () => {
 }
 
 export const getCustomer = async () => {
-    console.log("getCustomer() called!");
-
-    const response = await api.get("/auth/customer");
-
-    console.log("Response received:", response);
-    console.log("Response data:", response.data);
-
+    const response: AxiosResponse<Customer> = await api.get<Customer>("/auth/customers/me");
     return response.data;
 };

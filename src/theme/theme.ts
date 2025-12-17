@@ -20,6 +20,14 @@ export const lightTheme = {
         // Events screen additions
         signedUpBadge: '#25C06D',
         dateMonth: '#FF3B30',
+
+        onBackground: '#18181B',
+        onGradientBackground: '#1A5D7A',
+        primaryGradient: 'rgb(248,249,250)',
+        secondaryGradient: 'rgba(230,239,255, 0.8)',
+
+        profilePicture: '#e1e1e1',
+        profilePictureText: '#1F2937',
     },
 };
 
@@ -45,5 +53,13 @@ export const darkTheme = {
         // Events screen additions
         signedUpBadge: '#25C06D',
         dateMonth: '#FF3B30',
+
+        onBackground: '#fff',
+        onGradientBackground: '#fff',
+        primaryGradient: 'rgb(24,24,27)',
+        secondaryGradient: 'rgb(13,29,32)',
+
+        profilePicture: '#e1e1e1',
+        profilePictureText: '#1F2937',
     },
 };
