@@ -19,7 +19,7 @@ export const useProductLikes = () => {
         }
         return null;
     }, []);
-
+    
     // Refresh likes from backend
     const refreshLikes = useCallback(async () => {
         const ids = await fetchCustomerLikesIds();

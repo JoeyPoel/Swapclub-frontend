@@ -99,7 +99,7 @@ export default function DetailScreen() {
                     <Text style={styles.condition}>{formatCondition(product.grade?.condition) || 'Ungraded'}</Text>
                 </View>
 
-                <Text style={styles.brand}>by {product.brand} • {formatBrandTier(product.grade?.brandTier)}</Text>
+                <Text style={styles.brand}>by {typeof product.brand === 'object' ? product.brand.name : product.brand} • {formatBrandTier(product.grade?.brandTier)}</Text>
 
                 <View style={styles.pointsRow}>
                     <CoinsIcon size={20} color={theme.colors.primary} />
@@ -113,7 +113,7 @@ export default function DetailScreen() {
                     ]}
                 />
 
-                <DescriptionBox description={product.description || `This ${product.name} by ${product.brand} is a ${formatCondition(product.grade?.condition) || 'ungraded'} item.`} />
+                <DescriptionBox description={product.description || `This ${product.name} by ${typeof product.brand === 'object' ? product.brand.name : product.brand} is a ${formatCondition(product.grade?.condition) || 'ungraded'} item.`} />
 
                 <Text style={styles.itemInformationTitle}>Grading Information</Text>
                 <GradingInformation entries={gradingEntries} />

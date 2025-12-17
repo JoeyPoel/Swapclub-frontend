@@ -66,7 +66,7 @@ export const useCatalog = () => {
                     minPrice: specFilters.minPrice ? Number(specFilters.minPrice) : undefined,
                     maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
                 };
-                console.error("[DEBUG] Loading products with filters:", JSON.stringify(filters));
+
 
                 // 1. Fetch products primarily
                 const productData = await getAllProducts(filters);
