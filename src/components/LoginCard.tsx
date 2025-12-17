@@ -3,9 +3,7 @@
     import { useTheme } from '@/src/theme/ThemeContext';
     import {Formik} from "formik";
     import * as yup from 'yup';
-    import {CommonActions, useNavigation} from "@react-navigation/native";
     import Toast from "react-native-toast-message";
-    import {StackNavigationProp} from "@react-navigation/stack";
     import {ArrowLeft, LockIcon, MailIcon} from "lucide-react-native";
     import {loginCustomer} from "@/src/services/login";
     import { useAuth } from "@/src/components/AuthProvider";
@@ -25,7 +23,6 @@
     const Login = () => {
         const { theme } = useTheme();
         const styles = createStyles(theme);
-        const navigation = useNavigation<StackNavigationProp<any>>();
         const { refreshAuth } = useAuth();
         const { token } = useAuth();
         const submit = async (values: any) => {
@@ -43,12 +40,7 @@
                 });
 
                 // Reset de navigatiestack en ga naar catalog
-                navigation.dispatch(
-                    CommonActions.reset({
-                        index: 0,
-                        routes: [{ name: 'profile' }],
-                    })
-                );
+                router.replace(Routes.CATALOG)
 
             } catch (error: any) {
                 // Toon foutmelding
