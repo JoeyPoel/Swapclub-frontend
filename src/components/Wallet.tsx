@@ -45,21 +45,19 @@ const MyWallet = () => {
 
 const createStyles = (theme: any) => StyleSheet.create({
     card: {
-        justifyContent: "center",
-        alignItems: "center",
+        width: "100%",
+        padding: 18,
         backgroundColor: theme.colors.cardBackground,
         marginBottom: 10,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.dropdownBorder,
-        borderRadius: 10
+        borderRadius: 15
     },
-
     background: {
-        width: "90%",
+        width: "100%",
         height: 130,
         backgroundColor: theme.colors.background,
-        alignSelf: "center",
-        margin: 10,
+        marginVertical: 20,
         borderRadius: 6,
         justifyContent: "center",
         alignItems: "center"
@@ -78,8 +76,6 @@ const createStyles = (theme: any) => StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        margin: 10,
-        width: "80%"
     },
     myWalletTitle: {
         fontSize: 16,
@@ -88,11 +84,10 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     walletPassButton: {
         flexDirection: "row",
+        justifyContent: "center",
         alignItems: "center",
         backgroundColor: theme.colors.primary,
         borderRadius: 8,
-        marginTop: 5,
-        marginBottom: 15,
         paddingHorizontal: 20,
         paddingVertical: 10,
         gap: 10,

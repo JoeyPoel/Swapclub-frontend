@@ -62,7 +62,7 @@ export default function WalletPassScreen(): JSX.Element {
                         backgroundColor="transparent"
                         ecl="H"
                         color={theme.colors.text}
-                        logo={theme.mode == "light" ? require("@/assets/images/logo_light.svg") : require("@/assets/images/logo_dark.svg")}
+                        logo={require("@/assets/images/logo.png")}
                         logoSize={35}
                         logoBackgroundColor={"#fff"}
                         logoBorderRadius={30}
