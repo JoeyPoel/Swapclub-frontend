@@ -71,7 +71,7 @@ export default function WalletPassScreen(): JSX.Element {
 
                 <View style={styles.infoRow}>
                     <View style={styles.infoColumn}>
-                        <Text style={[styles.label, {color: theme.colors.pointsBackground}]}>Points Balance</Text>
+                        <Text style={[styles.label, {color: theme.colors.points}]}>Points Balance</Text>
                         <Text style={styles.value}>{points}</Text>
                     </View>
 

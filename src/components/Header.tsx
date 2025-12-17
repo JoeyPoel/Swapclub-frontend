@@ -31,8 +31,8 @@ export default function Header(): JSX.Element {
             <Pressable onPress={() => router.push(Routes.PROFILE)}>
                 {isLoggedIn ? (
                     <View style={styles.points}>
-                        <CoinsIcon color={theme.colors.points} width={16} height={16} />
-                        <Text style={styles.points}>
+                        <CoinsIcon color={theme.colors.points} width={18} height={18} />
+                        <Text style={styles.pointsText}>
                             {points !== null ? points.toString() : "..."}
                         </Text>
                     </View>
@@ -73,8 +73,8 @@ const createStyles = (theme: any) => StyleSheet.create({
         gap: 10,
     },
     pointsText: {
-        color: theme.colors.pointsText,
-        fontWeight: '600',
+        color: theme.colors.points,
+        fontWeight: '700',
     },
     loginBox: {
         backgroundColor: '#1E90FF',
