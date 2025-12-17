@@ -1,6 +1,7 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from "react-native";
+import {triggerUnauthorized} from "@/src/services/auth";
 
 /**
  * Generic interface with the basic structure of an api response.
@@ -46,17 +47,23 @@ api.interceptors.response.use(
     (response) => response,
 
     (error) => {
-        // Case 1: Server replied with JSON error structure.
+        // Case 1: JWT expired or invalid.
+        if (error.response.status === 401) {
+            triggerUnauthorized();
+            return Promise.reject(new Error("Session expired"));
+        }
+
+        // Case 2: Server replied with JSON error structure.
         if (error.response && error.response.data?.error) {
             return Promise.reject(new Error(error.response.data.error));
         }
 
-        // Case 2: Request was made, no response.
+        // Case 3: Request was made, no response.
         if (error.request) {
             return Promise.reject(new Error("Network error — server unreachable"));
         }
 
-        // Case 3: Something unexpected.
+        // Case 4: Something unexpected.
         return Promise.reject(new Error("Unexpected client error"));
     }
 )

@@ -6,5 +6,6 @@ export type AuthContextType = {
     customer: Customer | null;
     isLoggedIn: boolean;
     refreshAuth: () => Promise<void>;
+    logout: () => Promise<void>;
     loaded: boolean;
 }
