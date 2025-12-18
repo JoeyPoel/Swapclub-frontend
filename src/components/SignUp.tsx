@@ -20,13 +20,10 @@ import {
     UserIcon,
     MapPinIcon, ArrowLeftIcon,
 } from 'lucide-react-native';
+import {useAddCustomer} from "@/src/hooks/useAddCustomer";
 
 const signUpValidationSchema = yup.object().shape({
     name: yup.string().required('Name is required'),
-    username: yup
-        .string()
-        .min(3, 'Username must be at least 3 characters')
-        .required('Username is required'),
     email: yup
         .string()
         .email('Please enter a valid email')
@@ -35,16 +32,18 @@ const signUpValidationSchema = yup.object().shape({
         .string()
         .min(6, ({ min }) => `Password must be at least ${min} characters`)
         .required('Password is required'),
-    city: yup.string().required('City is required'),
+    // city: yup.string().required('City is required'),
 });
 
 const SignUp = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const { addCustomer, loading, error } = useAddCustomer();
 
     const submit = async (values: any) => {
         try {
-            // await registerCustomer(values);
+            await addCustomer(values.name, values.email, values.password);
+
 
             Toast.show({
                 type: 'success',
@@ -88,10 +87,9 @@ const SignUp = () => {
                     validationSchema={signUpValidationSchema}
                     initialValues={{
                         name: '',
-                        username: '',
                         email: '',
                         password: '',
-                        city: '',
+                        // city: '',
                     }}
                     onSubmit={submit}
                 >
@@ -112,17 +110,6 @@ const SignUp = () => {
                                 onChangeText={handleChange('name')}
                                 onBlur={handleBlur('name')}
                                 error={touched.name && errors.name}
-                                styles={styles}
-                            />
-
-                            {/* Username */}
-                            <Input
-                                icon={<UserIcon size={25} />}
-                                placeholder="Username"
-                                value={values.username}
-                                onChangeText={handleChange('username')}
-                                onBlur={handleBlur('username')}
-                                error={touched.username && errors.username}
                                 styles={styles}
                             />
 
@@ -151,21 +138,23 @@ const SignUp = () => {
                             />
 
                             {/* City */}
-                            <Input
-                                icon={<MapPinIcon size={25} />}
-                                placeholder="City"
-                                value={values.city}
-                                onChangeText={handleChange('city')}
-                                onBlur={handleBlur('city')}
-                                error={touched.city && errors.city}
-                                styles={styles}
-                            />
+                            {/*<Input*/}
+                            {/*    icon={<MapPinIcon size={25} />}*/}
+                            {/*    placeholder="City"*/}
+                            {/*    value={values.city}*/}
+                            {/*    onChangeText={handleChange('city')}*/}
+                            {/*    onBlur={handleBlur('city')}*/}
+                            {/*    error={touched.city && errors.city}*/}
+                            {/*    styles={styles}*/}
+                            {/*/>*/}
 
                             <TouchableOpacity
                                 style={styles.button}
                                 onPress={() => handleSubmit()}
                             >
-                                <Text style={styles.buttonText}>Sign Up</Text>
+                                <Text style={styles.buttonText}>
+                                    {loading ? "Creating..." : "Sign Up"}
+                                </Text>
                             </TouchableOpacity>
 
                         </>
