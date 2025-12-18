@@ -4,7 +4,10 @@ export interface Customer {
     email: string;
     phoneNumber: string;
     dateCreated: string;
-    walletNumber: string;
+    wallet: {
+        walletNumber: string,
+        points: number
+    }
 }
 
 export interface Me {

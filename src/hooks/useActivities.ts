@@ -17,18 +17,18 @@ export const useActivities = (pageSize = 50) => {
      * @param type "points" or "events".
      */
     const loadItems = useCallback(async (): Promise<void> => {
-        if (!customer?.walletNumber || activeTab !== "points") return;
+        if (!customer?.wallet.walletNumber || activeTab !== "points") return;
 
         setLoading(true);
         try {
-            const data: IActivityItem[] = await getPointActivityByWalletId(customer.walletNumber, page, pageSize);
+            const data: IActivityItem[] = await getPointActivityByWalletId(customer?.wallet.walletNumber, page, pageSize);
             setItems(prev => [...prev, ...data]);
         } catch (err) {
             console.error(err);
         } finally {
             setLoading(false);
         }
-    }, [customer?.walletNumber, page, activeTab, pageSize]);
+    }, [customer?.wallet.walletNumber, page, activeTab, pageSize]);
 
     useEffect((): void => {
         loadItems().then();

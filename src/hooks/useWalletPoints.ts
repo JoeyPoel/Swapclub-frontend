@@ -6,9 +6,10 @@ export const useWalletPoints = () => {
     const { customer } = useAuth();
     const [points, setPoints] = useState<number | null>(null);
     const [loading, setLoading] = useState(false);
+    console.log(customer)
 
     useEffect(() => {
-        if (!customer?.walletNumber) {
+        if (!customer?.wallet.walletNumber) {
             setPoints(null);
             return;
         }
@@ -16,7 +17,7 @@ export const useWalletPoints = () => {
         const fetchPoints = async () => {
             setLoading(true);
             try {
-                const data: number = await getWalletPointsById(customer.walletNumber);
+                const data: number = await getWalletPointsById(customer?.wallet.walletNumber);
                 setPoints(data);
             } finally {
                 setLoading(false);
@@ -24,7 +25,8 @@ export const useWalletPoints = () => {
         };
 
         fetchPoints().then();
-    }, [customer?.walletNumber]);
+        console.log(fetchPoints())
+    }, [customer?.wallet.walletNumber]);
 
     return { points, loading };
 };

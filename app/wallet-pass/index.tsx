@@ -57,7 +57,7 @@ export default function WalletPassScreen(): JSX.Element {
 
                 <View style={styles.qrWrapper}>
                     <QRCode
-                        value={customer.walletNumber}
+                        value={customer.wallet.walletNumber}
                         size={220}
                         backgroundColor="transparent"
                         ecl="H"

@@ -6,11 +6,14 @@ import { useTheme } from '@/src/theme/ThemeContext';
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
+import {useAuth} from "@/src/components/AuthProvider";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { points }  = useWalletPoints();
+    const { customer } = useAuth();
+    console.log(customer?.wallet.walletNumber);
 
     return (
     <Card style={styles.card}>
