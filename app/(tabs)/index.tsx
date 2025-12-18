@@ -1,24 +1,42 @@
 import { useAuth } from "@/src/components/AuthProvider";
-import CatalogCard from "@/src/components/CatalogCard";
-import { CatalogHeader } from "@/src/components/CatalogHeader";
+import CatalogCard from "@/src/components/CatalogScreen/CatalogCard/CatalogCard";
+import CategoryFilter from "@/src/components/CatalogScreen/CategoryFilter";
+import { FilterSidebar } from "@/src/components/CatalogScreen/FilterSidebar";
+import SearchBar from "@/src/components/CatalogScreen/Searchbar";
 import { useModal } from "@/src/components/ModalProvider";
-import SearchBar from "@/src/components/Searchbar";
 import { dummyCategories } from "@/src/data/Categories";
 import { useCatalog } from "@/src/hooks/useCatalog";
 import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { router } from "expo-router";
-import React from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Grid3x3, LayoutGrid, Rows, SlidersHorizontal } from 'lucide-react-native';
+import React, { useMemo, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 export default function CatalogScreen() {
 
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { width } = useWindowDimensions();
-    const spacing = 5;
-    const numColumns = 2;
-    const cardWidth = (width - 40 - spacing * (numColumns - 1)) / numColumns;
+
+    const [viewMode, setViewMode] = React.useState<'grid' | 'gallery' | 'list'>('grid');
+    const [isFilterVisible, setIsFilterVisible] = useState(false);
+
+    // Derived layout values
+    const numColumns = viewMode === 'gallery' ? 3 : (viewMode === 'list' ? 1 : 2);
+    const spacing = viewMode === 'gallery' ? 2 : 5;
+
+    // Calculate item width based on mode
+    let itemWidth: number;
+    if (viewMode === 'list') {
+        // Use Math.floor to ensure integer values avoiding sub-pixel overflow
+        itemWidth = Math.floor(width - 40);
+    } else if (viewMode === 'gallery') {
+        itemWidth = Math.floor((width - 40 - spacing * 2) / 3);
+    } else {
+        // Grid default
+        itemWidth = Math.floor((width - 40 - spacing) / 2);
+    }
 
     const {
         loading,
@@ -27,6 +45,7 @@ export default function CatalogScreen() {
         selectedCategory,
         setSelectedCategory,
         setSearchResults,
+        specFilters,
         setSpecFilters,
         byCategory,
         handleLikeToggle,
@@ -43,6 +62,47 @@ export default function CatalogScreen() {
         handleLikeToggle(id, currentIsLiked);
     };
 
+    const memoizedFilters = useMemo(() => ({
+        gender: specFilters?.gender ?? 'All',
+        size: specFilters?.size ?? 'All',
+        condition: specFilters?.condition ?? 'All',
+        colors: specFilters?.colors ?? [],
+        brands: specFilters?.brands ?? [],
+        subCategories: specFilters?.subCategories ?? [],
+        minPrice: specFilters?.minPrice ?? '',
+        maxPrice: specFilters?.maxPrice ?? '',
+    }), [specFilters]);
+
+    const handleApplyFilters = (newFilters: any) => {
+        setSpecFilters(newFilters);
+        // useCatalog's useEffect will define reloading
+    };
+
+    const handleClearFilters = () => {
+        setSpecFilters({
+            gender: 'All',
+            size: 'All',
+            condition: 'All',
+            colors: [],
+            brands: [],
+            subCategories: [],
+            minPrice: '',
+            maxPrice: ''
+        });
+    };
+
+    const toggleViewMode = () => {
+        if (viewMode === 'grid') setViewMode('gallery');
+        else if (viewMode === 'gallery') setViewMode('list');
+        else setViewMode('grid');
+    };
+
+    const renderViewIcon = () => {
+        if (viewMode === 'grid') return <LayoutGrid size={24} color={theme.colors.text} />;
+        if (viewMode === 'gallery') return <Grid3x3 size={24} color={theme.colors.text} />;
+        return <Rows size={24} color={theme.colors.text} />;
+    };
+
     if (initialLoading) {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
@@ -53,60 +113,90 @@ export default function CatalogScreen() {
 
     return (
         <View style={styles.container}>
-            <View style={styles.searchOverlay}>
-                <SearchBar
-                    data={byCategory}
-                    keys={['name', 'brand']}
-                    placeholder="Search by name or brand"
-                    onSearchResults={setSearchResults}
+            {/* Categories Top (Fixed) */}
+            <View style={{ marginBottom: 10, paddingTop: 10 }}>
+                <CategoryFilter
+                    categories={dummyCategories}
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
                 />
             </View>
 
+            {/* Search Row: [Search] [Filter] [ViewToggle] */}
+            <View style={styles.headerControlRow}>
+                {/* Search Bar (flex) */}
+                <View style={{ flex: 1, marginRight: 10 }}>
+                    <SearchBar
+                        data={byCategory}
+                        keys={['name', 'brand']}
+                        placeholder="Search Name or Brand"
+                        onSearchResults={setSearchResults}
+                    />
+                </View>
+
+                {/* Filter Button */}
+                <TouchableOpacity
+                    style={[styles.iconButton, { marginRight: 10 }]}
+                    onPress={() => setIsFilterVisible(true)}
+                >
+                    <SlidersHorizontal size={24} color={theme.colors.text} />
+                </TouchableOpacity>
+
+                {/* View Toggle (Right) */}
+                <TouchableOpacity
+                    style={styles.iconButton}
+                    onPress={toggleViewMode}
+                >
+                    {renderViewIcon()}
+                </TouchableOpacity>
+            </View>
+
             <FlatList
+                key={viewMode} // Force re-render when switching modes
                 data={displayedProducts}
                 keyExtractor={(item) => item.licensePlate}
                 numColumns={numColumns}
                 contentContainerStyle={{ paddingBottom: 30 }}
-                ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
-
-                ListHeaderComponent={
-                    <CatalogHeader
-                        categories={dummyCategories}
-                        selectedCategory={selectedCategory}
-                        onSelectCategory={setSelectedCategory}
-                        onSpecFiltersChange={(filters) => setSpecFilters(filters as any)}
-                    />
-                }
+                // removed ListHeaderComponent
 
                 renderItem={({ item, index }) => (
                     <View
                         style={{
                             marginLeft: index % numColumns === 0 ? 0 : spacing / 2,
-                            marginRight: index % numColumns === 0 ? spacing / 2 : 0,
+                            marginRight: index % numColumns === numColumns - 1 ? 0 : spacing / 2,
                             marginBottom: spacing,
-                            zIndex: 1, // Ensure cards are below filters
+                            zIndex: 1,
                         }}
                     >
                         <CatalogCard
-                            cardWidth={cardWidth}
+                            variant={viewMode}
+                            cardWidth={itemWidth}
                             name={item.name}
-                            brand={item.brand}
+                            brand={typeof item.brand === 'object' ? item.brand.name : item.brand}
                             size={item.size}
                             gender={item.gender}
                             points={item.price || item.points}
                             grade={item.grade?.condition || 'Unknown'} // Mapped nested condition
                             thumbnail={item.pictures && item.pictures.length > 0 ? { uri: item.pictures[0] } : require('../../assets/images/productExample.png')}
-                            onActionPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                             isLiked={item.isLiked}
                             productId={item.licensePlate}
                             // Pass current item.isLiked (or false) to handleLikeToggle which requires current state
                             onLikePress={(id) => onLikePress(id, item.isLiked || false)}
+                            onCardPress={() => router.push(Routes.DETAIL(item.licensePlate))}
                         />
                     </View>
 
                 )}
             />
 
+            <FilterSidebar
+                visible={isFilterVisible}
+                onClose={() => setIsFilterVisible(false)}
+                currentFilters={memoizedFilters}
+                onApply={handleApplyFilters}
+                onClear={handleClearFilters}
+                selectedCategory={selectedCategory === 'all' ? undefined : selectedCategory}
+            />
         </View>
     );
 }
@@ -117,12 +207,23 @@ const createStyles = (theme: any) => StyleSheet.create({
         paddingHorizontal: 20,
         backgroundColor: theme.colors.background
     },
-    searchOverlay: {
-        position: 'absolute',
-        top: 20,
-        left: 20,
-        right: 20,
-        zIndex: 1000, // Highest
-        elevation: 20, // For Android
+    headerControlRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 10,
+        zIndex: 10,
     },
+    iconButton: {
+        backgroundColor: theme.colors.cardBackground,
+        padding: 12,
+        borderRadius: 25,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
+        height: 50,
+        width: 50,
+    }
 });

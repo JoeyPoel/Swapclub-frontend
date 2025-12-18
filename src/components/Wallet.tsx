@@ -1,19 +1,16 @@
 import * as React from 'react';
-import {Button, StyleSheet, View} from "react-native";
+import {Pressable, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import { useWalletPoints } from "@/src/hooks/useWalletPoints";
-//import {useAuthForProvider} from "@/src/hooks/useAuthForProvider";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    // Disabled for causing ESLint error, was not being used.
-    //const { token } = useAuthForProvider();
-    const  points  = useWalletPoints();
+    const { points }  = useWalletPoints();
 
     return (
     <Card style={styles.card}>
@@ -23,7 +20,7 @@ const MyWallet = () => {
         </View>
 
         <View style={styles.background}>
-            <CoinsIcon color={theme.colors.pointsBackground} size={30}/>
+            <CoinsIcon color={theme.colors.points} size={30}/>
             <Card.Title
                 title= {points !== null ? points.toString() : "Loading..."}
                 subtitle= "Available Points"
@@ -32,31 +29,35 @@ const MyWallet = () => {
 
             />
         </View>
-        <Button
-            title={"View Wallet Pass"}
+        <Pressable
+            style={({ pressed }) => [
+                styles.walletPassButton,
+                pressed && { opacity: 0.7 }
+            ]}
             onPress={() => router.push(Routes.WALLET_PASS)}
-        />
+        >
+            <WalletIcon size={15} color={theme.colors.onButtonText}/>
+            <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
+        </Pressable>
     </Card>
     );
 };
 
 const createStyles = (theme: any) => StyleSheet.create({
     card: {
-        justifyContent: "center",
-        alignItems: "center",
+        width: "100%",
+        padding: 18,
         backgroundColor: theme.colors.cardBackground,
         marginBottom: 10,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.dropdownBorder,
-        borderRadius: 10
+        borderRadius: 15
     },
-
     background: {
-        width: "90%",
+        width: "100%",
         height: 130,
         backgroundColor: theme.colors.background,
-        alignSelf: "center",
-        margin: 10,
+        marginVertical: 20,
         borderRadius: 6,
         justifyContent: "center",
         alignItems: "center"
@@ -75,14 +76,28 @@ const createStyles = (theme: any) => StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        margin: 10,
-        width: "80%"
     },
     myWalletTitle: {
         fontSize: 16,
         fontWeight: "bold",
         color: theme.colors.text
-    }
+    },
+    walletPassButton: {
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: theme.colors.primary,
+        borderRadius: 8,
+        paddingHorizontal: 20,
+        paddingVertical: 10,
+        gap: 10,
+        borderWidth: 1,
+        borderColor: theme.colors.dropdownBorder,
+    },
+    walletPassButtonText: {
+        fontWeight: "500",
+        color: theme.colors.onButtonText
+    },
 })
 
 export default MyWallet;

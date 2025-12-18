@@ -1,11 +1,10 @@
 import {StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, ScrollView} from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {getPointActivityByWalletId} from "@/src/services/activity";
-import {IActivityItem, ActivityType} from "@/src/types/activityItem";
+import React from 'react';
+import {ActivityType} from "@/src/types/activityItem";
 import ActivityItem from "@/src/components/activity/ActivityItem";
 import { useTheme } from '@/src/theme/ThemeContext';
-
 import { JSX } from "react/jsx-runtime";
+import {useActivities} from "@/src/hooks/useActivities";
 
 /**
 * Displays a paginated list of the activity items for the user, currently defaulting to "Points".
@@ -15,41 +14,8 @@ import { JSX } from "react/jsx-runtime";
 export default function ActivityHistory(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const [items, setItems] = useState<IActivityItem[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
-    const [page, setPage] = useState<number>(1);
-    const [activeTab, setActiveTab] = useState<ActivityType>("points");
-    const PAGE_SIZE: number = 50;
 
-    useEffect((): void => {
-        (async (): Promise<void> => {
-            await loadItems(page, activeTab);
-        })();
-    }, [page, activeTab]);
-
-    /**
-     * Fetches a page of activity items based on the selected type (points or events).
-     * TODO: Make events tab.
-     * @param pageNumber is the page to be retrieved.
-     * @param type "points" or "events".
-     */
-    const loadItems = async (pageNumber: number, type: ActivityType): Promise<void> => {
-        setLoading(true);
-
-        if (type === "points") {
-            try {
-                const data: IActivityItem[] = await getPointActivityByWalletId(pageNumber, PAGE_SIZE);
-                setItems(prev => [...prev, ...data]);
-            } catch (err: any) {
-                /* Tijdelijk uit voor demo */
-                // console.error(err.message);
-            }
-        } else {
-            setItems([]);
-        }
-
-        setLoading(false);
-    };
+    const { items, loading, activeTab, setActiveTab, loadNextPage } = useActivities(50);
 
     return (
         <View style={styles.container}>
@@ -66,11 +32,7 @@ export default function ActivityHistory(): JSX.Element {
                             activeTab === tab && styles.activeTabButton
                         ]}
                         disabled={activeTab === tab}
-                        onPress={(): void => {
-                            setItems([]);
-                            setPage(1);
-                            setActiveTab(tab);
-                        }}
+                        onPress={(): void => setActiveTab(tab)}
                     >
                         <Text
                             style={[
@@ -92,7 +54,7 @@ export default function ActivityHistory(): JSX.Element {
                         nativeEvent.contentSize.height;
 
                     if (isBottom && !loading) {
-                        setPage(prev => prev + 1);
+                        loadNextPage();
                     }
                 }}
                 scrollEventThrottle={16}
@@ -160,7 +122,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontWeight: "500",
     },
     activeTabText: {
-        color: theme.colors.background,
+        color: theme.colors.onButtonText,
     },
     emptyActivityContainer: {
         padding: 18,

@@ -4,28 +4,25 @@ import { ModalProvider } from "@/src/components/ModalProvider";
 import { ThemeProvider, useTheme } from '@/src/theme/ThemeContext';
 import * as NavigationBar from 'expo-navigation-bar';
 import { Stack } from 'expo-router';
-import React, { StrictMode, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Platform, StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
 export default function RootLayout() {
     return (
-        <StrictMode>
-            <AuthProvider>
-                <ThemeProvider>
-                    <ModalProvider>
-                        <RootLayoutInner />
-                    </ModalProvider>
-                </ThemeProvider>
-            </AuthProvider>
-        </StrictMode>
+        <AuthProvider>
+            <ThemeProvider>
+                <ModalProvider>
+                    <RootLayoutInner />
+                </ModalProvider>
+            </ThemeProvider>
+        </AuthProvider>
     );
 }
 
 function RootLayoutInner() {
     const { theme, mode } = useTheme();
-
 
     useEffect(() => {
         // Android nav bar button color

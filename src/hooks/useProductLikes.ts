@@ -1,17 +1,17 @@
 import { getLikedProducts, toggleLike } from "@/src/services/like";
-import { getCustomer } from "@/src/services/login";
 import { IProduct } from "@/src/types/product";
 import { useCallback, useState } from 'react';
+import {useAuth} from "@/src/components/AuthProvider";
 
 export const useProductLikes = () => {
     const [likedProductIds, setLikedProductIds] = useState<Set<string>>(new Set());
+    const { customer } = useAuth();
 
     // Helper to fetch liked product IDs for the current user
     const fetchCustomerLikesIds = useCallback(async (): Promise<Set<string> | null> => {
         try {
-            const customerData = await getCustomer().catch(() => null);
-            if (customerData && customerData.customerId) {
-                const likedProducts = await getLikedProducts(customerData.customerId);
+            if (customer) {
+                const likedProducts = await getLikedProducts(customer.customerId);
                 return new Set(likedProducts.map(p => p.productLicensePlate));
             }
         } catch (e) {
@@ -19,7 +19,7 @@ export const useProductLikes = () => {
         }
         return null;
     }, []);
-
+    
     // Refresh likes from backend
     const refreshLikes = useCallback(async () => {
         const ids = await fetchCustomerLikesIds();

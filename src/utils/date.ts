@@ -17,3 +17,22 @@ export function formatTimeAgo(date: Date): string {
     if (diffMinutes >= 1) return `${diffMinutes} min ago`;
     return "Just now";
 }
+
+/**
+ * Converts a string or Date object to a readable date.
+ * Example: "January 2025".
+ * @param isoDate is the date to be formatted.
+ * @author Rowen Zaal.
+ */
+export function formatMemberSince(isoDate: string | Date): string {
+    const date = typeof isoDate === "string" ? new Date(isoDate) : isoDate;
+
+    if (isNaN(date.getTime())) {
+        return "";
+    }
+
+    return date.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+    });
+}
