@@ -117,7 +117,7 @@ const { token } = useAuth();
                                 <TouchableOpacity style={styles.button} onPress={() => handleSubmit()}>
                                     <Text style={styles.buttonText}>Login</Text>
                                 </TouchableOpacity>
-                                <TouchableOpacity onPress={() => router.push('/login/signup')} >
+                                <TouchableOpacity onPress={() => router.push(Routes.SIGN_UP)} >
                                     <Text style={styles.signUp}>
                                         Don&apos;t have an account? <Text style={styles.signUpLink}>Sign Up</Text>
                                     </Text>

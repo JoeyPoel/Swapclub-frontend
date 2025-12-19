@@ -147,7 +147,6 @@ const SignUp = () => {
                             <Input
                                 icon={<LockIcon size={25} />}
                                 placeholder="Phonenumber (Optional)"
-                                secureTextEntry
                                 value={values.phoneNumber}
                                 onChangeText={handleChange('phoneNumber')}
                                 onBlur={handleBlur('phoneNumber')}

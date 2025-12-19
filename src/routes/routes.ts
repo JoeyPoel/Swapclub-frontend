@@ -7,4 +7,5 @@ export const Routes = {
     PROFILE: "/profile",
     APP_PREFERENCES: "/app-preferences",
     WALLET_PASS: "/wallet-pass",
+    SIGN_UP: "/sign-up",
 } as const;
