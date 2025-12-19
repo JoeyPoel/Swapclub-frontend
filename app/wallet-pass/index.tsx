@@ -5,7 +5,6 @@ import QRCode from "react-native-qrcode-svg";
 import BackButton from "@/src/components/BackButton";
 import { LinearGradient } from 'expo-linear-gradient';
 import {useAuth} from "@/src/components/AuthProvider";
-import {useWalletPoints} from "@/src/hooks/useWalletPoints";
 import {formatMemberSince} from "@/src/utils/date";
 import React from "react";
 import {formatNameCredentials} from "@/src/utils/name";
@@ -15,7 +14,6 @@ export default function WalletPassScreen(): JSX.Element {
     const { theme, mode } = useTheme();
     const styles = createStyles(theme);
     const { customer, loaded, isLoggedIn } = useAuth();
-    const { points } = useWalletPoints()
 
     if (!loaded) {
         return (
@@ -72,7 +70,7 @@ export default function WalletPassScreen(): JSX.Element {
                 <View style={styles.infoRow}>
                     <View style={styles.infoColumn}>
                         <Text style={[styles.label, {color: theme.colors.points}]}>Points Balance</Text>
-                        <Text style={styles.value}>{points}</Text>
+                        <Text style={styles.value}>{customer.wallet.points}</Text>
                     </View>
 
                     <View style={styles.infoColumn}>

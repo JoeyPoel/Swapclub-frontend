@@ -3,7 +3,6 @@ import {Pressable, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
 import {CoinsIcon, WalletIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
-import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import {useAuth} from "@/src/components/AuthProvider";
@@ -11,7 +10,7 @@ import {useAuth} from "@/src/components/AuthProvider";
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { points }  = useWalletPoints();
+    const { customer }  = useAuth();
     const { customer } = useAuth();
     console.log(customer?.wallet.walletNumber);
 
@@ -25,7 +24,7 @@ const MyWallet = () => {
         <View style={styles.background}>
             <CoinsIcon color={theme.colors.points} size={30}/>
             <Card.Title
-                title= {points !== null ? points.toString() : "Loading..."}
+                title= {customer?.wallet.points !== null ? customer?.wallet.points.toString() : "Loading..."}
                 subtitle= "Available Points"
                 titleStyle={styles.title}
                 subtitleStyle={styles.subTitle}

@@ -5,8 +5,8 @@ export interface Customer {
     phoneNumber: string;
     dateCreated: string;
     wallet: {
-        walletNumber: string,
-        points: number
+        walletNumber: string;
+        points: number;
     }
 }
 

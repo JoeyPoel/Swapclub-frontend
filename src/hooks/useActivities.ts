@@ -21,7 +21,7 @@ export const useActivities = (pageSize = 50) => {
 
         setLoading(true);
         try {
-            const data: IActivityItem[] = await getPointActivityByWalletId(customer?.wallet.walletNumber, page, pageSize);
+            const data: IActivityItem[] = await getPointActivityByWalletId(customer?.wallet.wallet.walletNumber, page, pageSize);
             setItems(prev => [...prev, ...data]);
         } catch (err) {
             console.error(err);

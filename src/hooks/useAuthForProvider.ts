@@ -3,6 +3,8 @@ import {getTokenFromStorage} from "@/src/services/api";
 import {getCustomer} from "@/src/services/login";
 import {Me, Customer} from "@/src/types/customer";
 import {getMe} from "@/src/services/auth";
+import {Platform} from "react-native";
+import * as SecureStore from "expo-secure-store";
 
 export const useAuthForProvider = () => {
     const [token, setToken] = useState<string | null>(null);
@@ -51,6 +53,18 @@ export const useAuthForProvider = () => {
         setCustomer(null);
     };
 
+    const logout = async () => {
+        setMe(null);
+        setCustomer(null);
+        setToken(null);
+
+        if (Platform.OS === 'web') {
+            localStorage.removeItem("authToken");
+        } else {
+            await SecureStore.deleteItemAsync("authToken");
+        }
+    };
+
     useEffect((): void => {
         loadAuth().then();
     }, [loadAuth]);
@@ -61,6 +75,7 @@ export const useAuthForProvider = () => {
         customer,
         isLoggedIn: !!me && me.type === "customer",
         refreshAuth: loadAuth,
+        logout,
         loaded,
     };
 };
