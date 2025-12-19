@@ -19,7 +19,7 @@
             .required('Email is required'),
         password: yup
             .string()
-            .min(6, ({ min }) => `Password must be at least ${min} characters`)
+            .min(8, ({ min }) => `Password must be at least ${min} characters`)
             .required('Password is required'),
     });
     const Login = () => {
@@ -44,12 +44,7 @@ const { token } = useAuth();
                 });
 
                 // Reset de navigatiestack en ga naar catalog
-                navigation.dispatch(
-                    CommonActions.reset({
-                        index: 0,
-                        routes: [{ name: 'profile' }],
-                    })
-                );
+                router.replace('/(tabs)/profile')
 
             } catch (error: any) {
                 // Toon foutmelding

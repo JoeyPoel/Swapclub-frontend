@@ -21,16 +21,18 @@ import {
     MapPinIcon, ArrowLeftIcon,
 } from 'lucide-react-native';
 import {useAddCustomer} from "@/src/hooks/useAddCustomer";
+import {loginCustomer} from "@/src/services/login";
+import {useAuth} from "@/src/components/AuthProvider";
 
 const signUpValidationSchema = yup.object().shape({
-    name: yup.string().required('Name is required'),
+    customerName: yup.string().required('Name is required'),
     email: yup
         .string()
         .email('Please enter a valid email')
         .required('Email is required'),
     password: yup
         .string()
-        .min(6, ({ min }) => `Password must be at least ${min} characters`)
+        .min(8, ({ min }) => `Password must be at least ${min} characters`)
         .required('Password is required'),
     // city: yup.string().required('City is required'),
 });
@@ -39,11 +41,14 @@ const SignUp = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { addCustomer, loading, error } = useAddCustomer();
+    const { refreshAuth } = useAuth();
 
     const submit = async (values: any) => {
         try {
-            await addCustomer(values.name, values.email, values.password);
+            await addCustomer(values.customerName, values.email, values.password, values.phoneNumber?.trim() || null);
 
+            await loginCustomer(values.email, values.password);
+            await refreshAuth();
 
             Toast.show({
                 type: 'success',
@@ -86,9 +91,10 @@ const SignUp = () => {
                 <Formik
                     validationSchema={signUpValidationSchema}
                     initialValues={{
-                        name: '',
+                        customerName: '',
                         email: '',
                         password: '',
+                        phoneNumber: '',
                         // city: '',
                     }}
                     onSubmit={submit}
@@ -106,10 +112,10 @@ const SignUp = () => {
                             <Input
                                 icon={<UserIcon size={25} />}
                                 placeholder="Name"
-                                value={values.name}
-                                onChangeText={handleChange('name')}
-                                onBlur={handleBlur('name')}
-                                error={touched.name && errors.name}
+                                value={values.customerName}
+                                onChangeText={handleChange('customerName')}
+                                onBlur={handleBlur('customerName')}
+                                error={touched.customerName && errors.customerName}
                                 styles={styles}
                             />
 
@@ -134,6 +140,17 @@ const SignUp = () => {
                                 onChangeText={handleChange('password')}
                                 onBlur={handleBlur('password')}
                                 error={touched.password && errors.password}
+                                styles={styles}
+                            />
+
+                            {/* PhoneNumber */}
+                            <Input
+                                icon={<LockIcon size={25} />}
+                                placeholder="Phonenumber (Optional)"
+                                secureTextEntry
+                                value={values.phoneNumber}
+                                onChangeText={handleChange('phoneNumber')}
+                                onBlur={handleBlur('phoneNumber')}
                                 styles={styles}
                             />
 

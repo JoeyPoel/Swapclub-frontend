@@ -2,20 +2,23 @@
 import api from "@/src/services/api";
 
 export interface AddCustomerPayload {
-    name: string;
+    customerName: string;
     email: string;
     password: string;
+    phoneNumber: string | null;
 }
 
 export async function addCustomerService({
-                                             name,
+                                             customerName,
                                              email,
                                              password,
+                                             phoneNumber
                                          }: AddCustomerPayload) {
-    const response = await api.post("customer/addCustomer", {
-        name,
+    const response = await api.post("customer/newAddCustomer", {
+        customerName,
         email,
         password,
+        phoneNumber
     });
 
     return response.data;

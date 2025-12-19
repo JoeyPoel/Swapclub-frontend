@@ -6,12 +6,12 @@ export function useAddCustomer() {
     const [error, setError] = useState<string | null>(null);
 
     const addCustomer = useCallback(
-        async (name: string, email: string, password: string) => {
+        async (customerName: string, email: string, password: string, phoneNumber: string | null) => {
             setLoading(true);
             setError(null);
 
             try {
-                return await addCustomerService({ name, email, password });
+                return await addCustomerService({ customerName, email, password, phoneNumber });
             } catch (err: any) {
                 const message =
                     err?.response?.data?.message ||
