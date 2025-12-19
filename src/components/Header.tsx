@@ -5,20 +5,15 @@ import { CoinsIcon } from "lucide-react-native";
 import {JSX} from "react/jsx-runtime";
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
-import { useWalletPoints } from "@/src/hooks/useWalletPoints";
 import { useAuth } from "@/src/components/AuthProvider";
-
 
 /**
  * Header component which displays the logo of app and the current points of the app.
- * TODO: Make points dynamic and load them from current user.
  */
-
 export default function Header(): JSX.Element {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { isLoggedIn } = useAuth();
-    const { points } = useWalletPoints();
+    const { customer, isLoggedIn } = useAuth();
 
     return (
         <View style={[styles.container]} >
@@ -33,7 +28,7 @@ export default function Header(): JSX.Element {
                     <View style={styles.points}>
                         <CoinsIcon color={theme.colors.points} width={18} height={18} />
                         <Text style={styles.pointsText}>
-                            {points !== null ? points.toString() : "..."}
+                            {customer?.wallet.points !== null ? customer?.wallet.points.toString() : "..."}
                         </Text>
                     </View>
                 ) : (
