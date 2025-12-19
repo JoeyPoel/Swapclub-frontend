@@ -5,9 +5,11 @@
 export interface IEvent {
     id: string;
     title: string;
-    description?: string | null;
+    aboutText?: string | null;
     startTime: string;
     endTime: string;
     location: string;
     imageUrl: string;
+    mapsUrl?: string | null;
+    registrationUrl?: string | null;
 }
