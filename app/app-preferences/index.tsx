@@ -1,21 +1,19 @@
 import React from 'react';
 import {StyleSheet, Switch, Text, TouchableOpacity, View} from 'react-native';
 import { useTheme} from "@/src/theme/ThemeContext";
-import {logoutCustomer} from "@/src/services/login";
 import Toast from "react-native-toast-message";
 import {useAuth} from "@/src/components/AuthProvider";
 import {router} from "expo-router";
 import BackButton from "@/src/components/BackButton";
+import {Routes} from "@/src/routes/routes";
 
 export default function AppPreferencesScreen() {
     const { theme, toggleTheme, mode } = useTheme();
     const styles = createStyles(theme);
-    const { refreshAuth } = useAuth();
-
-    const handleBack = () => router.back();
+    const { refreshAuth, logout } = useAuth();
 
     const handleLogout = async () => {
-        await logoutCustomer(); // token verwijderen
+        await logout(); // token verwijderen
         await refreshAuth();
 
         Toast.show({
@@ -23,8 +21,8 @@ export default function AppPreferencesScreen() {
             text1: "Logged out",
         });
 
-        // Navigatie resetten naar login
-        handleBack();
+        // Navigatie resetten naar catalog
+        router.replace(Routes.CATALOG)
     };
 
     return (
