@@ -17,14 +17,15 @@
             .required('Email is required'),
         password: yup
             .string()
-            .min(6, ({ min }) => `Password must be at least ${min} characters`)
+            .min(8, ({ min }) => `Password must be at least ${min} characters`)
             .required('Password is required'),
     });
     const Login = () => {
         const { theme } = useTheme();
         const styles = createStyles(theme);
         const { refreshAuth } = useAuth();
-        const { token } = useAuth();
+
+const { token } = useAuth();
         const submit = async (values: any) => {
             try {
                 // Voer login uit
@@ -116,7 +117,7 @@
                                 <TouchableOpacity style={styles.button} onPress={() => handleSubmit()}>
                                     <Text style={styles.buttonText}>Login</Text>
                                 </TouchableOpacity>
-                                <TouchableOpacity >
+                                <TouchableOpacity onPress={() => router.push(Routes.SIGN_UP)} >
                                     <Text style={styles.signUp}>
                                         Don&apos;t have an account? <Text style={styles.signUpLink}>Sign Up</Text>
                                     </Text>

@@ -42,6 +42,7 @@ function RootLayoutInner() {
                 <Stack.Screen name="wallet-pass/index" />
                 <Stack.Screen name="app-preferences/index" />
                 <Stack.Screen name="login/index" />
+                <Stack.Screen name="sign-up/index" />
             </Stack>
             <Toast topOffset={50} />
         </SafeAreaView>

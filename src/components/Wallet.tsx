@@ -10,7 +10,8 @@ import {useAuth} from "@/src/components/AuthProvider";
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
-    const { customer }  = useAuth();
+    const { customer } = useAuth();
+    console.log(customer?.wallet.walletNumber);
 
     return (
     <Card style={styles.card}>
