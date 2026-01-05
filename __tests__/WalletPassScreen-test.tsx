@@ -7,14 +7,14 @@ import {router} from "expo-router";
 /**
  * This mock is used for authentication.
  */
-jest.mock('@/src/components/AuthProvider', () => ({
+jest.mock("@/src/components/AuthProvider", () => ({
     useAuth: jest.fn(),
 }));
 
 /**
  * This mock is used for redirecting to "/login" when a user is not authenticated.
  */
-jest.mock('expo-router', () => ({
+jest.mock("expo-router", () => ({
     router: {
         push: jest.fn(),
     },
@@ -23,8 +23,8 @@ jest.mock('expo-router', () => ({
 /**
  * This mock is used for replacing the QR code with a <Text> element, for testing purposes.
  */
-jest.mock('react-native-qrcode-svg', () => {
-    const { Text } = require('react-native');
+jest.mock("react-native-qrcode-svg", () => {
+    const { Text } = require("react-native");
 
     return ({ value, testID }: { value: string; testID?: string }) => (
         <Text testID={testID}>{value}</Text>
@@ -37,10 +37,10 @@ const mockAuthState = (overrides = {}) => {
         loaded: true,
         isLoggedIn: true,
         customer: {
-            customerName: 'John Doe',
-            dateCreated: '2025-12-17T19:45:09.512Z',
+            customerName: "John Doe",
+            dateCreated: "2025-12-17T19:45:09.512Z",
             wallet: {
-                walletNumber: '1a2b3c4d',
+                walletNumber: "1a2b3c4d",
                 points: 250,
             },
         },
@@ -48,13 +48,13 @@ const mockAuthState = (overrides = {}) => {
     });
 }
 
-describe('WalletPassScreen', () => {
+describe("WalletPassScreen", () => {
     afterEach(() => {
         jest.clearAllMocks();
     })
 
-    describe('authentication states', () => {
-        it('shows loading indicator when auth is not loaded', () => {
+    describe("authentication states", () => {
+        it("shows loading indicator when auth is not loaded", () => {
             // ARRANGE
             (useAuth as jest.Mock).mockReturnValue({
                 loaded: false,
@@ -66,10 +66,10 @@ describe('WalletPassScreen', () => {
             render(<WalletPassScreen />);
 
             // ASSERT
-            expect(screen.getByTestId('loading')).toBeTruthy();
+            expect(screen.getByTestId("loading")).toBeTruthy();
         });
 
-        it('redirects to login when user is not logged in', () => {
+        it("redirects to login when user is not logged in", () => {
             // ARRANGE
             (useAuth as jest.Mock).mockReturnValue({
                 loaded: true,
@@ -81,8 +81,8 @@ describe('WalletPassScreen', () => {
             render(<WalletPassScreen />);
 
             // ASSERT
-            expect(router.push).toHaveBeenCalledWith('/login');
-            expect(screen.getByText('You must be logged in')).toBeTruthy();
+            expect(router.push).toHaveBeenCalledWith("/login");
+            expect(screen.getByText("You must be logged in")).toBeTruthy();
         });
     });
 
@@ -93,37 +93,37 @@ describe('WalletPassScreen', () => {
             render(<WalletPassScreen />);
         })
 
-        it('shows page headings', () => {
+        it("shows page headings", () => {
             // ASSERT
-            expect(screen.getByText('TheSwapClub')).toBeTruthy();
-            expect(screen.getByText('Member Pass')).toBeTruthy();
+            expect(screen.getByText("TheSwapClub")).toBeTruthy();
+            expect(screen.getByText("Member Pass")).toBeTruthy();
         });
 
-        it('shows customer name', () => {
+        it("shows customer name", () => {
             // ASSERT
-            expect(screen.getByText('John Doe')).toBeTruthy();
+            expect(screen.getByText("John Doe")).toBeTruthy();
         });
 
-        it('derives and displays initials from customer name', () => {
+        it("derives and displays initials from customer name", () => {
             // ASSERT
-            expect(screen.getByText('JD')).toBeTruthy();
+            expect(screen.getByText("JD")).toBeTruthy();
         });
 
-        it('shows wallet points balance', () => {
+        it("shows wallet points balance", () => {
             // ASSERT
-            expect(screen.getByText('Points Balance')).toBeTruthy();
-            expect(screen.getByText('250')).toBeTruthy();
+            expect(screen.getByText("Points Balance")).toBeTruthy();
+            expect(screen.getByText("250")).toBeTruthy();
         });
 
-        it('shows formatted member since date', () => {
+        it("shows formatted member since date", () => {
             // ASSERT
-            expect(screen.getByText('Member Since')).toBeTruthy();
-            expect(screen.getByText('December 2025')).toBeTruthy();
+            expect(screen.getByText("Member Since")).toBeTruthy();
+            expect(screen.getByText("December 2025")).toBeTruthy();
         });
 
-        it('renders QR code containing the wallet number', () => {
+        it("renders QR code containing the wallet number", () => {
             // ASSERT
-            expect(screen.getByText('1a2b3c4d')).toBeTruthy();
+            expect(screen.getByText("1a2b3c4d")).toBeTruthy();
         });
     });
 });
