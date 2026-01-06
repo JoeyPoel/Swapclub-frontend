@@ -120,6 +120,7 @@ const createStyles = (theme: any) => StyleSheet.create({
         gap: 10,
         borderWidth: 1,
         borderColor: theme.colors.dropdownBorder,
+        marginBottom: 12,
     },
     walletPassButtonText: {
         fontWeight: "500",

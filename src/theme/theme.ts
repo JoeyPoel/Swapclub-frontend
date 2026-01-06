@@ -71,9 +71,9 @@ export const darkTheme = {
 
         onButtonText: '#FFFFFF',
 
-        totalEarned: "#00A63EFF",
-        totalSpent: "#E7000BFF",
-        itemsGiven: "#155DFCFF",
-        itemsTaken: "#9810FAFF",
+        totalEarned: "#52ff93",
+        totalSpent: "#ff4f57",
+        itemsGiven: "#6a99ff",
+        itemsTaken: "#c77aff",
     },
 };
