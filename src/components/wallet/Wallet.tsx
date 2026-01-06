@@ -1,17 +1,17 @@
 import * as React from 'react';
 import {Pressable, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
-import {CoinsIcon, WalletIcon} from "lucide-react-native";
+import {CoinsIcon, WalletIcon, TrendingUpIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import {useAuth} from "@/src/components/AuthProvider";
+import WalletStatistic from "@/src/components/wallet/WalletStatistic";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { customer } = useAuth();
-    console.log(customer?.wallet.walletNumber);
 
     return (
     <Card style={styles.card}>
@@ -40,6 +40,13 @@ const MyWallet = () => {
             <WalletIcon size={15} color={theme.colors.onButtonText}/>
             <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
         </Pressable>
+
+        <WalletStatistic
+            color={"green"}
+            icon={<TrendingUpIcon size={20} color="green"/>}
+            text="Total Earned" count={1}
+        />
+
     </Card>
     );
 };
