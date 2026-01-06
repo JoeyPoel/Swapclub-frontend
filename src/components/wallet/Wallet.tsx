@@ -43,7 +43,7 @@ const MyWallet = () => {
 
         <WalletStatistic
             color={"green"}
-            icon={<TrendingUpIcon size={20} color="green"/>}
+            icon={TrendingUpIcon}
             text="Total Earned" count={1}
         />
 

@@ -1,11 +1,12 @@
 import {JSX} from "react/jsx-runtime";
 import {StyleSheet, Text, View} from "react-native";
 import {useTheme} from "@/src/theme/ThemeContext";
-import React, {ReactElement} from "react";
+import React from "react";
+import {LucideIcon} from "lucide-react-native";
 
 type WalletStatisticProps = {
     color?: string;
-    icon?: ReactElement;
+    icon?: LucideIcon;
     text: string;
     count: number;
 }
@@ -16,7 +17,8 @@ export default function WalletStatistic(props: WalletStatisticProps): JSX.Elemen
 
     return (
         <View>
-            {props.icon}
+            {props.icon && <props.icon size={20} color={props.color ?? theme.colors.primary} />}
+
             <Text>{props.text}</Text>
             <Text>{props.count}</Text>
         </View>
