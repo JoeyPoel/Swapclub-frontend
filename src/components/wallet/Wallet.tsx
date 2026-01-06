@@ -53,6 +53,7 @@ const MyWallet = () => {
             text="Total Spent"
             count={0}
         />
+        <View style={[styles.divider, { backgroundColor: theme.mode == "light" ? "#e3e3e3" : "#424242FF" }]} />
         <WalletStatistic
             color={theme.colors.itemsGiven}
             icon={PackageIcon}
@@ -126,6 +127,10 @@ const createStyles = (theme: any) => StyleSheet.create({
         fontWeight: "500",
         color: theme.colors.onButtonText
     },
+    divider: {
+        height: .5,
+        marginVertical: 4,
+    }
 })
 
 export default MyWallet;
