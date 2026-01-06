@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {Pressable, StyleSheet, View} from "react-native";
 import {Card, Text} from 'react-native-paper';
-import {CoinsIcon, WalletIcon, TrendingUpIcon} from "lucide-react-native";
+import {CoinsIcon, WalletIcon, TrendingUpIcon, TrendingDownIcon, PackageIcon} from "lucide-react-native";
 import { useTheme } from '@/src/theme/ThemeContext';
 import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
@@ -42,9 +42,28 @@ const MyWallet = () => {
         </Pressable>
 
         <WalletStatistic
-            color={"green"}
+            color={theme.colors.totalEarned}
             icon={TrendingUpIcon}
-            text="Total Earned" count={1}
+            text="Total Earned"
+            count={0}
+        />
+        <WalletStatistic
+            color={theme.colors.totalSpent}
+            icon={TrendingDownIcon}
+            text="Total Spent"
+            count={0}
+        />
+        <WalletStatistic
+            color={theme.colors.itemsGiven}
+            icon={PackageIcon}
+            text="Items Given"
+            count={0}
+        />
+        <WalletStatistic
+            color={theme.colors.itemsTaken}
+            icon={PackageIcon}
+            text="Items Taken"
+            count={0}
         />
 
     </Card>

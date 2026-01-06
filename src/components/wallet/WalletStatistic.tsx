@@ -16,15 +16,35 @@ export default function WalletStatistic(props: WalletStatisticProps): JSX.Elemen
     const styles = createStyles(theme);
 
     return (
-        <View>
-            {props.icon && <props.icon size={20} color={props.color ?? theme.colors.primary} />}
+        <View style={styles.container}>
+            <View style={styles.left}>
+                {props.icon && <props.icon size={16} color={props.color ?? theme.colors.primary} />}
+                <Text style={[styles.text, { color: props.color ?? theme.colors.primary }]}>{props.text}</Text>
+            </View>
 
-            <Text>{props.text}</Text>
-            <Text>{props.count}</Text>
+            <Text style={styles.count}>{props.count}</Text>
         </View>
     )
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
-
+    container: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        paddingVertical: 8,
+    },
+    left: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8
+    },
+    text: {
+        fontSize: 14,
+    },
+    count: {
+        fontSize: 14,
+        color: theme.colors.text,
+        fontWeight: "500"
+    },
 });
