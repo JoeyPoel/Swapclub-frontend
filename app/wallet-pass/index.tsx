@@ -18,7 +18,7 @@ export default function WalletPassScreen(): JSX.Element {
     if (!loaded) {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
-                <ActivityIndicator size="large" color={theme.colors.primary} />
+                <ActivityIndicator size="large" color={theme.colors.primary} testID={"loading"} />
             </View>
         );
     }
