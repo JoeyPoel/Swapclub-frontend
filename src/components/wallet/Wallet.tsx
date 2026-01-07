@@ -15,8 +15,6 @@ const MyWallet = () => {
     const { customer } = useAuth();
     const { walletStats } = useWallet();
 
-    console.log(walletStats);
-
     return (
     <Card style={styles.card}>
         <View style={styles.row}>
@@ -49,28 +47,27 @@ const MyWallet = () => {
             color={theme.colors.totalEarned}
             icon={TrendingUpIcon}
             text="Total Earned"
-            count={0}
+            count={walletStats.totalEarned}
         />
         <WalletStatistic
             color={theme.colors.totalSpent}
             icon={TrendingDownIcon}
             text="Total Spent"
-            count={0}
+            count={walletStats.totalSpent}
         />
         <View style={[styles.divider, { backgroundColor: theme.mode == "light" ? "#e3e3e3" : "#424242FF" }]} />
         <WalletStatistic
             color={theme.colors.itemsGiven}
             icon={PackageIcon}
             text="Items Given"
-            count={0}
+            count={walletStats.itemsGiven}
         />
         <WalletStatistic
             color={theme.colors.itemsTaken}
             icon={PackageIcon}
             text="Items Taken"
-            count={0}
+            count={walletStats.itemsTaken}
         />
-
     </Card>
     );
 };

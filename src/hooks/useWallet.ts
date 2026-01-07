@@ -4,8 +4,15 @@ import {WalletStats} from "@/src/types/walletStats";
 import {getWalletStatsById} from "@/src/services/wallet";
 
 export const useWallet = () => {
+    const DEFAULT_WALLET_STATS: WalletStats = {
+        walletNumber: "",
+        totalEarned: 0,
+        totalSpent: 0,
+        itemsGiven: 0,
+        itemsTaken: 0
+    }
     const { customer } = useAuth();
-    const [ walletStats, setWalletStats ] = useState<WalletStats>()
+    const [ walletStats, setWalletStats ] = useState<WalletStats>(DEFAULT_WALLET_STATS);
     const [ loading, setLoading ] = useState(false);
 
     /**
