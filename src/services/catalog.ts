@@ -19,6 +19,8 @@ export interface ProductFilters {
     subCategories?: string[];
     minPrice?: number;
     maxPrice?: number;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
 }
 
 /**
@@ -36,7 +38,7 @@ export async function getAllProducts(filters: ProductFilters = {}): Promise<IPro
                 // Map plural keys to singular API keys
                 if (key === 'colors') paramKey = 'color';
                 if (key === 'brands') paramKey = 'brand';
-                if (key === 'subCategories') paramKey = 'subcategory'; 
+                if (key === 'subCategories') paramKey = 'subcategory';
                 if (key === 'minPrice') paramKey = 'pointsMin';
                 if (key === 'maxPrice') paramKey = 'pointsMax';
 

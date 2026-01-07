@@ -22,6 +22,8 @@ interface FilterSidebarProps {
         subCategories?: string[];
         minPrice?: string;
         maxPrice?: string;
+        sortBy?: string;
+        sortOrder?: 'asc' | 'desc';
     };
     onApply: (filters: any) => void;
     onClear: () => void;
@@ -69,6 +71,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
         handleClose,
         toggleSection,
         updateFilter,
+        updateSort,
         toggleFilterItem,
         availableColors,
         availableBrands,
@@ -304,13 +307,42 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({ visible, onClose, 
                             <RadioOption label={formatCondition(Condition.USED)} selected={localFilters.condition === Condition.USED} onPress={() => updateFilter('condition', Condition.USED)} />
                         </AccordionSection>
 
-                        {/* SORT (Placeholder) */}
                         <AccordionSection
                             title="Sort By"
                             expanded={expandedSections.sort}
                             onToggle={() => toggleSection('sort')}
+                            selectedValue={(() => {
+                                if (!localFilters.sortBy) return 'Recommended';
+                                if (localFilters.sortBy === 'createdAt') return localFilters.sortOrder === 'desc' ? 'Newest' : 'Oldest';
+                                if (localFilters.sortBy === 'price') return localFilters.sortOrder === 'asc' ? 'Price: Low to High' : 'Price: High to Low';
+                                return '';
+                            })()}
                         >
-                            <Text style={{ padding: 20, color: theme.colors.lightText }}>Sorting options coming soon...</Text>
+                            <RadioOption
+                                label="Recommended"
+                                selected={!localFilters.sortBy}
+                                onPress={() => updateSort(undefined, undefined)}
+                            />
+                            <RadioOption
+                                label="Newest"
+                                selected={localFilters.sortBy === 'createdAt' && localFilters.sortOrder === 'desc'}
+                                onPress={() => updateSort('createdAt', 'desc')}
+                            />
+                            <RadioOption
+                                label="Oldest"
+                                selected={localFilters.sortBy === 'createdAt' && localFilters.sortOrder === 'asc'}
+                                onPress={() => updateSort('createdAt', 'asc')}
+                            />
+                            <RadioOption
+                                label="Price: Low to High"
+                                selected={localFilters.sortBy === 'price' && localFilters.sortOrder === 'asc'}
+                                onPress={() => updateSort('price', 'asc')}
+                            />
+                            <RadioOption
+                                label="Price: High to Low"
+                                selected={localFilters.sortBy === 'price' && localFilters.sortOrder === 'desc'}
+                                onPress={() => updateSort('price', 'desc')}
+                            />
                         </AccordionSection>
                     </ScrollView>
 

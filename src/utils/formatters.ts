@@ -14,6 +14,7 @@ export const formatCondition = (condition?: string | Condition): string => {
     if (!condition) return '';
     const map: Record<string, string> = {
         [Condition.LIKE_NEW]: 'Like New',
+        [Condition.WORN]: 'Worn',
         [Condition.NEW]: 'New',
         [Condition.USED]: 'Used',
     };

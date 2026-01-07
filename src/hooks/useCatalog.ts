@@ -14,6 +14,8 @@ export interface SpecFilters {
     subCategories?: string[];
     minPrice?: string;
     maxPrice?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
 }
 
 export const useCatalog = () => {
@@ -65,6 +67,8 @@ export const useCatalog = () => {
                     subCategories: specFilters.subCategories?.length ? specFilters.subCategories : undefined,
                     minPrice: specFilters.minPrice ? Number(specFilters.minPrice) : undefined,
                     maxPrice: specFilters.maxPrice ? Number(specFilters.maxPrice) : undefined,
+                    sortBy: specFilters.sortBy,
+                    sortOrder: specFilters.sortOrder,
                 };
 
 

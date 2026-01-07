@@ -17,6 +17,8 @@ interface UseFilterSidebarProps {
         subCategories?: string[];
         minPrice?: string;
         maxPrice?: string;
+        sortBy?: string;
+        sortOrder?: 'asc' | 'desc';
     };
     selectedCategory?: string;
 }
@@ -100,6 +102,10 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
         setLocalFilters(prev => ({ ...prev, [key]: value }));
     };
 
+    const updateSort = (sortBy: string | undefined, sortOrder: 'asc' | 'desc' | undefined) => {
+        setLocalFilters(prev => ({ ...prev, sortBy, sortOrder }));
+    };
+
     const toggleFilterItem = (key: 'colors' | 'brands' | 'subCategories', value: string) => {
         setLocalFilters(prev => {
             const list = prev[key] || [];
@@ -118,6 +124,7 @@ export const useFilterSidebar = ({ visible, onClose, currentFilters, selectedCat
         handleClose,
         toggleSection,
         updateFilter,
+        updateSort,
         toggleFilterItem,
         availableColors,
         availableBrands,

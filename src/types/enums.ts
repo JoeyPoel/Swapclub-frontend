@@ -6,6 +6,7 @@ export enum PointActivityType {
 
 export enum Condition {
     LIKE_NEW = 'LIKE_NEW',
+    WORN = 'WORN',
     NEW = 'NEW',
     USED = 'USED',
 }
