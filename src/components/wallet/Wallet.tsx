@@ -7,11 +7,15 @@ import {router} from "expo-router";
 import {Routes} from "@/src/routes/routes";
 import {useAuth} from "@/src/components/AuthProvider";
 import WalletStatistic from "@/src/components/wallet/WalletStatistic";
+import {useWallet} from "@/src/hooks/useWallet";
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { customer } = useAuth();
+    const { walletStats } = useWallet();
+
+    console.log(walletStats);
 
     return (
     <Card style={styles.card}>
