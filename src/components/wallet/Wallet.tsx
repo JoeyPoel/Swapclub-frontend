@@ -1,13 +1,13 @@
-import * as React from 'react';
-import {Pressable, StyleSheet, View} from "react-native";
-import {Card, Text} from 'react-native-paper';
-import {CoinsIcon, WalletIcon, TrendingUpIcon, TrendingDownIcon, PackageIcon} from "lucide-react-native";
-import { useTheme } from '@/src/theme/ThemeContext';
-import {router} from "expo-router";
-import {Routes} from "@/src/routes/routes";
-import {useAuth} from "@/src/components/AuthProvider";
+import { useAuth } from "@/src/components/AuthProvider";
 import WalletStatistic from "@/src/components/wallet/WalletStatistic";
-import {useWallet} from "@/src/hooks/useWallet";
+import { useWallet } from "@/src/hooks/useWallet";
+import { Routes } from "@/src/routes/routes";
+import { useTheme } from '@/src/theme/ThemeContext';
+import { router } from "expo-router";
+import { CoinsIcon, PackageIcon, TrendingDownIcon, TrendingUpIcon, WalletIcon } from "lucide-react-native";
+import * as React from 'react';
+import { Pressable, StyleSheet, View } from "react-native";
+import { Card, Text } from 'react-native-paper';
 
 const MyWallet = () => {
     const { theme } = useTheme();
@@ -16,59 +16,58 @@ const MyWallet = () => {
     const { walletStats } = useWallet();
 
     return (
-    <Card style={styles.card}>
-        <View style={styles.row}>
-            <WalletIcon size={20} color={theme.colors.text}/>
-            <Text style={styles.myWalletTitle}>My Wallet</Text>
-        </View>
+        <Card style={styles.card}>
+            <View style={styles.row}>
+                <WalletIcon size={20} color={theme.colors.text} />
+                <Text style={styles.myWalletTitle}>My Wallet</Text>
+            </View>
 
-        <View style={styles.background}>
-            <CoinsIcon color={theme.colors.points} size={30}/>
-            <Card.Title
-                title= {customer?.wallet.points !== null ? customer?.wallet.points.toString() : "Loading..."}
-                subtitle= "Available Points"
-                titleStyle={styles.title}
-                subtitleStyle={styles.subTitle}
+            <View style={styles.background}>
+                <CoinsIcon color={theme.colors.points} size={30} />
+                <Card.Title
+                    title={customer?.wallet.points !== null ? customer?.wallet.points.toString() : "Loading..."}
+                    subtitle="Available Points"
+                    titleStyle={styles.title}
+                    subtitleStyle={styles.subTitle}
+                />
+            </View>
+            <Pressable
+                style={({ pressed }) => [
+                    styles.walletPassButton,
+                    pressed && { opacity: 0.7 }
+                ]}
+                onPress={() => router.push(Routes.WALLET_PASS)}
+            >
+                <WalletIcon size={15} color={theme.colors.onButtonText} />
+                <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
+            </Pressable>
 
+            <WalletStatistic
+                color={theme.colors.totalEarned}
+                icon={TrendingUpIcon}
+                text="Total Earned"
+                count={walletStats.totalEarned}
             />
-        </View>
-        <Pressable
-            style={({ pressed }) => [
-                styles.walletPassButton,
-                pressed && { opacity: 0.7 }
-            ]}
-            onPress={() => router.push(Routes.WALLET_PASS)}
-        >
-            <WalletIcon size={15} color={theme.colors.onButtonText}/>
-            <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
-        </Pressable>
-
-        <WalletStatistic
-            color={theme.colors.totalEarned}
-            icon={TrendingUpIcon}
-            text="Total Earned"
-            count={walletStats.totalEarned}
-        />
-        <WalletStatistic
-            color={theme.colors.totalSpent}
-            icon={TrendingDownIcon}
-            text="Total Spent"
-            count={walletStats.totalSpent}
-        />
-        <View style={[styles.divider, { backgroundColor: theme.mode == "light" ? "#e3e3e3" : "#424242FF" }]} />
-        <WalletStatistic
-            color={theme.colors.itemsGiven}
-            icon={PackageIcon}
-            text="Items Given"
-            count={walletStats.itemsGiven}
-        />
-        <WalletStatistic
-            color={theme.colors.itemsTaken}
-            icon={PackageIcon}
-            text="Items Taken"
-            count={walletStats.itemsTaken}
-        />
-    </Card>
+            <WalletStatistic
+                color={theme.colors.totalSpent}
+                icon={TrendingDownIcon}
+                text="Total Spent"
+                count={walletStats.totalSpent}
+            />
+            <View style={[styles.divider, { backgroundColor: theme.mode == "light" ? "#e3e3e3" : "#424242FF" }]} />
+            <WalletStatistic
+                color={theme.colors.itemsGiven}
+                icon={PackageIcon}
+                text="Items Given"
+                count={walletStats.itemsGiven}
+            />
+            <WalletStatistic
+                color={theme.colors.itemsTaken}
+                icon={PackageIcon}
+                text="Items Taken"
+                count={walletStats.itemsTaken}
+            />
+        </Card>
     );
 };
 
