@@ -1,7 +1,7 @@
+import { triggerUnauthorized } from "@/src/services/auth";
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from "react-native";
-import {triggerUnauthorized} from "@/src/services/auth";
 
 /**
  * Generic interface with the basic structure of an api response.
@@ -48,7 +48,7 @@ api.interceptors.response.use(
 
     (error) => {
         // Case 1: JWT expired or invalid.
-        if (error.response.status === 401) {
+        if (error.response && error.response.status === 401) {
             triggerUnauthorized();
             return Promise.reject(new Error("Session expired"));
         }

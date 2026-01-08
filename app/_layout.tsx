@@ -1,4 +1,5 @@
 import { AuthProvider } from "@/src/components/AuthProvider";
+import ChatAssistant from "@/src/components/ChatAssistant";
 import Header from "@/src/components/Header";
 import { ModalProvider } from "@/src/components/ModalProvider";
 import { ThemeProvider, useTheme } from '@/src/theme/ThemeContext';
@@ -39,12 +40,14 @@ function RootLayoutInner() {
             <Header />
             <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="detail/[id]" />
                 <Stack.Screen name="wallet-pass/index" />
                 <Stack.Screen name="app-preferences/index" />
                 <Stack.Screen name="login/index" />
                 <Stack.Screen name="sign-up/index" />
             </Stack>
             <Toast topOffset={50} />
+            <ChatAssistant />
         </SafeAreaView>
     );
 }
