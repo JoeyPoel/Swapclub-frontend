@@ -1,46 +1,46 @@
-import * as React from 'react';
-import {Pressable, StyleSheet, View} from "react-native";
-import {Card, Text} from 'react-native-paper';
-import {CoinsIcon, WalletIcon} from "lucide-react-native";
+import { useAuth } from "@/src/components/AuthProvider";
+import { Routes } from "@/src/routes/routes";
 import { useTheme } from '@/src/theme/ThemeContext';
-import {router} from "expo-router";
-import {Routes} from "@/src/routes/routes";
-import {useAuth} from "@/src/components/AuthProvider";
+import { router } from "expo-router";
+import { CoinsIcon, WalletIcon } from "lucide-react-native";
+import * as React from 'react';
+import { Pressable, StyleSheet, View } from "react-native";
+import { Card, Text } from 'react-native-paper';
 
 const MyWallet = () => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const { customer } = useAuth();
-    console.log(customer?.wallet.walletNumber);
+
 
     return (
-    <Card style={styles.card}>
-        <View style={styles.row}>
-            <WalletIcon size={20} color={theme.colors.text}/>
-            <Text style={styles.myWalletTitle}>My Wallet</Text>
-        </View>
+        <Card style={styles.card}>
+            <View style={styles.row}>
+                <WalletIcon size={20} color={theme.colors.text} />
+                <Text style={styles.myWalletTitle}>My Wallet</Text>
+            </View>
 
-        <View style={styles.background}>
-            <CoinsIcon color={theme.colors.points} size={30}/>
-            <Card.Title
-                title= {customer?.wallet.points !== null ? customer?.wallet.points.toString() : "Loading..."}
-                subtitle= "Available Points"
-                titleStyle={styles.title}
-                subtitleStyle={styles.subTitle}
+            <View style={styles.background}>
+                <CoinsIcon color={theme.colors.points} size={30} />
+                <Card.Title
+                    title={customer?.wallet.points !== null ? customer?.wallet.points.toString() : "Loading..."}
+                    subtitle="Available Points"
+                    titleStyle={styles.title}
+                    subtitleStyle={styles.subTitle}
 
-            />
-        </View>
-        <Pressable
-            style={({ pressed }) => [
-                styles.walletPassButton,
-                pressed && { opacity: 0.7 }
-            ]}
-            onPress={() => router.push(Routes.WALLET_PASS)}
-        >
-            <WalletIcon size={15} color={theme.colors.onButtonText}/>
-            <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
-        </Pressable>
-    </Card>
+                />
+            </View>
+            <Pressable
+                style={({ pressed }) => [
+                    styles.walletPassButton,
+                    pressed && { opacity: 0.7 }
+                ]}
+                onPress={() => router.push(Routes.WALLET_PASS)}
+            >
+                <WalletIcon size={15} color={theme.colors.onButtonText} />
+                <Text style={styles.walletPassButtonText}>{"View Wallet Pass"}</Text>
+            </Pressable>
+        </Card>
     );
 };
 

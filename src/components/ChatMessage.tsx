@@ -29,7 +29,7 @@ export default function ChatMessage({ message, onProductClick }: Props) {
             const productName = match[1];
             const productId = match[2];
 
-            console.log(`[Chat] Found product link: ${productName} (ID: ${productId})`);
+
 
             // Add clickable product link
             parts.push(
@@ -37,7 +37,7 @@ export default function ChatMessage({ message, onProductClick }: Props) {
                     key={`link-${match.index}`}
                     style={styles.productLink}
                     onPress={() => {
-                        console.log(`[Chat] Tapped product link: ${productId}`);
+
                         onProductClick?.(productId);
                     }}
                 >

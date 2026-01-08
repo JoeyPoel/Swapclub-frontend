@@ -14,7 +14,7 @@ export default function ChatAssistant() {
     const styles = createStyles(theme);
 
     const handleProductClick = (id: string) => {
-        console.log(`[ChatAssistant] Navigating to product with Href: /detail/${id}`);
+
         setIsVisible(false);
         setTimeout(() => {
             router.push({

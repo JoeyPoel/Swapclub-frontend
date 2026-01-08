@@ -15,7 +15,7 @@ if (envUrl && !envUrl.includes('/api')) {
     envUrl = `${envUrl}/api`;
 }
 const API_BASE_URL: string = envUrl || `https://swapclubbackend-latest.onrender.com/api`;
-console.log("Loaded API URL:", API_BASE_URL);
+
 
 const api: AxiosInstance = axios.create({
     baseURL: API_BASE_URL,
@@ -31,7 +31,7 @@ const api: AxiosInstance = axios.create({
  * @author Rowen Zaal.
  */
 api.interceptors.request.use(async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
-    console.log(`Making request to: ${config.baseURL}${config.url}`, config.params || '');
+
     const token: string | null = await getTokenFromStorage();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
