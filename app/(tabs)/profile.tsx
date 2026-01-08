@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
-import Wallet from "@/src/components/Wallet";
+import Wallet from "@/src/components/wallet/Wallet";
 import ActivityHistory from "@/src/components/activity/ActivityHistory";
 import { useTheme } from '@/src/theme/ThemeContext';
 import SettingsItem from '@/src/components/SettingsItem';
