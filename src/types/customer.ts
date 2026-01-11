@@ -1,3 +1,5 @@
+import {EventActivity} from "@/src/types/eventActivity";
+
 export interface Customer {
     customerId: string;
     customerName: string;
@@ -8,6 +10,7 @@ export interface Customer {
         walletNumber: string;
         points: number;
     }
+    eventActivities: EventActivity[];
 }
 
 export interface Me {
